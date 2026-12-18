@@ -1,0 +1,90 @@
+/* RENTAL-APP-01 (5/12/2026) · KartLab Rental come il Pro: home, pista dal GPS, classifica di giornata.
+   Identità ufficiale: Big Shoulders Display 900/800, Barlow, nero #0E1012, bianco #F5F5F2, rosso #E1251B (bozze approvate). */
+#home .hcarta,#home .hmax,#home .rdazioni,#home .hnext,#home .hrow3,#home #btnDemo{display:none!important}
+.rh{display:flex;flex-direction:column;gap:14px;padding-top:8px}
+.rh-ciao{margin:0;font:600 .95rem var(--b);color:var(--grigio)}
+.rh-t{margin:0;font:900 4rem/.86 var(--t);text-transform:uppercase;letter-spacing:-.005em}
+.rh-t em{font-style:normal;color:var(--rosso)}
+.rh-s{margin:0;font-size:.95rem;line-height:1.45;color:#C9CFD2}
+.rh-via{display:flex;align-items:center;gap:14px;width:100%;min-height:84px;padding:18px;border-radius:16px;background:var(--rosso);color:var(--bianco);text-align:left}
+.rh-via svg{width:32px;height:32px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.rh-via b{display:block;font:900 1.85rem/1 var(--t);text-transform:uppercase}
+.rh-via small{display:block;margin-top:3px;font-size:.82rem;color:#FFE3E1}
+.rh-g{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.rh-c{background:#181B1E;border-radius:14px;padding:14px;display:flex;flex-direction:column;gap:6px}
+.rh-c>span{font:700 .68rem/1.2 var(--b);letter-spacing:.12em;text-transform:uppercase;color:var(--grigio)}
+.rh-c>b{font:800 2rem/1 var(--t)}
+.rh-c>small{font-size:.75rem;color:var(--grigio)}
+.rh-c p{margin:0;font-size:.9rem;line-height:1.4;color:#C9CFD2}
+.rh-amici{position:relative}
+.rh-l{align-self:flex-start;min-height:44px;font:700 .9rem var(--b);color:var(--bianco);text-decoration:underline}
+.rh-link{display:flex;flex-wrap:wrap;gap:4px 18px}
+.rh-link button{min-height:44px;font:600 .88rem var(--b);color:var(--grigio);text-decoration:underline}
+.rp-vecchio{display:none!important}
+.rp{display:flex;flex-direction:column;gap:6px;margin:18px 0 6px}
+.rp-k{display:flex;align-items:center;gap:8px;font:700 .75rem var(--b);letter-spacing:.12em;text-transform:uppercase;color:var(--grigio)}
+.rp-k.ok{color:#3CC489}.rp-k.ok::before{content:"";width:8px;height:8px;border-radius:50%;background:#3CC489}
+.rp-n{font:900 2.6rem/.9 var(--t);text-transform:uppercase}
+.rp-s{font-size:.88rem;color:var(--grigio)}
+.rp-c{align-self:flex-start;min-height:44px;font:600 .92rem var(--b);color:var(--bianco);text-decoration:underline}
+.rp-lista{display:flex;flex-direction:column;gap:8px;margin:12px 0}
+.rp-lista button{display:flex;flex-direction:column;gap:2px;width:100%;min-height:56px;padding:12px 14px;border:1px solid var(--linea);border-radius:12px;background:var(--nero3);text-align:left}
+.rp-lista button b{font:800 1.2rem/1 var(--t);text-transform:uppercase}
+.rp-lista button span{font-size:.8rem;color:var(--grigio)}
+/* riepilogo del Rental: tempi giro per giro, giro migliore, classifica. L'analisi (curve, confronto, replay, giro ideale) è di KartLab Pro */
+.kbx-pro{margin:18px 0 4px;padding:16px;border:1px solid var(--linea);border-radius:14px;background:var(--nero2)}
+.kbx-pro p{margin:0 0 12px;font-size:.92rem;line-height:1.45;color:#C9CFD2}
+.kbx-pro b{color:var(--bianco)}
+.rc-oggi{margin:14px 0 6px;padding:14px;border-radius:14px;background:var(--nero2)}
+.rc-oggi h3{margin:0 0 8px;font:700 .72rem var(--b);letter-spacing:.12em;text-transform:uppercase;color:var(--grigio)}
+.rc-oggi ol{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:2px}
+.rc-oggi li{display:flex;align-items:center;gap:12px;padding:9px 10px;border-radius:10px}
+.rc-oggi li.io{background:#22171A}
+.rc-oggi li i{width:24px;font:900 1.4rem/1 var(--t);font-style:normal;color:var(--grigio)}
+.rc-oggi li.io i{color:var(--rosso)}
+.rc-oggi li span{flex:1;font-weight:600}
+.rc-oggi li b{font:800 1.3rem/1 var(--t)}
+/* RENTAL-LANCIO (05/12/2026) · quattro sezioni, accesso secondo il listino, confronto, lucchetti del Free */
+#rNav{--bg:#0E1012;--ink:#F5F5F2;--muted:#9AA3A8;--kerb:#E1251B}
+#rNav[hidden]{display:none}
+#rNav button.on span{color:var(--rosso)}
+body.con-nav .scr.on{padding-bottom:calc(96px + var(--sb))}
+.rh-acc{align-self:flex-start;min-height:36px;padding:6px 14px;border-radius:999px;border:1px solid var(--linea);background:#181B1E;color:var(--bianco);font:700 .8rem var(--b);letter-spacing:.06em;text-transform:uppercase}
+.rh-acc.ok{border-color:#2E7D57;color:#3CC489}
+.acc-dlg h3{margin:0 0 6px;font:900 2.1rem/1 var(--t);text-transform:uppercase;letter-spacing:-.005em}
+.acc-stato{margin:0 0 14px;font-size:.92rem;line-height:1.45;color:#C9CFD2}
+.acc-stato b{color:var(--bianco);font:800 1.2rem var(--t);text-transform:uppercase}
+.acc-piani{display:flex;flex-direction:column;gap:8px}
+.acc-p{display:grid;grid-template-columns:1fr auto;gap:2px 10px;align-items:baseline;text-align:left;padding:14px;border-radius:14px;background:#1C2024;border:1px solid var(--linea);color:var(--bianco)}
+.acc-p b{font:900 1.5rem/1 var(--t);text-transform:uppercase}
+.acc-p i{font:800 1.35rem/1 var(--t);font-style:normal;color:var(--rosso)}
+.acc-p i small{font:600 .75rem var(--b);color:var(--grigio)}
+.acc-p span{grid-column:1/-1;font-size:.8rem;color:var(--grigio)}
+.acc-p.pro{border-color:#5A1713}
+.acc-p.attivo{border-color:#2E7D57}.acc-p.attivo::after{content:"Attivo";grid-column:1/-1;font:700 .7rem var(--b);letter-spacing:.12em;text-transform:uppercase;color:#3CC489}
+.acc-p:disabled{opacity:1;cursor:default}
+.acc-demo{margin-top:14px}
+.seg5{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;margin-top:6px}
+.seg5 button{min-height:44px;border-radius:10px;background:#1C2024;border:1px solid var(--linea);color:var(--bianco);font:700 .72rem var(--b)}
+.seg5 button.on{border-color:var(--rosso);background:#2A0C0D}
+.acc-lock{margin:14px 0;padding:16px;border-radius:14px;background:#181B1E;border:1px solid var(--linea)}
+.acc-lock b{font:900 1.6rem/1 var(--t);text-transform:uppercase}
+.acc-lock p{margin:6px 0 0;font-size:.9rem;line-height:1.45;color:#C9CFD2}
+.acc-lock .big{font-size:22px;padding:14px 0;margin-top:14px}
+#confronto .sub{color:#C9CFD2;line-height:1.45}
+.cf-lista{display:flex;flex-direction:column;gap:8px;margin-top:16px}
+.cf-t{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:64px;padding:12px 14px;border-radius:14px;background:#181B1E;color:var(--bianco);text-align:left}
+.cf-t b{display:block;font:800 1.15rem var(--t);text-transform:uppercase}
+.cf-t small{display:block;margin-top:2px;font-size:.78rem;color:var(--grigio)}
+.cf-t i{font:800 1.5rem var(--t);font-style:normal}
+.cf-t.chiuso i::before{content:"";display:inline-block;width:9px;height:9px;margin-right:8px;border-radius:2px;background:var(--grigio);vertical-align:middle}
+.cf-vuoto{padding:16px;border-radius:14px;background:#181B1E}
+.cf-vuoto b{font:900 1.5rem/1 var(--t);text-transform:uppercase}
+.cf-vuoto p{margin:6px 0 0;color:#C9CFD2;font-size:.9rem}
+/* RENTAL-LANCIO · Stripe (Direzione 05/12): abbonamento Rental a 1, 3, 6 o 12 mesi */
+.acc-rental{cursor:default}
+.acc-per{grid-column:1/-1;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-top:8px}
+.acc-per button{display:flex;flex-direction:column;align-items:center;gap:2px;min-height:52px;padding:6px 2px;border-radius:10px;background:#0E1012;border:1px solid var(--linea);color:var(--bianco);font:700 .78rem var(--b)}
+.acc-per button em{font-style:normal;font:800 1rem var(--t);color:var(--rosso)}
+.acc-per button.attivo{border-color:#2E7D57}
+.acc-per button:disabled{opacity:.45}

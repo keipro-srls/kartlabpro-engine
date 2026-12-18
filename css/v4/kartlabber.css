@@ -1,0 +1,118 @@
+/* KartLab Pro · sito V4 · KartLabber (/con-noi/) */
+
+/* ===== KartLabber V1 · solo variabili e componenti di V3.8, Prezzi V2, Team V1.1 e Funzioni V1.1 ===== */
+.sez.apertura{padding-bottom:clamp(28px,3.4vw,48px)}
+.kb-capo{margin-bottom:clamp(24px,2.6vw,36px)}
+.kb-capo .invito{margin-top:20px}
+.ap-nota{margin-top:12px}
+.kb-arrivo{margin-top:14px;padding:12px 16px;border:1px solid var(--rosso);border-radius:12px;font-size:.95rem;color:var(--bianco)}
+.kb-arrivo a{font-weight:700;color:inherit;text-decoration:underline;text-decoration-color:var(--rosso);text-underline-offset:3px}
+
+/* i tre nomi in apertura: ancore */
+.kb-indice{margin:0;padding:0;list-style:none;display:grid;border-top:1px solid var(--linea)}
+@media (min-width:760px){.kb-indice{grid-template-columns:repeat(3,minmax(0,1fr))}.kb-indice li+li a{padding-left:16px;border-left:1px solid var(--linea)}}
+.kb-indice li{border-bottom:1px solid var(--linea)}
+@media (min-width:760px){.kb-indice li:nth-child(3n+1) a{padding-left:0;border-left:0}} /* 20/11: il quarto KartLabber va a capo senza riga a sinistra */
+.kb-indice a{display:grid;gap:2px;min-height:44px;padding:14px 12px 14px 0;text-decoration:none;color:var(--bianco)}
+.kb-indice b{font:800 1.35rem/1.1 var(--disp);letter-spacing:.03em;text-transform:uppercase}
+.kb-indice small{font-size:.86rem;color:var(--grigio)}
+.kb-indice a:hover b{color:var(--rosso)}
+/* 20/11: miniature dei volti nel cerchio, a sinistra del nome */
+.kb-indice a{grid-template-columns:52px 1fr;column-gap:14px;align-items:center}
+.kb-indice a b,.kb-indice a small{grid-column:2}
+.kb-volto{grid-row:1/3;width:52px;height:52px;border-radius:50%;object-fit:cover;border:2px solid var(--linea);transition:border-color .15s}
+.kb-indice a:hover .kb-volto{border-color:var(--rosso)}
+#angelo-lombardo,#leonardo-bonomo,#valentino-rossi,#be-a-kartlabber{scroll-margin-top:80px}
+
+/* profili */
+.kb-foto{margin:0;display:grid;gap:8px;align-content:start}
+.kb-foto img{display:block;width:100%;aspect-ratio:4/5;height:auto;object-fit:cover;object-position:50% 20%;border-radius:16px;border:1px solid var(--linea)}
+.kb-foto figcaption{font-size:.82rem;color:var(--grigio-2)}
+.kb-testo{display:grid;gap:14px;align-content:start;min-width:0}
+.kb-testo>p{color:var(--grigio);max-width:40em}
+.kb-ruolo{display:flex;align-items:center;gap:10px;font:600 .82rem/1.3 var(--testo);letter-spacing:.06em;text-transform:uppercase;color:var(--bianco)}
+.kb-ruolo::before{content:"";width:18px;height:2px;background:var(--rosso);flex:none}
+.kb-nome{margin:0;font:900 clamp(2.4rem,5vw,4.4rem)/.9 var(--disp);letter-spacing:.01em;text-transform:uppercase}
+.kb-sotto{margin-top:-4px;font-weight:600;color:var(--bianco)!important}
+.kb-palm{display:grid;border-top:1px solid var(--linea)}
+.kb-palm div{display:grid;grid-template-columns:3.2em 1fr;gap:12px;align-items:baseline;padding:11px 0;border-bottom:1px solid var(--linea)}
+.kb-palm b{font:800 1.35rem/1 var(--disp);color:var(--rosso)}
+.kb-palm-anni b{font-size:1.1rem;color:var(--bianco)}
+.kb-palm span{font-size:.92rem;color:var(--grigio)}
+.kb-palm strong{display:block;font-weight:600;color:var(--bianco);font-size:.98rem}
+.kb-piede{display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px}
+.kb-social{display:inline-flex;align-items:center;gap:8px;min-height:44px;font-weight:600;color:var(--bianco);text-decoration:underline;text-decoration-color:var(--rosso);text-underline-offset:4px;word-break:break-all}
+.kb-social svg{width:20px;height:20px;flex:none}
+.kb-cod{display:inline-flex;align-items:center;min-height:36px;padding:0 12px;border:1px dashed var(--linea-forte);border-radius:8px;font-size:.84rem;color:var(--grigio)}
+.kb-credito{font-size:.82rem!important;color:var(--grigio-2)!important}
+
+/* Angelo in primo piano */
+.kb-primo{display:grid;gap:24px;padding-bottom:clamp(40px,5vw,72px);border-bottom:1px solid var(--linea-forte)}
+@media (min-width:900px){.kb-primo{grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:56px;align-items:start}}
+.kb-primo .kb-foto{max-width:520px}
+
+/* Leonardo e Valentino: due profili affiancati, foto più piccola accanto al testo */
+.kb-coppia{display:grid;gap:40px;margin-top:clamp(40px,5vw,72px)}
+@media (min-width:1100px){.kb-coppia{grid-template-columns:1fr 1fr;gap:48px}}
+.kb-prof{display:grid;gap:20px;align-content:start}
+.kb-prof .kb-foto img{aspect-ratio:3/2}
+.kb-foto-l img{object-position:50% 22%}
+.kb-foto-v img{object-position:55% 46%}
+@media (min-width:760px) and (max-width:1099px){.kb-prof{grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:28px}.kb-prof .kb-foto img{aspect-ratio:4/5}}
+.kb-prof .kb-nome{font-size:clamp(2rem,3.4vw,2.8rem)}
+.kb-fonti{margin-top:clamp(36px,4vw,56px);font-size:.84rem;color:var(--grigio-2);max-width:70em}
+.kb-fonti a{color:var(--grigio);text-decoration:underline;text-underline-offset:3px;display:inline-block;min-height:28px}
+
+/* il valore della collaborazione */
+.kb-tre{margin:0;padding:0;list-style:none;display:grid;gap:0;border-top:1px solid var(--linea)}
+@media (min-width:900px){.kb-tre{grid-template-columns:repeat(3,minmax(0,1fr))}.kb-tre li+li{padding-left:28px;border-left:1px solid var(--linea)}.kb-tre li{padding-right:28px}}
+.kb-tre li{display:flex;flex-direction:column;gap:10px;padding-top:24px;padding-bottom:24px;border-bottom:1px solid var(--linea)}
+@media (min-width:900px){.kb-tre li{border-bottom:0}}
+.kb-tre .num{font:800 1.2rem/1 var(--disp);color:var(--rosso)}
+.kb-tre h3{margin:0;font:800 1.6rem/1 var(--disp);letter-spacing:.03em;text-transform:uppercase}
+.kb-tre p{color:var(--grigio);font-size:.95rem}
+.kb-tre .link-forte{display:inline-flex;align-items:center;min-height:44px;align-self:flex-start;margin-top:auto}
+.kb-tre .kb-nota{font-size:.86rem;color:var(--grigio-2)}
+
+/* il codice */
+.kb-van{display:grid;gap:24px}
+@media (min-width:980px){.kb-van{grid-template-columns:1fr auto;align-items:end;gap:48px}}
+.kb-van .titolo{max-width:none}
+
+/* be a KartLabber */
+.kb-perche{margin:0;padding:0;list-style:none;display:grid;border-top:1px solid var(--linea)}
+@media (min-width:900px){.kb-perche{grid-template-columns:repeat(3,minmax(0,1fr))}.kb-perche li+li{padding-left:24px;border-left:1px solid var(--linea)}}
+.kb-perche li{display:grid;gap:6px;align-content:start;padding:18px 24px 18px 0;border-bottom:1px solid var(--linea)}
+.kb-perche .num{font:800 1.2rem/1 var(--disp);color:var(--rosso)}
+.kb-perche b{font-weight:600;font-size:1.06rem}
+.kb-perche li>span:last-child{color:var(--grigio);font-size:.93rem}
+.kb-diventa-az{display:flex;flex-wrap:wrap;align-items:center;gap:12px 20px;margin-top:28px}
+.kb-diventa-az p{color:var(--grigio);font-size:.93rem}
+.kb-scout{margin-top:clamp(36px,4vw,56px);padding:20px 22px;border:1px solid var(--linea);border-radius:14px;display:grid;gap:8px;max-width:52em}
+.kb-scout h3{margin:0;font:600 1.1rem/1.3 var(--testo)}
+.kb-scout p{color:var(--grigio);font-size:.93rem}
+.kb-scout p b{color:var(--bianco);font-weight:600}
+.kb-scout .link-forte{display:inline-flex;align-items:center;min-height:44px;justify-self:start}
+.finale .azioni{display:flex;flex-wrap:wrap;gap:12px}
+
+/* tema chiaro */
+html[data-tema="chiaro"] .kb-arrivo{color:var(--inchiostro)}
+
+/* telefono */
+@media (max-width:759px){
+  .sez.apertura{padding-top:32px;padding-bottom:28px}
+  .kb-indice a{padding:12px 0}
+  .kb-indice b{font-size:1.2rem}
+  .kb-primo .kb-foto,.kb-prof .kb-foto{max-width:none}
+  .kb-primo .kb-foto img{aspect-ratio:4/4.2}
+  .kb-prof .kb-foto img{aspect-ratio:4/3.2}
+  .kb-nome{font-size:2.6rem}
+  .kb-prof .kb-nome{font-size:2.2rem}
+  .kb-testo{gap:12px}
+  .kb-palm div{padding:10px 0;grid-template-columns:2.9em 1fr}
+  .kb-coppia{gap:48px}
+  .kb-tre li{padding:18px 0}
+  .kb-perche li{padding:14px 0}
+  .finale{padding:64px 0}
+}
+

@@ -1,0 +1,37 @@
+/* DIR-01 · diretta ai box (1/12/2026): pagina /diretta/box/ su fondo bianco, per gli amministratori. Stessi font e palette del sito; viola solo per il giro più veloce (richiesta di Salvo, come in F1). */
+html[data-tema="chiaro"] #rental p{color:#2A2F33}
+html[data-tema="chiaro"] .r-err{color:#B3140C!important}
+.bx-pagina main{padding-top:8px}
+.bx-testa{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.bx-testa h1{margin:0}
+.bx-live{display:inline-flex;align-items:center;gap:8px;font:700 .8rem/1 var(--testo,Barlow),sans-serif;letter-spacing:.08em;color:#0E1012;padding:8px 12px;border:1.5px solid #0E1012;border-radius:999px}
+.bx-live::before{content:"";width:9px;height:9px;border-radius:50%;background:#1F8A55;animation:bxPulsa 1.6s infinite}
+.bx-live.bx-off{border-color:var(--rosso);color:#B3140C}.bx-live.bx-off::before{background:var(--rosso);animation:none}
+@keyframes bxPulsa{50%{opacity:.25}}
+.bx-mappa{display:block;width:100%;max-height:52vh;margin:14px 0 6px}
+.bx-asf{fill:none;stroke:#3A3F44;stroke-width:9;stroke-linejoin:round}
+.bx-mez{fill:none;stroke:#F5F5F2;stroke-width:.6;stroke-dasharray:3 4}
+.bx-via{fill:var(--rosso)}
+.bx-k{transition:transform 1s linear}
+.bx-k circle{fill:#0E1012;stroke:#fff;stroke-width:2}
+.bx-k text{fill:#fff;font:700 9.5px/1 Barlow,sans-serif;text-anchor:middle}
+.bx-k1 circle{fill:var(--rosso)}
+.bx-kp{opacity:.35}
+.bx-class{list-style:none;padding:0;margin:10px 0 8px;display:grid;gap:6px}
+.bx-class li{display:grid;grid-template-columns:1.6em auto 1fr repeat(3,auto);align-items:center;gap:10px;padding:10px 12px;border-radius:var(--r,10px);background:#F2F2EF;color:#0E1012}
+.bx-class li.bx-perso{opacity:.5}
+.bx-class li.bx-vuoto{display:block;background:none;color:#2A2F33;padding:8px 0}
+.bx-pos{font:800 1.3rem/1 var(--disp);color:#0E1012}
+.bx-num{display:inline-flex;align-items:center;justify-content:center;min-width:2.2em;height:2.2em;padding:0 .3em;border-radius:50%;background:#0E1012;color:#fff;font:800 1.05rem/1 var(--disp)}
+.bx-num.bx-primo{background:var(--rosso)}
+.bx-chi{display:grid;min-width:0}.bx-chi b{font:800 1.25rem/1 var(--disp);letter-spacing:.02em}
+.bx-chi small,.bx-t small{display:block;font-size:.72rem;color:#5A6066;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bx-t{font:800 1.05rem/1.1 var(--disp);text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.bx-viola,.bx-t.bx-viola{color:#7B2CBF}
+.bx-leg{font-size:.78rem;color:#5A6066!important;margin:4px 0 20px}
+@media (max-width:560px){.bx-class li{grid-template-columns:1.3em auto 1fr auto auto;gap:8px;padding:9px 10px}.bx-ult{display:none}.bx-t{font-size:.98rem}}
+.bx-pagina header.rt{padding:10px 0}.bx-pagina header.rt img{height:22px;width:auto}
+.bx-pagina .r-circ{margin:6px 0 4px}
+#rental .bx-testa h1{font-size:clamp(1.7rem,6vw,2.6rem);line-height:.9}
+#rental .bx-testa h1 em{display:inline;margin-left:.25em}
+@media (min-width:1000px){.bx-corpo{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:32px;align-items:start}.bx-mappa{max-height:72vh}}

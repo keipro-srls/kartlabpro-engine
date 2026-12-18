@@ -1,0 +1,311 @@
+/* KartLab Pro · app V4 (2.0.0) · grafica del sito V4 sopra l'app di sempre.
+   Vale solo con html.v4 (js/app/00-v4.js). Qui cambiano colori, caratteri, spazi e forme: nessuna funzione, nessun calcolo.
+   Identità: rosso racing #E31B23, nero #0B0C0D, antracite; Big Shoulders Display per titoli e numeri, Barlow per i testi.
+   Grafici: «Tu» resta arancio, il riferimento grigio, il migliore rosso (decisione di Salvo, 15/11/2026). */
+
+/* ---------- 1. colori: scuro (predefinito) ----------
+   :root.v4 (non html.v4): deve vincere sui :root[data-theme] di app.css, che hanno lo stesso peso e vengono prima */
+:root.v4,:root.v4[data-theme]{
+  --rosso:#E31B23; --rosso-scuro:#B8141B; --rosso-tenue:rgba(227,27,35,.16);
+  --bg:#0B0C0D; --surface:#141719; --soft:#1B1F22; --ink:#F4F5F2; --muted:#A3AAAF; --line:#2A2F33; --line-forte:#3B4146;
+  --ref:#C3CBD0; --you:#F5A524; --gain:#3CC489; --loss:#F0685C;
+  --asphalt:#0B0C0D; --asphalt2:#141719; --onasph:#F4F5F2; --onasph-muted:#A3AAAF; --brand:#E31B23; --onbrand:#fff;
+  /* --kerb nell'app è quasi sempre il fondo dei pulsanti col testo bianco: resta il rosso pieno (bianco sopra 4,72:1).
+     Per le scritte rosse piccole c'è --kerb-testo, un filo più chiaro sullo scuro (4,9:1). (B3: nella B1 era #F2444B anche sui fondi, bianco sopra solo 3,68:1) */
+  --kerb:#E31B23; --kerb-testo:#F2444B;
+  /* il riquadro d'azione di In pista è a colori rovesciati (chiaro sullo scuro): lì dentro servono grigio e rosso da fondo chiaro */
+  --ck-muted:#4B5257; --ck-loss:#C42B22; --ck-rosso:#C8161D;
+  --oro:#D9B23A; --argento:#B9C3CA; --bronzo:#D08A50; --ambra:#E0A526;
+  --display:"Big Shoulders Display","Barlow Condensed","Arial Narrow",sans-serif;
+  --sten:"Big Shoulders Display","Barlow Condensed","Arial Narrow",sans-serif;
+  --body:"Barlow",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --r:10px; --rr:14px; --esci:cubic-bezier(.23,1,.32,1);
+  color-scheme:dark;
+}
+/* chiaro: solo se il pilota lo sceglie, o «Auto» con il telefono in chiaro */
+
+:root.v4[data-theme="light"]{
+  --bg:#FFFFFF; --surface:#F3F3F0; --soft:#E8E8E4; --ink:#121416; --muted:#4B5257; --line:#D5D6D1; --line-forte:#B9BBB5;
+  --ref:#3B4650; --you:#A35600; --gain:#126B42; --loss:#C42B22;
+  --asphalt:#121416; --asphalt2:#1B1F22; --onasph:#F4F5F2; --onasph-muted:#A3AAAF; --kerb:#C8161D; --kerb-testo:#C8161D; --rosso-tenue:rgba(227,27,35,.11);
+  --ck-muted:#A3AAAF; --ck-loss:#F0685C; --ck-rosso:#FF6B5E;
+  --oro:#7A5B00; --argento:#55616A; --bronzo:#8A4A16; --ambra:#7E5600;
+  color-scheme:light;
+}
+@media (prefers-color-scheme: light){
+  :root.v4:not([data-theme]){
+    --bg:#FFFFFF; --surface:#F3F3F0; --soft:#E8E8E4; --ink:#121416; --muted:#4B5257; --line:#D5D6D1; --line-forte:#B9BBB5;
+    --ref:#3B4650; --you:#A35600; --gain:#126B42; --loss:#C42B22;
+    --asphalt:#121416; --asphalt2:#1B1F22; --kerb:#C8161D; --kerb-testo:#C8161D; --rosso-tenue:rgba(227,27,35,.11);
+    --ck-muted:#A3AAAF; --ck-loss:#F0685C; --ck-rosso:#FF6B5E;
+    --oro:#7A5B00; --argento:#55616A; --bronzo:#8A4A16; --ambra:#7E5600;
+    color-scheme:light;
+  }
+}
+
+/* contrasto verificato (WCAG AA, testo normale 4,5:1) sul fondo, sui riquadri e sui riquadri chiari, nei due temi:
+   scuro  testo 15,2–17,9 · secondario 7,1–8,3 · Tu 8,1–9,6 · rif. 10,1–11,9 · guadagno 7,5–8,8 · perdita 5,4–6,4 · rosso testo 4,5–5,3
+   chiaro testo 15,0–18,5 · secondario 6,5–7,9 · Tu 4,4–5,4 · rif. 7,9–9,6 · guadagno 5,3–5,9 · perdita 4,6–5,7 · rosso testo 4,8–5,9
+   bianco sul rosso dei pulsanti 4,72 (scuro) e 5,9 (chiaro). Il rosso pieno sul nero come grafica (bordi, icone, numeri grandi) 3,5–4,2, sopra il 3:1. Tu sul chiaro 4,4 solo sui riquadri grigi più scuri (sopra il 3:1 per numeri grandi e linee). */
+
+/* ---------- 2. base e caratteri ---------- */
+/* fondo, testo e caratteri arrivano dai colori qui sopra (body, h1-h3 di app.css li usano già) */
+:where(html.v4) body{text-rendering:optimizeLegibility}
+:where(html.v4) :is(h1,h2,h3){font-weight:800;letter-spacing:.005em}
+:where(html.v4) .num,:where(html.v4) table{font-variant-numeric:tabular-nums}
+:where(html.v4) ::selection{background:var(--rosso);color:#fff}
+:where(html.v4) button:focus-visible,:where(html.v4) input:focus-visible,:where(html.v4) select:focus-visible,:where(html.v4) textarea:focus-visible,
+:where(html.v4) summary:focus-visible,:where(html.v4) a:focus-visible,:where(html.v4) [tabindex]:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+
+/* ---------- 3. testata ---------- */
+:where(html.v4) .appbar{background:color-mix(in srgb,var(--bg) 92%,transparent);border-bottom:1px solid var(--line)}
+:where(html.v4) .appbar::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:2px;background:var(--rosso);transform-origin:left;opacity:.9}
+:where(html.v4) .themebtn{border-radius:var(--r);border:1px solid var(--line-forte);background:transparent;color:var(--ink)}
+
+/* ---------- 4. pulsanti ---------- */
+/* :where() tiene basso il peso: i pulsanti con un loro stile in un contesto (es. sulle fasce scure) restano come sono */
+:where(html.v4) .btn{border-radius:var(--r);border-color:var(--rosso);background:var(--rosso);color:#fff;font-weight:700;min-height:44px;
+  transition:background .2s ease,border-color .2s ease,transform .16s var(--esci)}
+/* i pulsanti «ghost» tengono il loro colore; nella V4 il bordo è neutro, non rosso */
+:where(html.v4) .btn.ghost{border-color:var(--line-forte)}
+:where(html.v4) .btn:active:not(:disabled){transform:scale(.97)}
+@media (hover:hover){
+:where(html.v4) .btn:not(.ghost):not(:disabled):hover{background:var(--rosso-scuro);border-color:var(--rosso-scuro)}
+}
+
+/* ---------- 5. riquadri, campi, tabelle ----------
+   Niente regole larghe sui riquadri: prendono fondo e bordi dai colori qui sopra e tengono i loro accenti
+   (es. il filetto arancio del «Consiglio del momento»). */
+:where(html.v4) input::placeholder,:where(html.v4) textarea::placeholder{color:var(--muted)}
+:where(html.v4) input[type=checkbox],:where(html.v4) input[type=radio],:where(html.v4) input[type=range]{accent-color:var(--rosso)}
+:where(html.v4) dialog::backdrop{background:rgba(0,0,0,.6)}
+
+/* ---------- 6. barra in basso e schede delle sezioni ---------- */
+html.v4 #rdBar{background:color-mix(in srgb,var(--bg) 94%,transparent);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-top:1px solid var(--line)}
+html.v4 #rdBar button{color:var(--muted)}
+html.v4 #rdBar button.on{color:var(--ink)}
+html.v4 #rdBar button.on svg{color:var(--rosso)}
+html.v4 #rdSez .rdsg{background:var(--surface);border-color:var(--line);border-radius:var(--rr)}
+html.v4 #rdSez .rdsg button{color:var(--muted);border-radius:var(--r);font-weight:600}
+html.v4 #rdSez .rdsg button[aria-selected=true]{background:var(--rosso);color:#fff}
+
+/* ---------- 7. movimento ridotto ---------- */
+@media (prefers-reduced-motion: reduce){html.v4 *{transition-duration:.01ms!important;animation-duration:.01ms!important}}
+
+/* ---------- 8. Analisi (B2) ----------
+   Solo grafica: i comandi, i calcoli, la mappa satellitare e i grafici sono quelli di sempre. */
+/* scelte a due o tre voci (Per pilota / Gas e freno, Velocità / Dove c'è margine…): attiva in chiaro pieno,
+   così non si confonde con l'arancio di «Tu» né con il rosso delle schede */
+html.v4 :is(#view-tel,#view-analisi,#view-dove,#view-studia,#view-linee,#view-tenuta) .seg{border:1px solid var(--line-forte);border-radius:var(--r);background:var(--bg)}
+html.v4 :is(#view-tel,#view-analisi,#view-dove,#view-studia,#view-linee,#view-tenuta) .segb{color:var(--muted);min-height:38px;padding:6px 14px;transition:background .2s ease,color .2s ease}
+html.v4 :is(#view-tel,#view-analisi,#view-dove,#view-studia,#view-linee,#view-tenuta) .seg .segb[aria-pressed="true"]{background:var(--ink);color:var(--bg)}
+
+/* la mappa satellitare di Confronta: stessa mappa, stessi comandi; cambiano solo cornice, fondini e caratteri */
+html.v4 #mgBox .mgmap{border-radius:var(--rr);border:1px solid var(--line)}
+html.v4 #mgBox .mgtop{background:linear-gradient(rgba(11,12,13,.82),rgba(11,12,13,.42));font-family:var(--body)}
+html.v4 #mgBox .mgtop b{font-family:var(--display);font-size:1rem;letter-spacing:.01em;font-variant-numeric:tabular-nums}
+html.v4 #mgBox .mggap{background:rgba(11,12,13,.86);font-family:var(--display);font-size:1.35rem;font-variant-numeric:tabular-nums}
+html.v4 #mgBox .mgped{background:rgba(11,12,13,.78);border:1px solid rgba(255,255,255,.08)}
+html.v4 #mgBox .mgfs{background:rgba(11,12,13,.84);border-radius:var(--r);border:1px solid rgba(255,255,255,.12)}
+html.v4 #mgBox .leaflet-bar{border:1px solid rgba(255,255,255,.12);border-radius:var(--r);overflow:hidden;box-shadow:none}
+html.v4 #mgBox .leaflet-bar a{width:40px;height:40px;line-height:40px;background:rgba(11,12,13,.84);color:#fff;border-bottom-color:rgba(255,255,255,.12)}
+html.v4 #mgBox .leaflet-bar a:hover{background:#141719}
+html.v4 #mgBox .mgctl{gap:10px 14px}
+html.v4 #mgBox #mgT{accent-color:var(--rosso);height:32px}
+html.v4 #mgBox.mgfull{background:#0B0C0D}
+/* CONFRONTA-QUALITA-01: valori, distacco e pedali sono nella colonna accanto alla mappa, non più sopra: niente fondini */
+html.v4 #mgBox .mgcol .mgtop,html.v4 #mgBox .mgcol .mggap,html.v4 #mgBox .mgcol .mgped{background:none;border:0}
+
+/* salti alle parti del confronto e alle curve (js/app/76-v4-analisi.js) */
+html.v4 .v4salti{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 6px}
+html.v4 .v4salto{flex:none;min-height:40px;padding:8px 14px;border-radius:999px;border:1px solid var(--line-forte);background:var(--surface);color:var(--ink);
+  font:600 .9rem/1.2 var(--body);cursor:pointer;transition:border-color .2s ease,background .2s ease,transform .16s var(--esci)}
+html.v4 .v4salto:active{transform:scale(.97)}
+@media (hover:hover){html.v4 .v4salto:hover{border-color:var(--ink)}}
+html.v4 .v4curve{margin:10px 0 14px}
+/* OT-05: sul telefono le schede di «Cosa fare in ogni curva» si aprono con un tocco (76-v4-analisi.js); sul computer tutte aperte */
+@media (max-width:760px){
+html.v4 #stepsBox .tstep .tsh[role=button]{cursor:pointer;min-height:44px;align-items:center;-webkit-tap-highlight-color:transparent}
+html.v4 #stepsBox .tstep .tsh[role=button]>b{margin-right:auto}
+html.v4 #stepsBox .tstep .tsh[role=button]::after{content:"−";flex:none;margin-left:10px;font-size:1.25rem;line-height:1;color:var(--muted)}
+html.v4 #stepsBox .tstep.v4chiusa .tsh[role=button]::after{content:"+"}
+html.v4 #stepsBox .tstep.v4chiusa>:not(.tsh){display:none!important}
+html.v4 #stepsBox .tstep.v4chiusa{padding-bottom:4px}
+html.v4 #stepsBox .tstep .tsh[role=button]:focus-visible{outline:2px solid var(--ink);outline-offset:4px;border-radius:6px}
+/* OT-05: «Vai a una curva» ripeteva l'elenco delle schede, che ora si aprono dall'intestazione */
+html.v4 #v4Curve{display:none!important}
+/* OT-05: a confronto fatto la scelta dei giri diventa la barra #v4Scelta; «Cambia» la riapre */
+html.v4 #view-tel.v4compatta .libpick,html.v4 #view-tel.v4compatta #telManual{display:none!important}
+html.v4 .v4scelta-fuori{margin:12px 0 0}html.v4 .v4scelta-fuori .teobar{margin-top:12px}
+html.v4 .v4scelta{margin:12px 0 0;padding:12px 14px;border:1px solid var(--line-forte);border-radius:12px;background:var(--surface)}
+html.v4 .v4sc-giri{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+html.v4 .v4sc-g{display:flex;flex-direction:column;gap:2px;min-width:0;padding-left:10px;border-left:4px solid var(--ref)}
+html.v4 .v4sc-g.y{border-left-color:var(--you)}
+html.v4 .v4sc-g i{display:none}
+html.v4 .v4sc-n{font-size:.8rem;font-weight:600;color:var(--muted)}
+html.v4 .v4sc-g b{font:800 1.45rem/1.05 var(--display);font-variant-numeric:tabular-nums}
+html.v4 .v4sc-g small{font-size:.78rem;line-height:1.25;color:var(--muted);overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;word-break:break-word}
+html.v4 .v4sc-cambia{display:block;margin:10px 0 0 auto;min-height:44px;padding:0 20px;border-radius:999px;border:1px solid var(--line-forte);background:var(--bg);color:var(--ink);font:600 .95rem/1 inherit;cursor:pointer}
+}
+html.v4 .v4curve .v4salto{display:flex;flex-direction:column;align-items:flex-start;gap:2px;border-radius:var(--r);padding:7px 12px;text-align:left}
+html.v4 .v4curve .v4salto .n{font-weight:700}
+html.v4 .v4curve .v4salto .v{font-size:.8rem;color:var(--muted);font-variant-numeric:tabular-nums}
+html.v4 .v4curve .v4salto.perdi .v{color:var(--loss)}
+html.v4 .v4curve .v4salto.guadagni .v{color:var(--gain)}
+html.v4 .v4curve .v4salto.peggio{border-color:var(--rosso);box-shadow:inset 0 0 0 1px var(--rosso)}
+html.v4 :is(#results>*,#stint,#history,.tstep){scroll-margin-top:72px}
+
+/* ---------- 8b. Turni (B3) ----------
+   Turni fatti, Carica i giri e In pista: stessi pulsanti, stessi passi, stessi dati. Cambia solo l'aspetto. */
+/* scritte rosse piccole: il colore leggibile */
+html.v4 #view-storico .rdgiri i.best,html.v4 sup.m2plus{color:var(--kerb-testo)}
+/* sotto ogni turno e sotto la giornata: i comandi diventano pulsanti piccoli, non più link sottolineati (si toccano meglio col dito) */
+html.v4 #view-storico .tbtns{gap:6px}
+html.v4 #view-storico .lbtns{gap:8px;flex-wrap:wrap}
+html.v4 #view-storico :is(.tbtns,.lbtns) .linkbtn{display:inline-flex;align-items:center;min-height:36px;padding:6px 12px;border:1px solid var(--line-forte);border-radius:999px;
+  background:transparent;color:var(--ink);text-decoration:none;font:600 .86rem/1.2 var(--body);transition:border-color .2s ease,background .2s ease,transform .16s var(--esci)}
+html.v4 #view-storico :is(.tbtns,.lbtns) .linkbtn:active{transform:scale(.97)}
+@media (hover:hover){html.v4 #view-storico :is(.tbtns,.lbtns) .linkbtn:hover{border-color:var(--ink)}}
+html.v4 #view-storico .tbtns .ttab[aria-expanded="true"]{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+html.v4 #view-storico .lbtns .ldel{color:var(--loss);border-color:color-mix(in srgb,var(--loss) 50%,transparent)}
+/* la scheda del turno: un riquadro come gli altri, titolo dritto (il resto dell'app V4 non usa il corsivo) */
+html.v4 #view-storico .turno .thd b{font-style:normal;letter-spacing:.02em}
+html.v4 #view-storico .rdtesta h1{font-weight:800}
+/* la data della giornata: col tema chiaro i numeri erano bianchi su fondo chiaro (succede anche oggi) */
+html.v4.ridisegno #view-storico.rd-turni .ucard .udate{color:var(--ink)}
+html.v4.ridisegno #view-storico.rd-turni .ucard .udate span{color:var(--muted)}
+/* «record personale»: oggi scritta verde sul rosso (si legge male); in V4 bianco sul rosso, il rosso del migliore */
+html.v4.ridisegno #view-storico.rd-turni .ucard .pb{color:#fff;background:var(--kerb)}
+/* In pista, riquadro d'azione (Sei al box, Che turno è?, Gonfia a…): grigi e rossi leggibili sul suo fondo rovesciato.
+   Oggi «Che turno è?» era 2,2:1 e le pressioni rosse 2,4:1. I riquadri verde (in pista) e chiaro (fine) restano come sono. */
+html.v4 .ckact:not(.run):not(.fine){--muted:var(--ck-muted);--loss:var(--ck-loss)}
+html.v4 .ckact:not(.run):not(.fine) h3 b{color:var(--ck-rosso)}
+
+/* ---------- 8c. Home (B4) ----------
+   Stessi riquadri, stessi dati, stessi collegamenti e lo stesso ordine (Carica i giri e Sono in pista sotto «Il tuo giro», scelta di Salvo).
+   Cambia la leggibilità: sul telefono le strisce della carta del pilota restano in alto a destra e non passano più sotto numeri e scritte. */
+@media (max-width:640px){
+  html.v4 #view-home .hcarta::before{-webkit-mask-image:linear-gradient(180deg,#000 0,#000 30%,transparent 52%);mask-image:linear-gradient(180deg,#000 0,#000 30%,transparent 52%)}
+}
+/* il riquadro «Il tuo n°» vuoto: fondo scuro pieno, così la scritta si legge anche sopra la striscia */
+html.v4 #view-home .hcarta .hcnum.vuoto{background:rgba(11,12,13,.78)}
+/* «Nessuna uscita in programma» sopra la foto: grigio più chiaro (oggi 3,2:1, ora oltre 5:1) */
+html.v4 #view-home .khero .kk{color:#D5DADD}
+/* lucchetti «Pro» (dal 25/11/2026 si vende solo il Pro): pastiglia rossa piena con scritta bianca (5,9:1), uguale nei due temi e su ogni fondo */
+html.v4 .lk{background:#C8161D;color:#fff}
+/* dentro i pulsanti rossi (Carica i giri, In pista) la pastiglia resta bianca, con la scritta rossa scura (5,9:1) */
+html.v4 :is(.hbig.pri,.ipcta) .lk{background:#fff;color:#C8161D}
+/* «Il primo passo» (chi non ha ancora giri): il riquadro era pensato scuro con bordi bianchi; col tema scuro diventava chiaro
+   e i bordi dei cronometri sparivano. In V4 resta sempre scuro, in tutti e due i temi */
+html.v4 .hprima{--ink:#14181D;--surface:#F4F5F2;--muted:#A3AAAF;border:1px solid var(--line-forte)}
+
+/* ---------- 8d. Kart e Tu (B5) ----------
+   Stesse pagine, stessi comandi, stessi dati. Cambia la leggibilità delle scritte colorate. */
+/* scritte nel colore della marca (titoletti, frecce ▾ e ›, «scheda completa», «Cambia come lo paghi»…): il colore della marca resta
+   su fondi, strisce e bordi; le scritte usano il rosso leggibile (sullo scuro #F2444B, sul chiaro #C8161D). Solo pagine di Kart e Tu. */
+html.v4 :is(#view-setup,#view-gom,#view-kart,#view-manut,#view-mag,#view-pesi,#view-profilo,#view-team,#view-cal,#view-gare,#view-classifiche,#view-camp,#view-costi,#view-piste,#view-compagni,#view-crono)
+  :is(.gmese,.pfsec,.psec,.nearbox .pnear em,.euok,.ctile i,.ctdm,.pmod,.cgpos b,.pfgt){color:var(--kerb-testo)}
+/* le frecce sono pseudo-elementi: vanno scritte a parte (dentro :is() non valgono) */
+html.v4 .pieg>.phd::after,html.v4 #view-manut details.mgrp>summary::after,html.v4 #view-costi details.cprezzi>summary::after,
+html.v4 #view-costi .ctdev>summary span::after{color:var(--kerb-testo)}
+html.v4 .csez{color:var(--kerb-testo)!important}
+html.v4 .pianobtn.l4{color:var(--kerb-testo)}
+html.v4 .pianopop .betacod summary{color:var(--kerb-testo)}
+/* il riquadro rosso del totale in Costi resta con la freccia bianca */
+html.v4 #view-costi .ctile.tgt i{color:#fff}
+/* Profilo: la freccia della videochiamata nel rosso leggibile */
+html.v4 #view-profilo .vcinv i{color:var(--kerb-testo)}
+/* Piste, scheda scura della pista: il link «Profilo» prende il colore della frase intorno (col tema chiaro era grigio scuro sul nero, 1,9:1) */
+html.v4 #view-piste .tfacts .linkbtn{color:inherit}
+/* Piste: «Percorso su Google Maps» scritta bianca sul rosso (era scura, 4,1:1) */
+html.v4 #view-piste .btn:not(.ghost){color:#fff}
+/* Classifiche: oro, argento e bronzo dei primi tre leggibili in tutti e due i temi */
+html.v4 #view-classifiche table tbody tr:nth-child(1) td:first-child{color:var(--oro)}
+html.v4 #view-classifiche table tbody tr:nth-child(2) td:first-child{color:var(--argento)}
+html.v4 #view-classifiche table tbody tr:nth-child(3) td:first-child{color:var(--bronzo)}
+/* Gomme: «Affidabilità media» color ambra leggibile anche sul chiaro */
+html.v4 .gtp .aff.media{color:var(--ambra)}
+
+/* ---------- 9. correzioni valide anche con la V4 spenta ---------- */
+/* La pista sul computer: i quattro numeri della curva (nel riquadro stretto a destra) uscivano di 118 px e la pagina scorreva di lato.
+   Ora vanno a capo quando non ci stanno: quattro in fila dove c'è posto, due per riga nei riquadri stretti e sul telefono. */
+.anstats{grid-template-columns:repeat(auto-fit,minmax(min(100%,8.5rem),1fr))}
+.anstats>div{min-width:0}
+/* «Tu» sulla mappa satellitare (js/mappa-giri.js): la foto è scura anche col tema chiaro, quindi l'arancio resta quello pieno */
+:root.v4{--you-foto:#F5A524}
+
+/* ===== 10 · Guide delle pagine (B6, js/app/77-v4-guide.js) =====
+   Link «Come funziona questa pagina» fuori dalle schede (Home, Tu e le sue pagine) e finestra della guida:
+   foglio a tutto schermo sul telefono, finestra al centro sul computer. Schermata, passo, testo, Indietro/Avanti, altre guide e video di prima. */
+:where(html.v4) .v4guida{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 4px;border:0;background:none;color:var(--muted);font:600 .85rem var(--body,system-ui,sans-serif);cursor:pointer;text-decoration:underline;text-underline-offset:3px;text-decoration-color:var(--line-forte)}
+:where(html.v4) .v4guida svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
+:where(html.v4) #rdSez .v4guida svg{width:12px;height:12px}
+:where(html.v4) .v4guida:hover{color:var(--ink)}
+:where(html.v4) .v4guida:focus-visible{outline:3px solid var(--kerb);outline-offset:2px;border-radius:6px}
+html.v4.ridisegno #view-home>.v4guida{order:9;align-self:flex-start}
+html.v4 .rdtesta>.v4guida{margin-top:4px}
+html.v4.v4guida-aperta{overflow:hidden}
+html.v4 #v4Guida{position:fixed;inset:0;margin:0;width:100%;max-width:none;height:100%;max-height:none;padding:0;border:0;background:var(--bg);color:var(--ink);overflow:auto;overscroll-behavior:contain}
+html.v4 #v4Guida::backdrop{background:rgba(0,0,0,.6)}
+html.v4 #v4Guida .v4gbox{display:flex;flex-direction:column;gap:12px;min-height:100%;padding:calc(10px + env(safe-area-inset-top)) 16px calc(16px + env(safe-area-inset-bottom));box-sizing:border-box;max-width:560px;margin:0 auto}
+html.v4 #v4Guida header{display:flex;align-items:center;gap:12px}
+html.v4 #v4Guida header h2{flex:1;margin:0;font:800 1.35rem/1.2 var(--display,var(--body,system-ui));font-style:normal;color:var(--ink)}
+html.v4 #v4Guida .v4gx{flex:none;width:44px;height:44px;border-radius:50%;border:1px solid var(--line-forte);background:var(--surface);color:var(--ink);font-size:1.5rem;line-height:1;cursor:pointer}
+html.v4 #v4Guida .v4gfoto{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:8px;display:grid;place-items:center;min-height:180px}
+html.v4 #v4Guida .v4gfoto img{display:block;max-width:100%;max-height:52vh;width:auto;height:auto;border-radius:8px}
+html.v4 #v4Guida .v4gtesto{min-height:7.5em}
+html.v4 #v4Guida .v4gn{margin:0;color:var(--muted);font-size:.85rem;font-weight:600}
+html.v4 #v4Guida .v4gt{margin:2px 0 4px;font-size:1.15rem;font-style:normal;color:var(--ink)}
+html.v4 #v4Guida .v4gp{margin:0;font-size:1rem;line-height:1.5;color:var(--ink)}
+html.v4 #v4Guida .v4gpunti{display:flex;justify-content:center;gap:4px}
+html.v4 #v4Guida .v4gpunti button{width:28px;height:28px;padding:0;border:0;background:none;cursor:pointer;display:grid;place-items:center}
+html.v4 #v4Guida .v4gpunti button::before{content:"";width:9px;height:9px;border-radius:50%;background:var(--line-forte)}
+html.v4 #v4Guida .v4gpunti button[aria-current=true]::before{background:var(--kerb);width:22px;border-radius:5px}
+html.v4 #v4Guida .v4gnav{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+html.v4 #v4Guida .v4gb{min-height:48px;border-radius:999px;border:1px solid var(--line-forte);background:var(--surface);color:var(--ink);font:700 1rem var(--body,system-ui);cursor:pointer}
+html.v4 #v4Guida .v4gb.pri{background:var(--kerb);border-color:var(--kerb);color:#fff}
+html.v4 #v4Guida .v4gb:disabled{opacity:.45;cursor:default}
+html.v4 #v4Guida :is(.v4gb,.v4gx,.v4gpunti button,.v4gvid button,select):focus-visible{outline:3px solid var(--kerb);outline-offset:2px}
+html.v4 #v4Guida .v4galtro{display:grid;gap:10px;margin-top:auto;padding-top:12px;border-top:1px solid var(--line);font-size:.9rem;color:var(--muted)}
+html.v4 #v4Guida .v4galtro label{display:flex;align-items:center;gap:10px;font-weight:600}
+html.v4 #v4Guida .v4galtro select{flex:1;min-width:0;min-height:44px;border-radius:10px;border:1px solid var(--line-forte);background:var(--surface);color:var(--ink);font:600 1rem var(--body,system-ui);padding:0 10px}
+html.v4 #v4Guida .v4gvid{display:flex;flex-wrap:wrap;align-items:center;gap:6px}
+html.v4 #v4Guida .v4gvid span{width:100%}
+html.v4 #v4Guida .v4gvid button{min-height:40px;padding:0 12px;border-radius:999px;border:1px solid var(--line-forte);background:none;color:var(--ink);font:600 .9rem var(--body,system-ui);cursor:pointer}
+@media (min-width:700px){
+  html.v4 #v4Guida{inset:auto;top:50%;left:50%;transform:translate(-50%,-50%);width:min(600px,92vw);height:auto;max-height:92vh;border-radius:18px;border:1px solid var(--line-forte);box-shadow:0 20px 60px rgba(0,0,0,.45)}
+  html.v4 #v4Guida .v4gbox{min-height:0;padding:18px 20px 20px}
+  html.v4 #v4Guida .v4gfoto img{max-height:46vh}
+}
+@media (prefers-reduced-motion:no-preference){html.v4 #v4Guida[open]{animation:v4gIn .18s cubic-bezier(.23,1,.32,1)}}
+@keyframes v4gIn{from{opacity:0}to{opacity:1}}
+
+/* ===== 11. B7 · una sola navigazione per formato (17/11/2026) =====
+   Fino a 1023 px la barra in basso; da 1024 px il menu a sinistra con in cima le 5 sezioni (js/app/79-v4-nav.js). */
+#v4Sez{display:none}
+@media (min-width:1024px){
+  html.v4 #rdBar{display:none!important}
+  html.v4.ridisegno body{padding-bottom:0}
+  html.v4.ridisegno .segnbtn{bottom:calc(24px + env(safe-area-inset-bottom,0px))}
+  html.v4.ridisegno .chatbtn{bottom:calc(76px + env(safe-area-inset-bottom,0px))}
+  html.v4.ridisegno .newstoast,html.v4.ridisegno .kinvp,html.v4.ridisegno .rsn-toast{bottom:calc(24px + env(safe-area-inset-bottom,0px))}
+  html.v4 #v4Sez{display:grid;gap:2px;margin:0 0 12px;padding:0 0 12px;border-bottom:1px solid var(--line)}
+  html.v4 #v4Sez button{display:flex;align-items:center;gap:12px;min-height:44px;padding:8px 12px;border:0;border-radius:10px;background:none;color:var(--muted);font:700 .95rem/1.1 var(--body,system-ui,sans-serif);text-align:left;cursor:pointer}
+  html.v4 #v4Sez svg{width:22px;height:22px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+  html.v4 #v4Sez button:hover{background:var(--surface);color:var(--ink)}
+  html.v4 #v4Sez button.on{background:var(--surface);color:var(--ink);font-weight:800}
+  html.v4 #v4Sez button.on svg{color:var(--kerb,#E31B23)}
+  html.v4 #v4Sez button:focus-visible{outline:3px solid var(--kerb,#E31B23);outline-offset:-3px}
+  /* OT-02 (17/11/2026, approvata da Salvo): sul computer il menu a sinistra ha solo le 5 sezioni, come la barra del telefono.
+     Il vecchio elenco a gruppi (#rdMenu, 68-ridisegno.js) ripeteva 17 voci già raggiungibili dalle sezioni, dalle schede
+     in alto e da Tu, a volte con nomi diversi. Resta nella pagina (nascosto) e torna intero per chi non ha la V4. */
+  html.v4.ridisegno #appnav #rdMenu{display:none!important}
+  html.v4.ridisegno #v4Sez{margin:0;padding:0;border-bottom:0}
+}
+/* APP-RENTAL (06/12/2026): l'app Rental è l'app Pro senza la parte del kart. In Home restano il tuo giro, «Sono in pista» (apre KeiBox),
+   il calendario e le statistiche; spariscono caricamento dei file del cronometro, scorciatoie e riquadri del kart (gomme, motore, checklist). */
+html.app-rental #hRow3,html.app-rental #hCheck,html.app-rental #hMotor,html.app-rental .rdcarica,html.app-rental #view-home label.hbig.pri{display:none!important}
+/* APP-RENTAL: nel Profilo spariscono i campi del kart (team, telaio, motore, cronometro); restano nome, età, città, categoria e colore */
+html.app-rental #pfForm label:has(#pfTeam),html.app-rental #pfForm label:has(#pfMarca),html.app-rental #pfForm label:has(#pfModello),html.app-rental #pfForm label:has(#pfAnno),html.app-rental #pfForm label:has(#pfMotM),html.app-rental #pfForm label:has(#pfMotore),html.app-rental #pfForm label:has(#pfLog){display:none!important}
+/* APP-RENTAL: «Carica i giri» (file del cronometro) battere la regola del ridisegno, che lo mostra con display:flex!important */
+html.app-rental.ridisegno #view-home .rdazioni .hbig.pri,html.app-rental #view-home .rdazioni .rdcarica{display:none!important}

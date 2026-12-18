@@ -1,0 +1,94 @@
+/* KartLab Pro · sito V4 · Come funziona */
+
+/* ===== Come funziona V1 · solo variabili e componenti di V3.8, Funzioni V1.1 e Team V1.1 ===== */
+#pista{padding-top:clamp(56px,6vw,96px)}
+
+/* fascia del giro di lavoro: Pista → Importazione → Analisi → Setup → Prossimo turno */
+.cf-ciclo-tit{font:800 1.15rem/1 var(--disp);letter-spacing:.06em;text-transform:uppercase;color:var(--grigio);margin:0 0 14px}
+.cf-ciclo ol{margin:0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(5,minmax(0,1fr))}
+.cf-ciclo li{position:relative;border-top:3px solid var(--linea-forte)}
+.cf-ciclo li.cf-ritorno{border-top-color:var(--rosso)}
+.cf-ciclo a,.cf-giro{display:grid;gap:4px;align-content:start;min-height:44px;height:100%;padding:16px 28px 16px 0;text-decoration:none;color:var(--bianco)}
+.cf-ciclo li+li a,.cf-ciclo li+li .cf-giro{padding-left:2px}
+.cf-ciclo li:not(:last-child)::after{content:"";position:absolute;right:12px;top:22px;width:9px;height:9px;border-top:2px solid var(--rosso);border-right:2px solid var(--rosso);transform:rotate(45deg)}
+.cf-ciclo .num{font:800 1.2rem/1 var(--disp);color:var(--rosso)}
+.cf-ciclo b{font-weight:600;font-size:1.05rem;line-height:1.25}
+.cf-ciclo small{font-size:.86rem;color:var(--grigio);line-height:1.35}
+.cf-ciclo a:hover b{text-decoration:underline;text-decoration-color:var(--rosso);text-underline-offset:4px}
+.cf-giro svg{width:22px;height:22px;color:var(--rosso)}
+.cf-poi{margin-top:14px;display:flex;flex-wrap:wrap;align-items:center;gap:0 18px;font-size:.92rem;color:var(--grigio)}
+.cf-poi a{display:inline-flex;align-items:center;min-height:44px;color:var(--bianco);font-weight:600;text-decoration:underline;text-decoration-color:var(--rosso);text-underline-offset:4px}
+.cf-passo,.cf-ancora{scroll-margin-top:80px}
+
+/* 01: cronometri e controlli prima di uscire */
+.cf-due{display:grid;gap:36px}
+@media (min-width:980px){.cf-due{grid-template-columns:1fr 1fr;gap:56px}}
+.cf-crono{margin:0;padding:0;list-style:none;border-top:1px solid var(--linea)}
+.cf-crono li{display:grid;grid-template-columns:minmax(0,9em) minmax(0,1fr);gap:2px 16px;padding:14px 0;border-bottom:1px solid var(--linea)}
+.cf-crono b{font:800 1.3rem/1.1 var(--disp);letter-spacing:.03em;text-transform:uppercase}
+.cf-mod{font-size:.88rem;color:var(--grigio);grid-column:1;grid-row:2}
+.cf-crono span:last-child{grid-column:2;grid-row:1/3;align-self:center;font-size:.95rem}
+.cf-nota{margin-top:16px;color:var(--grigio);font-size:.93rem;max-width:40em}
+.cf-check{margin:0;padding:0;list-style:none;counter-reset:ck;border-top:1px solid var(--linea)}
+.cf-check li{counter-increment:ck;display:grid;grid-template-columns:28px 1fr;gap:2px 12px;padding:14px 0;border-bottom:1px solid var(--linea)}
+.cf-check li::before{content:counter(ck);grid-row:1/3;font:800 1.2rem/1.2 var(--disp);color:var(--rosso)}
+.cf-check b{font-weight:600}
+.cf-check span{color:var(--grigio);font-size:.93rem}
+.cf-link{display:flex;flex-wrap:wrap;gap:0 20px;margin-top:12px}
+.cf-link a{display:inline-flex;align-items:center;min-height:44px}
+
+/* 02: i tre passi del caricamento */
+.cf-tre{margin:0;padding:0;list-style:none;display:grid;gap:0;border-top:1px solid var(--linea)}
+.cf-tre li{display:grid;grid-template-columns:44px 1fr;gap:16px;padding:18px 0;border-bottom:1px solid var(--linea)}
+.cf-n{display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:var(--rosso);color:#fff;font:800 1.2rem/1 var(--disp)}
+.cf-tre h3{margin:0 0 4px;font:600 1.12rem/1.3 var(--testo)}
+.cf-tre p{color:var(--grigio);font-size:.95rem;max-width:40em}
+.cf-sapere{margin:28px 0 0;display:grid;gap:12px}
+@media (min-width:760px) and (max-width:979px){.cf-sapere{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (min-width:1200px){.cf-sapere{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.cf-sapere div{display:grid;gap:6px;align-content:start;padding:16px 18px;border:1px solid var(--linea);border-radius:14px}
+.cf-sapere dt{font:800 1.1rem/1 var(--disp);letter-spacing:.04em;text-transform:uppercase}
+.cf-sapere dd{margin:0;color:var(--grigio);font-size:.92rem}
+
+/* 04: la funzione in arrivo resta distinta */
+.cf-arrivo h3{color:var(--grigio)!important}
+
+/* 05: quattro punti */
+@media (min-width:1100px){.cf-quattro{grid-template-columns:repeat(4,minmax(0,1fr))}}
+
+/* 06: una riga sola con il rimando */
+.cf-team .g-capo{margin-bottom:0}
+.cf-team-riga{display:grid;gap:24px}
+@media (min-width:980px){.cf-team-riga{grid-template-columns:1fr auto;align-items:end;gap:48px}}
+.finale .azioni{display:flex;flex-wrap:wrap;gap:12px}
+
+/* tema chiaro */
+html[data-tema="chiaro"] .cf-ciclo li{border-top-color:var(--linea-chiara)}
+html[data-tema="chiaro"] .cf-ciclo li.cf-ritorno{border-top-color:var(--rosso)}
+
+/* telefono */
+@media (max-width:759px){
+  #pista{padding-top:48px}
+  .cf-ciclo ol{grid-template-columns:1fr;border-left:3px solid var(--linea-forte);margin-left:2px}
+  .cf-ciclo li{border-top:0;border-bottom:1px solid var(--linea)}
+  .cf-ciclo li.cf-ritorno{border-bottom:0}
+  .cf-ciclo li::after{display:none}
+  .cf-ciclo a,.cf-giro,.cf-ciclo li+li a,.cf-ciclo li+li .cf-giro{grid-template-columns:44px auto 1fr;align-items:baseline;gap:0 10px;padding:10px 0 10px 14px}
+  .cf-giro svg{align-self:center;width:20px;height:20px}
+  .cf-ciclo small{text-align:right}
+  .cf-ciclo li.cf-ritorno{margin-left:-3px;border-left:3px solid var(--rosso)}
+  .cf-due{gap:28px}
+  .cf-crono li{grid-template-columns:1fr;padding:12px 0}
+  .cf-mod{grid-row:auto}
+  .cf-crono span:last-child{grid-column:1;grid-row:auto;font-size:.92rem}
+  .cf-crono b{font-size:1.2rem}
+  .cf-check li{padding:12px 0}
+  .cf-tre li{grid-template-columns:36px 1fr;gap:12px;padding:14px 0}
+  .cf-n{width:34px;height:34px;font-size:1.05rem}
+  .cf-sapere{margin-top:20px;gap:10px}
+  .cf-sapere div{padding:14px 16px;gap:4px}
+}
+@media (min-width:760px) and (max-width:979px){
+  .cf-ciclo b{font-size:.98rem}
+  .cf-ciclo a,.cf-giro{padding-right:24px}
+}

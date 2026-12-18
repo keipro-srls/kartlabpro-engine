@@ -1,0 +1,1 @@
+!function(){"use strict";window.KRENTAL_LISTINO={pass24:{cent:490,ore:24},abbonamenti:[{piano:"mensile",cent:990,mesi:1},{piano:"trimestrale",cent:2970,mesi:3},{piano:"semestrale",cent:4950,mesi:6},{piano:"annuale",cent:9900,mesi:12}],fondatore:{codice:"FONDATORE",posti:50,sconto:30,rental:{mensile:693,trimestrale:2079,semestrale:4158,annuale:8316}}}}();

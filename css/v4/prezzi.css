@@ -1,0 +1,16 @@
+/* KartLab Pro · sito V4 · solo Prezzi */
+
+/* piloti fondatori: contatore dei 50 posti ed elenco pubblico (stessi dati della pagina Prezzi di prima) */
+.fondatori{margin-top:24px;display:grid;gap:16px}
+.fondatori[hidden]{display:none} /* WEB-02.1: senza questa riga il riquadro si vedeva anche nascosto, con «0 su 50» quando il conteggio non arriva */
+.fondatori .grazie{color:var(--bianco);font-weight:600}
+.testa-f .contatore{font:900 clamp(2.4rem,5vw,3.4rem)/1 var(--disp);color:var(--rosso);display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.testa-f .contatore small{font:500 .95rem/1.3 var(--testo);color:var(--grigio)}
+.griglia-f{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:6px;max-width:420px}
+.griglia-f i{display:block;aspect-ratio:1;border-radius:4px;border:1px solid var(--linea-forte)}
+.griglia-f i.preso{background:var(--rosso);border-color:var(--rosso)}
+.fondatori .elenco{display:grid;gap:8px;grid-template-columns:repeat(auto-fill,minmax(200px,1fr))}
+.fondatori .pf{display:grid;grid-template-columns:auto 1fr;gap:10px;align-items:baseline;padding:10px 12px;border:1px solid var(--linea);border-radius:10px}
+.fondatori .pf b{font:800 1.1rem/1 var(--disp);color:var(--rosso)}
+.fondatori .pf strong{display:block;font-weight:600}
+.fondatori .pf em{font-style:normal;font-size:.86rem;color:var(--grigio)}

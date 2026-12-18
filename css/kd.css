@@ -1,0 +1,389 @@
+/* KartLab Pro 2.0 · Design System KD-04.1 (UI-01, 24/11/2026)
+   Riferimenti approvati da Salvo il 24/11/2026: KD041-01, 02, 03, 04 (variante normale), 05 (Design System), 07 (maiuscola iniziale).
+   KD041-06 (grafici) solo come direzione visiva: i grafici restano quelli della 1.24.0.
+   Vale SOLO con html.v4 (js/app/00-v4.js): chi non ha la V4 non vede nessuna differenza (prova tests/kd-fondamenta.spec.js).
+   Tre livelli: 1) colori semantici White/Dark (--kd-*), l'unico punto in cui i temi sono diversi;
+                2) ponte verso le variabili che l'app usa già (--bg, --surface, --ink…), così le pagine non ancora convertite
+                   e i grafici (che leggono --ref/--you/--gain/--loss al momento del disegno) seguono la palette senza toccare il loro codice;
+                3) componenti .kd-*, che usano solo i semantici e hanno lo stesso HTML nei due temi.
+   Nessun calcolo, nessuna funzione, nessuna libreria. */
+
+/* ---------- 1+2. colori: Dark (base della V4, come app-v4.css) ----------
+   Stessi selettori di app-v4.css e foglio caricato dopo: a parità di peso vince questo. */
+:root.v4,:root.v4[data-theme],.kd-tema-d{
+  --kd-bg:#0E1012; --kd-blocco:#1C2024; --kd-sel:#2B3035; --kd-tile:#2B3035;
+  --kd-testo:#F5F5F5; --kd-secondario:#A0A8AE; --kd-icona2:#7C858B; --kd-sep:#30363B;
+  --kd-rosso:#E31B23; --kd-link:#FF5A52; --kd-meglio:#2FB45A; --kd-peggio:#FF5A52;
+  --kd-dis-fondo:#24292D; --kd-dis-testo:#5C646A; --kd-sec-fondo:#2B3035;
+  --kd-rif:#C3CBD0; --kd-tu:#F5A524;
+  /* SET-02 (27/11/2026, approvati da Salvo): settori e micro settori. viola = migliore assoluto, verde = --kd-meglio, giallo = più lento */
+  --kd-viola:#B07CFF; --kd-giallo:#E5C800; --kd-giallo-fondo:transparent; --kd-giallo-testo:#E5C800; --kd-griglia:#2B3035; --kd-zero:#7C858B;
+  --kd-tip-fondo:#2B3035; --kd-tip-bordo:#3D444A;
+  --kd-barra:rgba(14,16,18,.92); --kd-barra-filo:#30363B; --kd-barra-on:#FF5A52; --kd-barra-off:#A0A8AE;
+  --kd-logo-w:none; --kd-logo-d:block;
+  color-scheme:dark;
+}
+:root.v4,:root.v4[data-theme]{
+  /* ponte: solo valori che hanno un corrispondente nella palette KD-04.1 */
+  --bg:#0E1012; --surface:#1C2024; --soft:#2B3035; --ink:#F5F5F5; --muted:#A0A8AE; --line:#30363B;
+  --ref:#C3CBD0; --you:#F5A524; --gain:#2FB45A; --loss:#FF5A52;
+  --asphalt:#0E1012; --asphalt2:#1C2024; --onasph:#F5F5F5; --onasph-muted:#A0A8AE;
+  --rosso:#E31B23; --brand:#E31B23; --kerb:#E31B23; --kerb-testo:#FF5A52;
+}
+/* ---------- White: predefinito della V4 (scelta di Salvo, 24/11/2026), o Automatico con il telefono in chiaro ---------- */
+:root.v4[data-theme="light"],.kd-tema-w{
+  --kd-bg:#FFFFFF; --kd-blocco:#F3F3F0; --kd-sel:#FFFFFF; --kd-tile:#FFFFFF;
+  --kd-testo:#121416; --kd-secondario:#4B5257; --kd-icona2:#7A8287; --kd-sep:#D5D6D1;
+  --kd-rosso:#E31B23; --kd-link:#C8161D; --kd-meglio:#126B42; --kd-peggio:#C42B22;
+  --kd-dis-fondo:#E7E8E3; --kd-dis-testo:#9AA0A4; --kd-sec-fondo:#F3F3F0;
+  --kd-rif:#3B4650; --kd-tu:#A35600;
+    --kd-viola:#7E22CE; --kd-giallo:#8F7700; --kd-giallo-fondo:#FBF1C2; --kd-giallo-testo:#121416; --kd-griglia:#E1E2DD; --kd-zero:#7A8287;
+  --kd-tip-fondo:#FFFFFF; --kd-tip-bordo:#D5D6D1;
+  --kd-barra:rgba(255,255,255,.92); --kd-barra-filo:#D5D6D1; --kd-barra-on:#C8161D; --kd-barra-off:#4B5257;
+  --kd-logo-w:block; --kd-logo-d:none;
+  color-scheme:light;
+}
+:root.v4[data-theme="light"]{
+  --bg:#FFFFFF; --surface:#F3F3F0; --ink:#121416; --muted:#4B5257; --line:#D5D6D1;
+  --ref:#3B4650; --you:#A35600; --gain:#126B42; --loss:#C42B22;
+  /* come app-v4.css in chiaro: il ponte scuro qui sopra ha lo stesso peso, quindi vanno riscritti */
+  --soft:#E8E8E4; --asphalt:#121416; --asphalt2:#1B1F22; --onasph:#F4F5F2; --onasph-muted:#A3AAAF;
+  /* rosso del marchio pieno per i fondi (bianco sopra 4,72:1). Le scritte rosse piccole restano sul rosso già approvato
+     per i testi della V4 (#C8161D: 5,9:1 sul bianco, 5,3:1 sul blocco), perché #E31B23 sul blocco grigio fa 4,25:1 */
+  --rosso:#E31B23; --brand:#E31B23; --kerb:#E31B23; --kerb-testo:#C8161D;
+}
+@media (prefers-color-scheme: light){
+  :root.v4:not([data-theme]){
+    --kd-bg:#FFFFFF; --kd-blocco:#F3F3F0; --kd-sel:#FFFFFF; --kd-tile:#FFFFFF;
+    --kd-testo:#121416; --kd-secondario:#4B5257; --kd-icona2:#7A8287; --kd-sep:#D5D6D1;
+    --kd-rosso:#E31B23; --kd-link:#C8161D; --kd-meglio:#126B42; --kd-peggio:#C42B22;
+    --kd-dis-fondo:#E7E8E3; --kd-dis-testo:#9AA0A4; --kd-sec-fondo:#F3F3F0;
+    --kd-rif:#3B4650; --kd-tu:#A35600;
+    --kd-viola:#7E22CE; --kd-giallo:#8F7700; --kd-giallo-fondo:#FBF1C2; --kd-giallo-testo:#121416; --kd-griglia:#E1E2DD; --kd-zero:#7A8287;
+    --kd-tip-fondo:#FFFFFF; --kd-tip-bordo:#D5D6D1;
+    --kd-barra:rgba(255,255,255,.92); --kd-barra-filo:#D5D6D1; --kd-barra-on:#C8161D; --kd-barra-off:#4B5257;
+    --kd-logo-w:block; --kd-logo-d:none;
+    --bg:#FFFFFF; --surface:#F3F3F0; --ink:#121416; --muted:#4B5257; --line:#D5D6D1;
+    --ref:#3B4650; --you:#A35600; --gain:#126B42; --loss:#C42B22;
+    --soft:#E8E8E4; --asphalt:#121416; --asphalt2:#1B1F22; --onasph:#F4F5F2; --onasph-muted:#A3AAAF;
+    --rosso:#E31B23; --brand:#E31B23; --kerb:#E31B23; --kerb-testo:#C8161D;
+    color-scheme:light;
+  }
+}
+
+/* ---------- misure e caratteri (uguali nei due temi) ---------- */
+:root.v4,.kd-tema-w,.kd-tema-d{
+  --kd-f-titolo:"Big Shoulders Display","Barlow Condensed","Arial Narrow",sans-serif;
+  --kd-f-testo:"Barlow",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --kd-m:18px; --kd-sez:28px; --kd-r:22px; --kd-r-btn:14px; --kd-r-seg:11px; --kd-r-tile:12px;
+  --kd-riga:80px; --kd-riga-nav:56px; --kd-tile-l:44px; --kd-btn-h:52px; --kd-seg-h:50px;
+  --kd-t-titolo:clamp(32px,9.75vw,38px);  /* 38 px a 390 px, mai sotto 32 sugli schermi piccoli */
+  --kd-t-hero:clamp(46px,14.4vw,56px);
+}
+
+/* ---------- 3. componenti ---------- */
+html.v4 :is(.kd-testa,.kd-titolo,.kd-hero,.kd-stat,.kd-gruppo,.kd-riga,.kd-nav,.kd-btn,.kd-seg,.kd-info,.kd-vuoto,.kd-carica,.kd-errore,.kd-campo,.kd-tab,.kd-sezione){box-sizing:border-box;font-family:var(--kd-f-testo)}
+html.v4 .kd-num{font-family:var(--kd-f-titolo);font-weight:800;font-variant-numeric:tabular-nums;letter-spacing:0}
+
+/* intestazione: logo ufficiale a sinistra, azioni a destra; niente bordi, niente fili */
+html.v4 .kd-testa{display:flex;align-items:center;justify-content:space-between;min-height:50px;padding:0 var(--kd-m);color:var(--kd-testo)}
+html.v4 .kd-logo{height:19px;width:auto}
+html.v4 .kd-logo.w{display:var(--kd-logo-w)} html.v4 .kd-logo.d{display:var(--kd-logo-d)}
+
+/* titolo di pagina: Big Shoulders 900, maiuscola iniziale (KD041-07), sottotitolo Barlow 400 15 */
+html.v4 .kd-titolo{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:6px var(--kd-m) 0}
+html.v4 .kd-titolo h1{margin:0;font:900 var(--kd-t-titolo)/1 var(--kd-f-titolo);letter-spacing:0;text-transform:none;color:var(--kd-testo)}
+html.v4 .kd-sotto{margin:8px 0 0;font:400 15px/1.35 var(--kd-f-testo);color:var(--kd-secondario)}
+html.v4 .kd-indietro{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0;border:0;background:none;color:var(--kd-link);font:600 17px var(--kd-f-testo);cursor:pointer}
+html.v4 .kd-indietro svg{width:18px;height:18px}
+
+/* «+»: rosso del marchio, uno per schermata */
+html.v4 .kd-piu{flex:none;width:44px;height:44px;border:0;border-radius:50%;background:var(--kd-rosso);color:#fff;display:grid;place-items:center;cursor:pointer}
+html.v4 .kd-piu svg{width:22px;height:22px;stroke:currentColor;stroke-width:2.2;fill:none;stroke-linecap:round}
+html.v4 .kd-piu:active{opacity:.85}
+
+/* pulsanti: principale (uno per schermata), secondario, disabilitato (col motivo scritto vicino) */
+html.v4 .kd-btn{display:flex;align-items:center;justify-content:center;width:100%;min-height:var(--kd-btn-h);padding:0 18px;border:0;border-radius:var(--kd-r-btn);
+  background:var(--kd-rosso);color:#fff;font:600 17px/1.2 var(--kd-f-testo);text-align:center;cursor:pointer;text-decoration:none}
+html.v4 .kd-btn.sec{background:var(--kd-sec-fondo);color:var(--kd-testo)}
+html.v4 .kd-btn:active:not(:disabled){opacity:.85}
+html.v4 .kd-btn:disabled,html.v4 .kd-btn[aria-disabled="true"]{background:var(--kd-dis-fondo);color:var(--kd-dis-testo);cursor:default}
+html.v4 .kd-motivo{margin:6px 2px 0;font:400 14px/1.35 var(--kd-f-testo);color:var(--kd-secondario)}
+
+/* selettore a segmenti: 2 o 3 voci, nessun rosso */
+html.v4 .kd-seg{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:0;min-height:var(--kd-seg-h);padding:4px;border-radius:var(--kd-r-btn);background:var(--kd-blocco)}
+html.v4 .kd-seg>button{min-height:42px;border:0;border-radius:var(--kd-r-seg);background:none;color:var(--kd-testo);font:600 16px/1.1 var(--kd-f-testo);cursor:pointer}
+html.v4 .kd-seg>button[aria-selected="true"],html.v4 .kd-seg>button[aria-pressed="true"]{background:var(--kd-sel)}
+
+/* blocchi: raggio 22, nessun bordo, nessuna ombra */
+html.v4 .kd-blocco{background:var(--kd-blocco);border-radius:var(--kd-r);color:var(--kd-testo)}
+html.v4 .kd-hero{position:relative;padding:18px;background:var(--kd-blocco);border-radius:var(--kd-r);color:var(--kd-testo)}
+html.v4 .kd-hero .et{display:block;font:400 15px/1.35 var(--kd-f-testo);color:var(--kd-secondario)}
+html.v4 .kd-hero .ci{display:block;margin-top:2px;font:600 15px/1.35 var(--kd-f-testo)}
+html.v4 .kd-hero .n{display:inline-block;margin-top:6px;font:800 var(--kd-t-hero)/.9 var(--kd-f-titolo);font-variant-numeric:tabular-nums}
+html.v4 .kd-hero .u{margin-left:6px;font:600 15px var(--kd-f-testo);color:var(--kd-secondario)}
+html.v4 .kd-hero .ctx{margin:10px 0 0;font:400 15px/1.4 var(--kd-f-testo);color:var(--kd-secondario)}
+html.v4 .kd-hero .ic{position:absolute;top:18px;right:18px;width:26px;height:26px;color:var(--kd-testo)}
+html.v4 .kd-stat{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;padding:14px 0;background:var(--kd-blocco);border-radius:var(--kd-r);text-align:center}
+html.v4 .kd-stat>div{padding:0 6px;min-width:0}
+html.v4 .kd-stat>div+div{border-left:1px solid var(--kd-sep)}
+html.v4 .kd-stat b{display:block;font:800 26px/1.1 var(--kd-f-titolo);font-variant-numeric:tabular-nums;color:var(--kd-testo)}
+html.v4 .kd-stat span{display:block;font:400 14px/1.3 var(--kd-f-testo);color:var(--kd-secondario)}
+
+/* titolo di sezione (con filtro facoltativo) */
+html.v4 .kd-sezione{display:flex;align-items:center;justify-content:space-between;padding:var(--kd-sez) 0 12px}
+html.v4 .kd-sezione h2{margin:0;font:700 19px/1.2 var(--kd-f-testo);letter-spacing:0;text-transform:none;color:var(--kd-testo)}
+html.v4 .kd-filtro{position:relative;width:44px;height:44px;margin-right:-10px;border:0;background:none;color:var(--kd-testo);display:grid;place-items:center;cursor:pointer}
+html.v4 .kd-filtro svg{width:24px;height:24px}
+html.v4 .kd-filtro.attivo::after{content:"";position:absolute;top:9px;right:9px;width:6px;height:6px;border-radius:50%;background:var(--kd-rosso)}
+
+/* elenco raggruppato, riga con dato, riga di navigazione; separatore dopo l'icona */
+html.v4 .kd-gruppo{margin:0;padding:0 14px;list-style:none;background:var(--kd-blocco);border-radius:var(--kd-r)}
+html.v4 .kd-riga,html.v4 .kd-nav{position:relative;display:flex;align-items:center;gap:12px;width:100%;min-height:var(--kd-riga);padding:0;border:0;background:none;color:var(--kd-testo);text-align:left;text-decoration:none;cursor:pointer;font:inherit}
+html.v4 .kd-nav{min-height:var(--kd-riga-nav)}
+html.v4 .kd-gruppo>li+li>:is(.kd-riga,.kd-nav)::before,html.v4 .kd-gruppo>:is(.kd-riga,.kd-nav)+:is(.kd-riga,.kd-nav)::before{content:"";position:absolute;left:56px;right:0;top:0;height:1px;background:var(--kd-sep)}
+html.v4 .kd-gruppo>li+li>.kd-nav::before,html.v4 .kd-gruppo>.kd-nav+.kd-nav::before{left:36px}
+html.v4 .kd-tile{flex:none;width:var(--kd-tile-l);height:var(--kd-tile-l);border-radius:var(--kd-r-tile);background:var(--kd-tile);color:var(--kd-testo);display:grid;place-items:center}
+html.v4 .kd-tile b{font:800 17px var(--kd-f-titolo)}
+html.v4 :is(.kd-tile,.kd-nav,.kd-sezione,.kd-hero,.kd-vuoto,.kd-info) svg{fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+html.v4 .kd-tile svg{width:24px;height:24px}
+html.v4 .kd-tx{flex:1;min-width:0}
+html.v4 .kd-tx b{display:block;font:700 17px/1.25 var(--kd-f-testo);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+html.v4 .kd-tx span{display:block;margin-top:4px;font:400 15px/1.3 var(--kd-f-testo);color:var(--kd-secondario);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+html.v4 .kd-dx{flex:none;min-width:66px;text-align:right}
+html.v4 .kd-dx b{display:block;font:800 22px/1 var(--kd-f-titolo);font-variant-numeric:tabular-nums}
+html.v4 .kd-dx span{display:block;margin-top:6px;font:600 13.5px var(--kd-f-testo);color:var(--kd-secondario)}
+html.v4 .kd-nav>svg:first-child{flex:none;width:24px;height:24px}
+html.v4 .kd-nav>span{flex:1;font:600 16.5px/1.3 var(--kd-f-testo)}
+html.v4 .kd-freccia{flex:none;width:18px;height:18px;color:var(--kd-icona2);fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+
+/* badge funzionali: colore + parola o segno, mai il colore da solo */
+html.v4 .kd-dx .kd-rec,html.v4 .kd-rec{color:var(--kd-meglio);font-weight:600}
+html.v4 .kd-meglio{color:var(--kd-meglio)}
+html.v4 .kd-peggio{color:var(--kd-peggio)}
+
+/* collegamento testuale: in White solo su fondo bianco (contrasto), mai dentro un blocco */
+html.v4 .kd-link{display:block;width:100%;min-height:44px;padding:20px 0 6px;border:0;background:none;color:var(--kd-link);font:600 17px var(--kd-f-testo);text-align:center;cursor:pointer}
+
+/* azione distruttiva: blocco a sé, 24 px sotto l'ultimo gruppo, sempre con conferma */
+html.v4 .kd-elimina{display:block;width:100%;min-height:var(--kd-btn-h);margin-top:24px;border:0;border-radius:var(--kd-r-btn);background:var(--kd-blocco);color:var(--kd-peggio);font:600 17px var(--kd-f-testo);cursor:pointer}
+
+/* messaggi e stati */
+html.v4 .kd-info{display:flex;gap:10px;padding:14px 16px;border-radius:var(--kd-r);background:var(--kd-blocco);font:400 15px/1.4 var(--kd-f-testo);color:var(--kd-secondario)}
+html.v4 .kd-info svg{flex:none;width:22px;height:22px}
+html.v4 .kd-vuoto{display:grid;justify-items:center;gap:6px;padding:28px 18px;border-radius:var(--kd-r);background:var(--kd-blocco);text-align:center}
+html.v4 .kd-vuoto svg{width:34px;height:34px;color:var(--kd-secondario)}
+html.v4 .kd-vuoto b{font:700 17px var(--kd-f-testo);color:var(--kd-testo)}
+html.v4 .kd-vuoto span{font:400 15px/1.35 var(--kd-f-testo);color:var(--kd-secondario)}
+/* caricamento: righe ferme, nessuna animazione decorativa */
+html.v4 .kd-carica{display:grid;gap:12px;padding:18px;border-radius:var(--kd-r);background:var(--kd-blocco)}
+html.v4 .kd-carica i{display:block;height:14px;border-radius:7px;background:var(--kd-sep)}
+html.v4 .kd-carica i:nth-child(2){width:72%} html.v4 .kd-carica i:nth-child(3){width:48%}
+html.v4 .kd-errore{display:grid;gap:10px;padding:16px 18px;border-radius:var(--kd-r);background:var(--kd-blocco);font:400 15px/1.4 var(--kd-f-testo);color:var(--kd-testo)}
+html.v4 .kd-errore b{color:var(--kd-peggio);font-weight:600}
+html.v4 .kd-conferma{display:flex;align-items:center;gap:10px;padding:12px 16px;border-radius:var(--kd-r-btn);background:var(--kd-testo);color:var(--kd-bg);font:600 15px/1.35 var(--kd-f-testo)}
+
+/* campi di un modulo */
+html.v4 .kd-campo{display:grid;gap:6px;font:600 15px var(--kd-f-testo);color:var(--kd-testo)}
+html.v4 .kd-campo :is(input,select,textarea){width:100%;min-height:48px;padding:10px 14px;border:0;border-radius:var(--kd-r-btn);background:var(--kd-blocco);color:var(--kd-testo);font:400 16px var(--kd-f-testo)}
+html.v4 .kd-campo :is(input,select,textarea):focus-visible{outline:2px solid var(--kd-testo);outline-offset:2px}
+html.v4 .kd-campo small{font:400 14px/1.35 var(--kd-f-testo);color:var(--kd-secondario)}
+html.v4 .kd-campo.errore small{color:var(--kd-peggio)}
+
+/* tabelle: dentro un blocco, prima colonna ferma, scorrono di lato nel loro riquadro */
+html.v4 .kd-tab{overflow-x:auto;border-radius:var(--kd-r);background:var(--kd-blocco)}
+html.v4 .kd-tab table{width:100%;border-collapse:collapse;font:400 15px var(--kd-f-testo);color:var(--kd-testo);font-variant-numeric:tabular-nums}
+html.v4 .kd-tab :is(th,td){padding:12px 14px;text-align:right;white-space:nowrap;border-bottom:1px solid var(--kd-sep)}
+html.v4 .kd-tab tr:last-child td{border-bottom:0}
+html.v4 .kd-tab th{font:600 13.5px var(--kd-f-testo);color:var(--kd-secondario)}
+html.v4 .kd-tab :is(th,td):first-child{position:sticky;left:0;text-align:left;background:var(--kd-blocco)}
+
+/* foglio (filtri, scelte) e finestre: dialog esistente, raggio 22, nessuna ombra pesante */
+html.v4 dialog.kd-foglio{width:100%;max-width:560px;margin:auto auto 0;padding:8px var(--kd-m) calc(18px + env(safe-area-inset-bottom,0px));border:0;border-radius:var(--kd-r) var(--kd-r) 0 0;background:var(--kd-bg);color:var(--kd-testo)}
+html.v4 dialog.kd-foglio::backdrop{background:rgba(0,0,0,.45)}
+
+/* ---------- 4. pezzi dell'app che fanno da ossatura a tutte le pagine ---------- */
+/* intestazione: senza filo rosso né bordo (KD041-05 «Nessun bordo, nessun filo»); logo ufficiale del kit messo da js/app/81-kd.js */
+html.v4 .appbar{background:var(--kd-bg);border-bottom:0}
+html.v4 .appbar::after{display:none}
+html.v4 .appbar .brand.kd-con-logo .logo-kl{display:none}
+html.v4 .appbar .brand .kd-logo{height:19px}
+
+/* barra in basso: semitrasparente con sfocatura, icone a linea 1,6, etichette Barlow 600 12, scheda attiva in rosso (icona ed etichetta).
+   L'altezza resta quella di oggi: i pulsanti fissi (Max, campione, Segnala) sono posizionati su questa (INT-08C) */
+html.v4 #rdBar{background:var(--kd-barra);-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px);border-top:1px solid var(--kd-barra-filo)}
+html.v4 #rdBar button{color:var(--kd-barra-off);font:600 12px var(--kd-f-testo)}
+html.v4 #rdBar svg{width:25px;height:25px;stroke-width:1.6}
+html.v4 #rdBar button.on,html.v4 #rdBar button.on svg{color:var(--kd-barra-on)}
+html.v4 #rdBar button.on span{font-weight:600}
+
+/* schede in alto di ogni sezione: selettore a segmenti KD (fondo blocco, voce attiva su «selezionato», nessun rosso).
+   Con più di tre voci restano in griglia come oggi (73-rd-sezioni.js), stesso aspetto */
+html.v4 #rdSez .rdsg{background:var(--kd-blocco);border:0;border-radius:var(--kd-r-btn);padding:4px;gap:4px}
+html.v4 #rdSez .rdsg button{min-height:42px;border-radius:var(--kd-r-seg);color:var(--kd-testo);font:600 16px/1.1 var(--kd-f-testo);background:none}
+html.v4 #rdSez .rdsg button[aria-selected=true]{background:var(--kd-sel);color:var(--kd-testo)}
+
+@media (prefers-reduced-motion: reduce){ html.v4 :is(.kd-btn,.kd-piu,.kd-seg>button){transition:none} }
+
+/* ---------- 5. UI-02 · Turni (tavole KD041-02, 03, 04 variante normale; js/app/82-kd-turni.js) ----------
+   Misure prese dai sorgenti delle tavole (390 px): margini 18, blocchi raggio 22, righe 80, azioni 56, separatori a 60 e 38. */
+/* finché la pagina nuova è accesa, della pagina di sempre si vede solo quello che la pagina nuova apre (.kd-mostra) */
+html.v4 #view-storico.kd-on.rd-turni>:not(.kdt):not(.kd-mostra){display:none!important}
+html.v4 #view-storico.kd-on.rd-carica>.kdt{display:none!important}
+html.v4 #view-storico.kd-on.rd-turni>.kd-mostra{margin-top:18px}
+/* turno aperto: della lista di sempre resta solo la giornata e il turno scelti, senza intestazione e senza pulsanti */
+html.v4 #view-storico.kd-on[data-kd="turno"] .rdlista>:not(#sList),html.v4 #view-storico.kd-on[data-kd="turno"] #sList>.ucard:not(.kd-sel),
+html.v4 #view-storico.kd-on[data-kd="turno"] #sList>:not(.ucard),html.v4 #view-storico.kd-on[data-kd="turno"] .ucard.kd-sel>summary,
+html.v4 #view-storico.kd-on[data-kd="turno"] .ucard.kd-sel .turni>.turno:not(.kd-sel),html.v4 #view-storico.kd-on[data-kd="turno"] .ucard.kd-sel :is(.lbtns,.demo-nota){display:none!important}
+
+html.v4 .kdt{margin:0 calc(-1 * var(--kdt-bordo,0px));color:var(--kd-testo);font-family:var(--kd-f-testo)}
+html.v4 .kdt>*{margin-left:var(--kd-m);margin-right:var(--kd-m)}
+html.v4 .kdt>.kd-titolo{padding:6px 0 0}
+html.v4 .kdt>.kdt-titdet{padding-top:10px}
+html.v4 .kdt>.kdt-su{padding:2px 0 0}
+html.v4 .kdt .kd-indietro{gap:2px}
+html.v4 .kdt .kd-indietro svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+html.v4 .kdt .kd-titolo h1{font-size:38px;line-height:1;overflow-wrap:anywhere}
+html.v4 .kdt .kd-titolo .kd-piu svg{width:22px;height:22px}
+html.v4 .kdt>.kdt-seg{margin-top:16px;height:50px;min-height:50px;grid-template-columns:1fr 1fr;grid-auto-flow:row}
+html.v4 .kdt>.kdt-seg>button{min-height:0}
+/* blocco principale: come la tavola, numero 800 56 / 0,9 con «s» accanto, bandierina in alto a destra */
+html.v4 .kdt>.kdt-hero{margin-top:18px;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:18px}
+html.v4 .kdt-hero small{display:block;font:400 15px/1.3 var(--kd-f-testo);color:var(--kd-secondario)}
+html.v4 .kdt-hero .ci{display:block;margin-top:2px;font:600 15px/1.3 var(--kd-f-testo);color:var(--kd-testo)}
+html.v4 .kdt-hero .kdt-n{margin:12px 0 10px;white-space:nowrap}
+html.v4 .kdt-hero .n{margin:0;font:800 56px/.9 var(--kd-f-titolo);font-variant-numeric:tabular-nums;letter-spacing:0;color:var(--kd-testo)}
+html.v4 .kdt-hero .u{margin-left:6px;font:600 15px var(--kd-f-testo);color:var(--kd-secondario)}
+html.v4 .kdt-hero .kdt-ic{flex:none;align-self:flex-start;margin-top:4px;color:var(--kd-testo)}
+html.v4 .kdt-hero .kdt-ic svg{display:block;width:26px;height:26px}
+html.v4 .kdt>.kdt-kpi{margin-top:12px;grid-template-columns:repeat(3,1fr);grid-auto-flow:row}
+html.v4 .kdt-kpi b{line-height:1}
+/* titoli di sezione e gruppi */
+html.v4 .kdt>.kd-sezione{padding:28px 0 12px;min-height:0}
+html.v4 .kdt .kd-sezione .kd-filtro{width:44px;height:44px;margin:-10px -10px -10px 0}
+html.v4 .kdt .kd-gruppo>li>.kd-riga::before{left:60px!important}
+html.v4 .kdt .kd-gruppo>li>.kd-nav{gap:14px;min-height:56px}
+html.v4 .kdt .kd-gruppo>li+li>.kd-nav::before{left:38px!important}
+html.v4 .kdt .kd-gruppo>li>.kd-nav>.kdi:first-child{width:24px;height:24px;color:var(--kd-testo)}
+html.v4 .kdt .kd-gruppo>li>.kd-nav>span{font:600 16.5px/1.3 var(--kd-f-testo);color:var(--kd-testo)}
+html.v4 .kdt .kd-riga:focus-visible,html.v4 .kdt .kd-nav:focus-visible,html.v4 .kdt .kd-elimina:focus-visible,html.v4 .kdt .kd-link:focus-visible{outline:2px solid var(--kd-testo);outline-offset:2px;border-radius:12px}
+html.v4 .kdt .kd-dx span:not(.kd-rec){font-weight:600}
+html.v4 .kdt>.kd-link{width:auto}
+html.v4 .kdt>.kdt-nota{margin:0;padding:10px calc(32px + 0px) 0;font:400 14px/1.4 var(--kd-f-testo);color:var(--kd-secondario)}
+html.v4 .kdt>.kdt-nota{margin-left:0;margin-right:0}
+/* elimina: un gruppo a sé, 24 px sotto, riga da 56 centrata in rosso «peggio» (tavola) */
+html.v4 .kdt>.kd-elimina{width:auto;min-height:56px;margin-top:24px;border-radius:var(--kd-r);font:600 16.5px var(--kd-f-testo)}
+html.v4 .kdt>.kdt-vuoto{margin-top:18px}
+html.v4 .kdt-foglio .kd-gruppo{margin-bottom:8px}
+html.v4 .kdt-foglio .kd-nav[aria-current="true"]>span{color:var(--kd-meglio)}
+html.v4 .kdt-foglio .kd-nav[aria-current="true"]>span::after{content:" · scelta";font-weight:400;color:var(--kd-secondario)}
+html.v4 .kdt-foglio .kdt-fs{padding-top:12px}
+html.v4 .kdt-foglio .kdi{fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+/* il turno aperto mostra la parte di sempre in un blocco come gli altri */
+html.v4 #view-storico.kd-on[data-kd="turno"] .rdlista{background:var(--kd-blocco);border:0;border-radius:var(--kd-r);box-shadow:none}
+
+/* ---------- barra in basso come la tavola: 83 px (52 + 31 di zona gesti, o la zona gesti del telefono se è più alta),
+   icone 25, etichetta 600 12, 4 px tra icona ed etichetta, 9 px sopra, nessuna ombra.
+   I pulsanti fissi (Max, campione, Segnala, avvisi) restano 20 px sopra la barra come oggi: si spostano con lei. ---------- */
+@media (max-width:1023px){
+  html.v4.ridisegno #rdBar{box-sizing:border-box;height:calc(52px + max(31px,env(safe-area-inset-bottom,0px)));padding:9px env(safe-area-inset-right,0px) 0 env(safe-area-inset-left,0px);box-shadow:none;align-items:start}
+  html.v4.ridisegno #rdBar button{min-height:42px;gap:4px;justify-content:flex-start;padding:0}
+  html.v4.ridisegno body{padding-bottom:calc(60px + max(31px,env(safe-area-inset-bottom,0px)))}
+  html.v4.ridisegno body.chat-on{padding-bottom:calc(176px + max(31px,env(safe-area-inset-bottom,0px)))}
+  html.v4.ridisegno body .segnbtn,html.v4.ridisegno body .campbtn,html.v4.ridisegno body.segn-on .campbtn,
+  html.v4.ridisegno body .newstoast,html.v4.ridisegno body .kinvp,html.v4.ridisegno body .rsn-toast{bottom:calc(72px + max(31px,env(safe-area-inset-bottom,0px)))}
+  html.v4.ridisegno body .chatbtn,html.v4.ridisegno body.chat-on.segn-on .chatbtn{bottom:calc(124px + max(31px,env(safe-area-inset-bottom,0px)))}
+}
+
+/* ---------- intestazione come la tavola: alta 50, logo a 18 px dal bordo, a destra icone a linea senza cornice.
+   Restano tutte (tema, piano, accesso): cambia solo l'aspetto. «Accedi» diventa l'icona profilo della tavola (il nome resta per i lettori di schermo);
+   chi è dentro vede la sua iniziale come oggi ---------- */
+html.v4 .appbar-in{min-height:50px;padding:8px var(--kd-m);gap:4px}
+html.v4 .appbar .themebtn{width:44px;height:44px;padding:0;justify-content:center;border:0;background:none;color:var(--kd-testo);border-radius:50%}
+html.v4 .appbar .themebtn svg{width:24px;height:24px;stroke-width:1.6}
+html.v4 .appbar .pianobtn{height:44px;padding:0 6px;border:0;background:none;color:var(--kd-secondario);font:600 13px/1 var(--kd-f-testo);letter-spacing:0;text-transform:none}
+html.v4 .appbar .pianobtn.vedi{color:var(--kd-testo)}
+html.v4 .appbar .sync[data-state] #syncBtn:not(:has(.accav)){width:44px;height:44px;min-width:44px;padding:0;border:0;border-radius:50%;background:none;color:var(--kd-testo);font-size:0;justify-content:center}
+html.v4 .appbar .sync[data-state] #syncBtn:not(:has(.accav))::before{content:"";width:26px;height:26px;background:currentColor;
+  -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='9.5'/%3E%3Ccircle cx='12' cy='10' r='3.2'/%3E%3Cpath d='M6.2 18.4c1.4-2.3 3.4-3.4 5.8-3.4s4.4 1.1 5.8 3.4'/%3E%3C/svg%3E") center/26px 26px no-repeat;
+  mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='9.5'/%3E%3Ccircle cx='12' cy='10' r='3.2'/%3E%3Cpath d='M6.2 18.4c1.4-2.3 3.4-3.4 5.8-3.4s4.4 1.1 5.8 3.4'/%3E%3C/svg%3E") center/26px 26px no-repeat}
+html.v4 .appbar .sync #syncBtn:has(.accav){margin-right:-4px}
+html.v4 .appbar :is(.themebtn,.pianobtn,#syncBtn):focus-visible{outline:2px solid var(--kd-testo);outline-offset:0}
+
+/* Turni a tutta larghezza come la tavola: sul telefono il contenitore dell'app ha 20 px di margine, la pagina nuova usa i 18 della tavola */
+@media (max-width:1023px){
+  html.v4 #view-storico.kd-on.rd-turni{padding-top:0}
+  html.v4 .kdt{margin:0 -20px}
+}
+@media (min-width:1024px){ html.v4 .kdt{max-width:680px} html.v4 .kdt>*{margin-left:0;margin-right:0} }
+html.v4 .appbar-in>*{margin-top:-5px;margin-bottom:-5px}
+html.v4 .appbar-in{padding-top:8px;padding-bottom:8px;max-height:50px;box-sizing:border-box}
+html.v4 .kdt-hero small,html.v4 .kdt-hero .ci{line-height:1.2}
+html.v4 .kdt .kd-tx b,html.v4 .kdt .kd-tx span{line-height:1.2}
+/* «‹ Turni» alto come la riga della tavola (area di tocco 32 px, sopra il minimo di 24) */
+html.v4 .kdt .kdt-su .kd-indietro{min-height:32px;margin:-6px 0;padding:0}
+html.v4 .kdt>.kd-elimina,html.v4 .kdt>.kd-link{width:calc(100% - 2 * var(--kd-m));text-align:center}
+@media (min-width:1024px){ html.v4 .kdt>.kd-elimina,html.v4 .kdt>.kd-link{width:100%} }
+/* riquadro DEMO (60-demo.js) dentro Turni: stesso contenuto e stessi pulsanti, nello stile dei blocchi */
+html.v4 .kdt>.demo-box{margin-top:18px;margin-bottom:0;padding:16px 18px;border:0;border-radius:var(--kd-r);background:var(--kd-blocco);color:var(--kd-testo);font:400 15px/1.4 var(--kd-f-testo)}
+html.v4 .kdt>.demo-box .demo-tag{font:700 12px var(--kd-f-testo);letter-spacing:.04em}
+html.v4 .kdt>.demo-box .btn{min-height:44px;border-radius:var(--kd-r-btn);font:600 16px var(--kd-f-testo);text-transform:none;letter-spacing:0}
+/* dal computer il pulsante del tema ha anche la parola (Chiaro/Scuro/Auto): largo quanto serve; «?» del giro guidato senza cornice */
+@media (min-width:641px){ html.v4 .appbar .themebtn{width:auto;min-width:44px;padding:0 8px;border-radius:22px;gap:6px;font:600 14px var(--kd-f-testo)} }
+html.v4 .appbar #tourBtn{min-width:44px;height:44px;border:0;background:none;color:var(--kd-testo);font:600 18px var(--kd-f-testo);border-radius:50%}
+
+/* ---------- 6. UI-03 · Dettaglio turno e dettaglio pista (nessuna tavola dedicata: grammatica di KD041-03 e Design System) ---------- */
+/* giri del turno: chip a griglia, al millesimo. Migliore della giornata pieno verde, migliore del turno bordato verde, lento in grigio (regole di sempre) */
+html.v4 .kdt>.kdt-giri{list-style:none;margin-top:0;padding:14px;display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:8px;background:var(--kd-blocco);border-radius:var(--kd-r)}
+html.v4 .kdt-giri li{display:flex;align-items:baseline;gap:8px;min-height:44px;padding:0 12px;border-radius:12px;background:var(--kd-tile);box-sizing:border-box}
+html.v4 .kdt-giri li span{font:600 13px var(--kd-f-testo);color:var(--kd-secondario);min-width:16px;align-self:center}
+html.v4 .kdt-giri li b{font:800 19px/44px var(--kd-f-titolo);font-variant-numeric:tabular-nums;color:var(--kd-testo)}
+html.v4 .kdt-giri li.tbest{box-shadow:inset 0 0 0 1.5px var(--kd-meglio)}
+html.v4 .kdt-giri li.tbest b{color:var(--kd-meglio)}
+html.v4 .kdt-giri li.lbest{background:var(--kd-meglio)}
+html.v4 .kdt-giri li.lbest b,html.v4 .kdt-giri li.lbest span{color:#fff}
+html.v4 .kdt-giri li.lslow b{color:var(--kd-secondario);font-weight:700}
+html.v4 .kdt>.kdt-leg{display:flex;flex-wrap:wrap;align-items:center;gap:4px 14px;font-size:13px}
+html.v4 .kdt-leg i{display:inline-block;width:12px;height:12px;border-radius:4px;margin-right:-6px;vertical-align:-1px;background:var(--kd-tile)}
+html.v4 .kdt-leg i.lbest{background:var(--kd-meglio)}html.v4 .kdt-leg i.tbest{box-shadow:inset 0 0 0 1.5px var(--kd-meglio)}html.v4 .kdt-leg i.lslow{background:var(--kd-secondario);opacity:.45}
+html.v4 .kdt-calo b{color:var(--kd-testo)}html.v4 .kdt-calo b.kd-peggio{color:var(--kd-peggio)}
+
+/* turno: della scheda di sempre restano note d'assetto, dati del cronometro e la Tabella giri; intestazione e giri li dà la pagina nuova */
+html.v4 #view-storico.kd-on[data-kd="turno"] .ucard.kd-sel .turno.kd-sel>:is(.thd,.laps){display:none!important}
+html.v4 #view-storico.kd-on[data-kd="turno"] .ucard.kd-sel>.ubody>:not(.turni){display:none!important}
+html.v4 #view-storico.kd-on[data-kd="turno"] .rdlista:not(:has(.turno.kd-sel :is(.tsetsum,.tmeta,.ltab:not([hidden]))))
+  {display:none!important}
+html.v4 #view-storico.kd-on[data-kd="turno"] .rdlista{padding:16px 14px;margin-left:var(--kdt-m,0);margin-right:var(--kdt-m,0)}
+html.v4 #view-storico.kd-on[data-kd="turno"] .ucard.kd-sel{border:0;background:none;box-shadow:none;padding:0;margin:0}
+html.v4 #view-storico.kd-on[data-kd="turno"] .ucard.kd-sel .ubody{padding:0;border:0}
+html.v4 #view-storico.kd-on[data-kd="turno"] .turno.kd-sel{border:0;padding:0;margin:0;background:none}
+html.v4 #view-storico.kd-on[data-kd="turno"] .turno.kd-sel :is(.tsetsum,.tmeta){font:400 14px/1.4 var(--kd-f-testo);color:var(--kd-secondario);margin:0 0 8px}
+
+/* pista: «Come stai migliorando» e «I tuoi tempi, pista per pista» come blocchi KD, la tabella scorre di lato nel suo blocco */
+html.v4 #view-storico.kd-on[data-kd="pista"]>:is(#sProgress,#teoPanel){background:var(--kd-blocco)!important;border:0!important;border-radius:var(--kd-r)!important;box-shadow:none!important;padding:16px 16px 18px!important;color:var(--kd-testo)}
+html.v4 #view-storico.kd-on[data-kd="pista"]>#sProgress{margin-top:0!important}
+html.v4 #view-storico.kd-on[data-kd="pista"]>#teoPanel{margin-top:12px!important}
+html.v4 #view-storico.kd-on[data-kd="pista"]>#sProgress .focus{font:800 30px/1.05 var(--kd-f-titolo)!important;font-style:normal!important;color:var(--kd-testo)!important;letter-spacing:0;text-transform:none}
+html.v4 #view-storico.kd-on[data-kd="pista"]>#sProgress p{font:400 15px/1.45 var(--kd-f-testo);color:var(--kd-testo)}
+html.v4 #view-storico.kd-on[data-kd="pista"]>#sProgress .muted,html.v4 #view-storico.kd-on[data-kd="pista"]>#teoPanel .muted{color:var(--kd-secondario)!important}
+html.v4 #view-storico.kd-on[data-kd="pista"]>#teoPanel h3{font:700 19px/1.2 var(--kd-f-testo)!important;text-transform:none!important;letter-spacing:0!important;color:var(--kd-testo)!important}
+html.v4 #view-storico.kd-on[data-kd="pista"]>#teoPanel .charttitle{gap:10px;flex-wrap:wrap}
+html.v4 #view-storico.kd-on[data-kd="pista"]>#teoPanel .btn{min-height:44px;border-radius:var(--kd-r-btn);font:600 15px var(--kd-f-testo);text-transform:none;letter-spacing:0}
+html.v4 #view-storico.kd-on[data-kd="pista"] #teoPanel .tablewrap{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:0 -16px;padding:0 16px}
+html.v4 #view-storico.kd-on[data-kd="pista"] #teoPanel .teotab{min-width:520px;font:400 14px var(--kd-f-testo)}
+html.v4 #view-storico.kd-on[data-kd="pista"] #teoPanel .teotab th{font:600 13px var(--kd-f-testo);color:var(--kd-secondario);text-transform:none;letter-spacing:0}
+html.v4 #view-storico.kd-on[data-kd="pista"] #teoPanel .teotab td b{font:800 18px var(--kd-f-titolo);font-variant-numeric:tabular-nums}
+html.v4 #view-storico.kd-on[data-kd="pista"] #teoPanel .teotab .teoval{color:var(--kd-testo)}
+html.v4 #view-storico.kd-on[data-kd="pista"] #teoPanel .teotab .gainc{color:var(--kd-meglio)}
+html.v4 #view-storico.kd-on[data-kd="pista"] #teoPanel .teotab :is(td,th){border-color:var(--kd-sep)}
+html.v4 .kdt>.kdt-dopo{padding-bottom:12px}
+@media (max-width:1023px){ html.v4 #view-storico.kd-on:is([data-kd="pista"],[data-kd="turno"])>.kd-mostra{margin-left:-2px;margin-right:-2px} }
+/* Dark: sul verde chiaro il numero va scuro per il contrasto */
+:root.v4:not([data-theme="light"]) .kdt-giri li.lbest b,:root.v4:not([data-theme="light"]) .kdt-giri li.lbest span{color:#0E1012}
+@media (prefers-color-scheme:light){ :root.v4:not([data-theme]) .kdt-giri li.lbest b,:root.v4:not([data-theme]) .kdt-giri li.lbest span{color:#fff} }
+
+/* RNT-02 · filtri Tutti / Kart proprio / Rental e righe dei turni Rental (collegamenti al KeiBox Rental) */
+.kdt .kdt-tipo { margin-top: 10px; }
+.kdt a.kd-riga { text-decoration: none; color: inherit; }
+html.v4 .kdt>.kdt-tipo{margin-top:10px;height:44px;min-height:44px;grid-template-columns:1fr 1fr 1fr;grid-auto-flow:row}
+html.v4 .kdt>.kdt-tipo>button{min-height:0}

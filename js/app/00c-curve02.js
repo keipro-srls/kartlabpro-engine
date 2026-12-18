@@ -1,0 +1,1 @@
+!function(){"use strict";window.KCURVE02=function(){return!1!==window.KCURVE02_PROVA}}();

@@ -1,0 +1,443 @@
+/* KartLab Pro Factory · ambiente del team (KLP-FACTORY-01, Direzione 08/12/2026).
+   Solo con body.kfx (js/app/88-factory-pagina.js). Identità ufficiale: Big Shoulders Display per titoli e numeri, Barlow per il resto,
+   rosso per azioni primarie e marchio, colori prestazionali (viola, verde, giallo) solo per i tempi, colori dei giri a parte.
+   Desktop prima: menu fisso a sinistra 232 px (riducibile a icone), barra in alto, area di lavoro a 12 colonne senza larghezza massima. */
+
+body.kfx{--fx-side:232px;--fx-top:56px;--fx-bg:var(--bg,#fff);--fx-card:var(--surface,#F3F3F0);--fx-line:var(--line,#D5D6D1);--fx-ink:var(--ink,#121416);--fx-mut:var(--muted,#4B5257);
+  --fx-red:var(--rosso,#E1251B);--fx-dark:#0E1012;--fx-dark2:#171B1E;--fx-onDark:#F5F5F2;--fx-onDark2:#A3AAAF;--fx-viola:#7E22CE;--fx-gain:var(--gain,#126B42);--fx-loss:var(--loss,#C42B22);
+  --fx-g1:#2F6FDB;--fx-g2:#D96A0B;--fx-g3:#0E8F9C;--fx-g4:#B23A86;background:var(--fx-bg)}
+:root[data-theme="dark"] body.kfx,:root.v4:not([data-theme="light"]) body.kfx{--fx-viola:#B57CF0}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) body.kfx{--fx-viola:#B57CF0}}
+body.kfx.kfx-mini{--fx-side:68px}
+
+/* l'ambiente pilota si nasconde, i dati e i moduli restano gli stessi */
+body.kfx .appbar,body.kfx #appnav,body.kfx .navback,body.kfx #v4Sez,body.kfx #rdBar,body.kfx #rdSez,body.kfx .segnbtn,body.kfx #teamBar,body.kfx #kInsBar,body.kfx .campbtn,body.kfx .pushinv{display:none!important}
+body.kfx .chatbtn{bottom:16px!important}
+body.kfx{padding-left:0!important;padding-bottom:0!important}
+body.kfx main.wrap{max-width:none!important;margin:0!important;padding:calc(var(--fx-top) + 20px) 24px 40px calc(var(--fx-side) + 24px)!important;min-height:100vh;box-sizing:border-box;transition:padding .18s ease}
+body.kfx #view-factory{max-width:none}
+
+/* ---------- menu laterale ---------- */
+#kfxSide{display:none}
+body.kfx #kfxSide{display:flex;position:fixed;inset:0 auto 0 0;width:var(--fx-side);flex-direction:column;background:var(--fx-dark);color:var(--fx-onDark);z-index:60;transition:width .18s ease;font-family:var(--body,"Barlow",sans-serif)}
+#kfxSide .kfx-brand{display:flex;flex-direction:column;gap:6px;padding:18px 16px 14px;border-bottom:1px solid #262B2F}
+#kfxSide .kfx-brand img{height:18px;width:auto;align-self:flex-start}
+#kfxSide .kfx-fact{display:flex;align-items:center;gap:8px;font-family:var(--display,"Big Shoulders Display",sans-serif);font-weight:800;letter-spacing:.14em;text-transform:uppercase;font-size:.78rem;color:var(--fx-onDark)}
+#kfxSide .kfx-fact::before{content:"";width:14px;height:6px;background:repeating-linear-gradient(90deg,var(--fx-red) 0 7px,#F5F5F2 7px 14px)}
+#kfxSide .kfx-team{font-size:.86rem;color:var(--fx-onDark2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#kfxSide nav{flex:1;overflow-y:auto;padding:8px 8px 12px;scrollbar-width:thin}
+#kfxSide .kfx-g{margin:12px 8px 4px;font-size:.68rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#7D858B}
+#kfxSide a{display:flex;align-items:center;gap:10px;height:34px;padding:0 10px;border-radius:7px;color:var(--fx-onDark);text-decoration:none;font-size:.92rem;font-weight:500;position:relative;white-space:nowrap}
+#kfxSide a svg{width:18px;height:18px;flex:none;stroke:currentColor;fill:none;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round;opacity:.85}
+#kfxSide a:hover{background:#1C2124}
+#kfxSide a[aria-current="page"]{background:#22282C;font-weight:600}
+#kfxSide a[aria-current="page"]::before{content:"";position:absolute;left:-8px;top:8px;bottom:8px;width:3px;border-radius:2px;background:var(--fx-red)}
+#kfxSide a .kfx-pr{margin-left:auto;font-size:.66rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#7D858B;border:1px solid #3B4146;border-radius:4px;padding:1px 5px}
+#kfxSide a:focus-visible,#kfxTop :focus-visible,body.kfx #view-factory :focus-visible{outline:2px solid var(--fx-red);outline-offset:2px}
+#kfxSide .kfx-piede{border-top:1px solid #262B2F;padding:8px}
+body.kfx.kfx-mini #kfxSide .kfx-brand img,body.kfx.kfx-mini #kfxSide .kfx-team,body.kfx.kfx-mini #kfxSide .kfx-g,body.kfx.kfx-mini #kfxSide a span,body.kfx.kfx-mini #kfxSide .kfx-pr{display:none}
+body.kfx.kfx-mini #kfxSide .kfx-fact{font-size:0}body.kfx.kfx-mini #kfxSide a{justify-content:center;padding:0}
+
+/* ---------- barra in alto ---------- */
+#kfxTop{display:none}
+body.kfx #kfxTop{display:flex;position:fixed;top:0;right:0;left:var(--fx-side);height:var(--fx-top);align-items:center;gap:12px;padding:0 16px 0 20px;background:var(--fx-bg);border-bottom:1px solid var(--fx-line);z-index:55;transition:left .18s ease;font-family:var(--body,"Barlow",sans-serif)}
+#kfxTop .kfx-bc{display:flex;align-items:center;gap:6px;font-size:.88rem;color:var(--fx-mut);white-space:nowrap;min-width:0;overflow:hidden}
+#kfxTop .kfx-bc b{color:var(--fx-ink);font-weight:600}
+#kfxTop .kfx-filtri{display:flex;gap:8px;align-items:center;margin-left:auto;min-width:0}
+#kfxTop select,#kfxTop .kfx-ib,body.kfx #view-factory select,body.kfx #view-factory input:not([type=checkbox]):not([type=radio]){height:34px;border:1px solid var(--fx-line);border-radius:7px;background:var(--fx-bg);color:var(--fx-ink);font:500 .88rem var(--body,"Barlow",sans-serif);padding:0 10px;min-width:0}
+#kfxTop select{max-width:190px}
+#kfxTop .kfx-ib{display:inline-flex;align-items:center;justify-content:center;gap:6px;cursor:pointer;padding:0 9px;position:relative}
+#kfxTop .kfx-ib svg{width:17px;height:17px;stroke:currentColor;fill:none;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}
+#kfxTop .kfx-ib[data-n]:not([data-n="0"])::after{content:attr(data-n);position:absolute;top:-5px;right:-5px;min-width:16px;height:16px;border-radius:8px;background:var(--fx-red);color:#fff;font:700 .66rem/16px var(--body,sans-serif);text-align:center;padding:0 3px}
+#kfxTop .kfx-azioni{display:flex;gap:6px;align-items:center}
+#kfxMenuBtn{display:none!important}
+.kfx-pop{position:fixed;z-index:70;background:var(--fx-bg);border:1px solid var(--fx-line);border-radius:10px;box-shadow:0 8px 24px rgba(0,0,0,.14);padding:8px;min-width:240px;max-width:360px;font:400 .9rem var(--body,"Barlow",sans-serif);color:var(--fx-ink)}
+.kfx-pop h4{margin:4px 6px 8px;font:700 .72rem var(--body,sans-serif);letter-spacing:.1em;text-transform:uppercase;color:var(--fx-mut)}
+.kfx-pop button,.kfx-pop a{display:block;width:100%;text-align:left;border:0;background:none;padding:8px;border-radius:6px;font:inherit;color:inherit;cursor:pointer;text-decoration:none}
+.kfx-pop button:hover,.kfx-pop a:hover{background:var(--fx-card)}
+.kfx-pop p{margin:6px 8px;color:var(--fx-mut);font-size:.85rem}
+
+/* ---------- sotto-schede della sezione ---------- */
+#kfxSub{display:none}
+body.kfx.kfx-sub #kfxSub{display:flex;position:fixed;top:var(--fx-top);left:var(--fx-side);right:0;height:46px;align-items:flex-end;gap:2px;padding:0 20px;background:var(--fx-bg);border-bottom:1px solid var(--fx-line);z-index:54;overflow-x:auto;transition:left .18s ease;font-family:var(--body,"Barlow",sans-serif)}
+#kfxSub button{border:0;background:none;padding:0 12px;height:44px;font:600 .88rem var(--body,sans-serif);color:var(--fx-mut);cursor:pointer;border-bottom:2px solid transparent;white-space:nowrap}
+#kfxSub button[aria-selected="true"]{color:var(--fx-ink);border-bottom-color:var(--fx-red)}
+#kfxSub .kfx-subk{margin-left:auto;display:flex;align-items:center;gap:6px;font:600 .8rem var(--body,sans-serif);color:var(--fx-mut);padding-bottom:6px;white-space:nowrap}
+#kfxSub select{height:32px;border:1px solid var(--fx-line);border-radius:7px;background:var(--fx-bg);color:var(--fx-ink);font:500 .86rem var(--body,sans-serif);padding:0 8px}
+body.kfx.kfx-sub main.wrap{padding-top:calc(var(--fx-top) + 46px + 20px)!important}
+body.kfx.kfx-full #kfxSub{display:none}
+
+/* ---------- area di lavoro ---------- */
+body.kfx #view-factory{font-family:var(--body,"Barlow",sans-serif);color:var(--fx-ink)}
+.kfx-h{display:flex;align-items:flex-end;gap:16px;flex-wrap:wrap;margin:0 0 18px}
+.kfx-h h1{margin:0;font-family:var(--display,"Big Shoulders Display",sans-serif);font-weight:900;text-transform:uppercase;letter-spacing:-.005em;line-height:.86;font-size:2.1rem}
+.kfx-h h1 b{color:var(--fx-red)}
+.kfx-h p{margin:0;color:var(--fx-mut);font-size:.92rem;flex:1 1 320px}
+.kfx-h .kfx-hd{margin-left:auto;display:flex;gap:8px;flex-wrap:wrap}
+.kfx-grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:16px}
+.kfx-c{grid-column:span 12;background:var(--fx-bg);border:1px solid var(--fx-line);border-radius:10px;padding:16px;min-width:0;display:flex;flex-direction:column;gap:12px}
+.kfx-c>*{min-width:0}
+body.kfx #view-factory section{margin:0}
+.kfx-s3{grid-column:span 3}.kfx-s4{grid-column:span 4}.kfx-s5{grid-column:span 5}.kfx-s6{grid-column:span 6}.kfx-s7{grid-column:span 7}.kfx-s8{grid-column:span 8}.kfx-s9{grid-column:span 9}
+.kfx-c h2{margin:0;font-family:var(--display,"Big Shoulders Display",sans-serif);font-weight:800;text-transform:uppercase;font-size:1.15rem;letter-spacing:.01em;display:flex;align-items:center;gap:8px}
+.kfx-lk{font:600 .82rem var(--body,sans-serif);color:var(--fx-ink);text-decoration:underline;text-underline-offset:3px;cursor:pointer;background:none!important;border:0!important;padding:0!important;box-shadow:none!important}
+.kfx-c h2 .kfx-lk{margin-left:auto;font:600 .82rem var(--body,sans-serif);text-transform:none;color:var(--fx-ink);text-decoration:underline;text-underline-offset:3px;cursor:pointer;background:none;border:0;padding:0}
+.kfx-c h3{margin:0;font:700 .74rem var(--body,sans-serif);letter-spacing:.1em;text-transform:uppercase;color:var(--fx-mut)}
+.kfx-sub{margin:0;color:var(--fx-mut);font-size:.86rem}
+.kfx-ctx{display:flex;flex-wrap:wrap;gap:8px 20px;align-items:center;padding:10px 14px;border:1px solid var(--fx-line);border-radius:10px;margin-bottom:16px;font-size:.88rem}
+.kfx-ctx span{color:var(--fx-mut)}.kfx-ctx b{color:var(--fx-ink);font-weight:600}
+.kfx-kpi{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:0;border:1px solid var(--fx-line);border-radius:10px;overflow:hidden;margin-bottom:16px}
+.kfx-kpi>div{padding:14px 16px;border-right:1px solid var(--fx-line);min-width:0}.kfx-kpi>div:last-child{border-right:0}
+.kfx-kpi small{display:block;font:600 .72rem var(--body,sans-serif);letter-spacing:.08em;text-transform:uppercase;color:var(--fx-mut);margin-bottom:6px}
+.kfx-kpi .kfx-n{font-family:var(--display,"Big Shoulders Display",sans-serif);font-weight:800;font-size:1.9rem;line-height:1;font-variant-numeric:tabular-nums;white-space:nowrap}
+.kfx-kpi em{display:block;font-style:normal;font-size:.78rem;color:var(--fx-mut);margin-top:6px}
+.kfx-n.kfx-red{color:var(--fx-red)}
+.kfx-teo{display:inline-block;font:700 .62rem var(--body,sans-serif);letter-spacing:.1em;text-transform:uppercase;border:1px solid currentColor;border-radius:4px;padding:1px 4px;vertical-align:middle;color:var(--fx-mut)}
+.kfx-tw{overflow-x:auto;border:1px solid var(--fx-line);border-radius:8px}
+body.kfx #view-factory table{border-collapse:collapse;width:100%;font-size:.86rem;min-width:0!important}
+body.kfx #view-factory th{position:sticky;top:0;background:var(--fx-card);text-align:right;font:700 .7rem var(--body,sans-serif);letter-spacing:.06em;text-transform:uppercase;color:var(--fx-mut);padding:8px 10px;white-space:nowrap;border-bottom:1px solid var(--fx-line)}
+body.kfx #view-factory td{padding:7px 10px;border-bottom:1px solid var(--fx-line);text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+body.kfx #view-factory tr:last-child td{border-bottom:0}
+body.kfx #view-factory :is(th,td):first-child,body.kfx #view-factory :is(th,td).kfx-l{text-align:left}
+body.kfx #view-factory tbody tr.kfx-cl{cursor:pointer}body.kfx #view-factory tbody tr.kfx-cl:hover td{background:var(--fx-card)}
+body.kfx #view-factory tbody tr[aria-selected="true"] td{background:var(--fx-card);box-shadow:inset 0 0 0 0 transparent}
+.kfx-t{font-family:var(--display,"Big Shoulders Display",sans-serif);font-weight:800;font-size:1rem;font-variant-numeric:tabular-nums}
+.kfx-best{color:var(--fx-viola);font-weight:800}
+.kfx-pos{color:var(--fx-gain)}.kfx-neg{color:var(--fx-loss)}
+.kfx-dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:7px;vertical-align:1px;flex:none}
+.kfx-bar{display:flex;flex-wrap:wrap;gap:8px;align-items:flex-end}
+.kfx-bar label{display:flex;flex-direction:column;gap:4px;font:600 .76rem var(--body,sans-serif);color:var(--fx-mut);min-width:0}
+.kfx-btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;height:34px;padding:0 14px;border-radius:7px;border:1px solid var(--fx-line);background:var(--fx-bg);color:var(--fx-ink);font:600 .88rem var(--body,"Barlow",sans-serif);cursor:pointer;white-space:nowrap;text-decoration:none}
+.kfx-btn:hover{background:var(--fx-card)}
+.kfx-btn.kfx-pri{background:var(--fx-red);border-color:var(--fx-red);color:#fff}.kfx-btn.kfx-pri:hover{filter:brightness(.94)}
+.kfx-btn[disabled],.kfx-btn[aria-disabled="true"]{opacity:.45;cursor:not-allowed}
+.kfx-vuoto{display:flex;flex-direction:column;gap:6px;align-items:flex-start;padding:18px;border:1px dashed var(--fx-line);border-radius:8px;color:var(--fx-mut);font-size:.88rem}
+.kfx-vuoto b{color:var(--fx-ink);font-weight:600;font-size:.92rem}
+.kfx-wip{display:inline-flex;align-items:center;gap:6px;font:700 .68rem var(--body,sans-serif);letter-spacing:.08em;text-transform:uppercase;color:var(--fx-mut);border:1px solid var(--fx-line);border-radius:4px;padding:2px 6px}
+.kfx-lista{display:flex;flex-direction:column;gap:0;margin:0;padding:0;list-style:none}
+.kfx-lista li{display:flex;gap:10px;align-items:baseline;padding:8px 0;border-bottom:1px solid var(--fx-line);font-size:.88rem}.kfx-lista li:last-child{border-bottom:0}
+.kfx-lista li .kfx-dx{margin-left:auto;color:var(--fx-mut);white-space:nowrap}
+.kfx-att{border-left:3px solid var(--fx-red);padding-left:10px!important}
+.kfx-stato{margin:0;color:var(--fx-mut);font-size:.86rem}
+.kfx-nota{margin:0;color:var(--fx-mut);font-size:.78rem}
+.kfx-tabs{display:flex;gap:2px;border-bottom:1px solid var(--fx-line);margin-bottom:16px;overflow-x:auto}
+.kfx-tabs button{border:0;background:none;padding:10px 12px;font:600 .88rem var(--body,sans-serif);color:var(--fx-mut);cursor:pointer;border-bottom:2px solid transparent;white-space:nowrap}
+.kfx-tabs button[aria-selected="true"]{color:var(--fx-ink);border-bottom-color:var(--fx-red)}
+.kfx-ch{position:relative;height:260px}.kfx-ch.kfx-alto{height:320px}.kfx-ch canvas{position:absolute;inset:0;width:100%!important;height:100%!important}
+.kfx-map{width:100%;height:100%;min-height:300px;display:block}
+.kfx-map path.kfx-tr{fill:none;stroke-width:2.2;stroke-linejoin:round;stroke-linecap:round;vector-effect:non-scaling-stroke}
+.kfx-slot{display:grid;grid-template-columns:auto 1fr auto;gap:8px;align-items:center;padding:8px 10px;border:1px solid var(--fx-line);border-radius:8px}
+.kfx-slot .kfx-sw{width:12px;height:28px;border-radius:3px}
+.kfx-slot select{width:100%}
+.kfx-slot label.kfx-rif{flex-direction:row;align-items:center;gap:4px;font:600 .74rem var(--body,sans-serif);color:var(--fx-mut);white-space:nowrap}
+.kfx-avv{padding:10px 12px;border-radius:8px;background:var(--fx-card);border-left:3px solid #8F7700;font-size:.86rem}
+.kfx-cols3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.kfx-kv{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;font-size:.88rem;margin:0}.kfx-kv dt{color:var(--fx-mut)}.kfx-kv dd{margin:0;font-weight:600;text-align:right;font-variant-numeric:tabular-nums}
+
+/* carburazione: postazione in tre aree */
+body.kfx #kfpCarb.kfx-post #kfcRif .riga,body.kfx #kfpCarb.kfx-post .riga{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+body.kfx #kfpCarb label{display:flex;flex-direction:column;gap:4px;font:600 .76rem var(--body,sans-serif);color:var(--fx-mut)}
+body.kfx #kfpCarb .btn{height:34px;border-radius:7px;font:600 .88rem var(--body,sans-serif);padding:0 14px}
+
+/* schermo intero per l'analisi */
+body.kfx.kfx-full #kfxSide,body.kfx.kfx-full #kfxTop{display:none}
+body.kfx.kfx-full main.wrap{padding:16px!important}
+#kfxEsciFull{display:none}
+body.kfx.kfx-full #kfxEsciFull{display:inline-flex;position:fixed;top:10px;right:12px;z-index:80}
+
+/* tablet: menu a icone */
+@media (max-width:1279px){ body.kfx:not(.kfx-aperto){--fx-side:68px}
+  body.kfx:not(.kfx-aperto) #kfxSide .kfx-brand img,body.kfx:not(.kfx-aperto) #kfxSide .kfx-team,body.kfx:not(.kfx-aperto) #kfxSide .kfx-g,body.kfx:not(.kfx-aperto) #kfxSide a span,body.kfx:not(.kfx-aperto) #kfxSide .kfx-pr{display:none}
+  body.kfx:not(.kfx-aperto) #kfxSide .kfx-fact{font-size:0}body.kfx:not(.kfx-aperto) #kfxSide a{justify-content:center;padding:0}
+  .kfx-kpi{grid-template-columns:repeat(3,minmax(0,1fr))}.kfx-kpi>div:nth-child(3n){border-right:0}.kfx-kpi>div:nth-child(-n+3){border-bottom:1px solid var(--fx-line)}
+  .kfx-s3{grid-column:span 6}.kfx-s4,.kfx-s5,.kfx-s7,.kfx-s8,.kfx-s9{grid-column:span 12}.kfx-s6{grid-column:span 12} }
+@media (min-width:1280px) and (max-width:1599px){ .kfx-s4{grid-column:span 6}.kfx-s3{grid-column:span 6} }
+/* telefono: menu a scomparsa */
+@media (max-width:767px){ body.kfx,body.kfx:not(.kfx-aperto){--fx-side:0px}
+  body.kfx #kfxSide{width:260px;transform:translateX(-100%);transition:transform .2s ease;box-shadow:none}
+  body.kfx.kfx-aperto #kfxSide{transform:none;box-shadow:0 0 0 100vmax rgba(0,0,0,.4)}
+  body.kfx.kfx-aperto #kfxSide :is(.kfx-brand img,.kfx-team,.kfx-g,a span,.kfx-pr){display:revert}
+  #kfxMenuBtn{display:inline-flex!important}
+  body.kfx #kfxTop{padding:0 10px;gap:8px}#kfxTop .kfx-bc span:not(:last-child),#kfxTop .kfx-bc i{display:none}
+  #kfxTop .kfx-filtri{display:none}body.kfx #kfxTop .kfx-azioni .kfx-solo-dk{display:none}
+  body.kfx main.wrap{padding:calc(var(--fx-top) + 12px) 12px 32px!important}
+  body.kfx.kfx-sub main.wrap{padding-top:calc(var(--fx-top) + 46px + 12px)!important}
+  body.kfx.kfx-sub #kfxSub{padding:0 8px}
+  .kfx-kpi{grid-template-columns:repeat(2,minmax(0,1fr))}.kfx-kpi>div{border-right:0;border-bottom:1px solid var(--fx-line)}
+  .kfx-grid{gap:12px}.kfx-grid>.kfx-c{grid-column:span 12}.kfx-cols3{grid-template-columns:minmax(0,1fr)}
+  .kfx-h h1{font-size:1.7rem}.kfx-filtri-m{display:flex!important} }
+.kfx-filtri-m{display:none;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+@media print{ body.kfx #kfxSide,body.kfx #kfxTop{display:none}body.kfx main.wrap{padding:0!important} }
+
+/* ---------- le schermate collaudate dell'app dentro Factory: stesse funzioni, grafica Factory ----------
+   (Salvo, 09/12 08:09: «la deve rifare in termini grafici, ma se le funzioni ci sono vanno usate»). Solo stile, nessun cambio di funzione. */
+body.kfx main.wrap>.view:not(#view-factory){max-width:none;font-family:var(--body,"Barlow",sans-serif);color:var(--fx-ink)}
+body.kfx main.wrap>.view:not(#view-factory) :is(.panel,.card){background:var(--fx-bg)!important;border:1px solid var(--fx-line)!important;border-radius:10px!important;box-shadow:none!important;padding:16px}
+body.kfx main.wrap>.view:not(#view-factory)>:is(h1,h2):first-of-type{font-family:var(--display,"Big Shoulders Display",sans-serif);font-weight:900;text-transform:uppercase;letter-spacing:-.005em;line-height:.9;font-size:2rem;margin:0 0 14px}
+body.kfx main.wrap>.view:not(#view-factory) :is(.panel,.card) :is(h2,h3,.charttitle){font-family:var(--display,"Big Shoulders Display",sans-serif);font-weight:800;text-transform:uppercase;font-size:1.05rem;letter-spacing:.01em}
+body.kfx main.wrap>.view:not(#view-factory) .btn{border-radius:7px;min-height:34px;padding:6px 14px;font:600 .88rem var(--body,"Barlow",sans-serif);box-shadow:none}
+body.kfx main.wrap>.view:not(#view-factory) .btn.ghost{background:var(--fx-bg);color:var(--fx-ink);border:1px solid var(--fx-line)}
+body.kfx main.wrap>.view:not(#view-factory) :is(select,input:not([type=checkbox]):not([type=radio]):not([type=file]):not([type=range])){min-height:34px;border:1px solid var(--fx-line);border-radius:7px;background:var(--fx-bg);color:var(--fx-ink);font:500 .88rem var(--body,"Barlow",sans-serif)}
+body.kfx main.wrap>.view:not(#view-factory) table{font-size:.86rem;font-variant-numeric:tabular-nums}
+body.kfx main.wrap>.view:not(#view-factory) th{font:700 .7rem var(--body,sans-serif);letter-spacing:.06em;text-transform:uppercase;color:var(--fx-mut);background:var(--fx-card)}
+body.kfx main.wrap>.view:not(#view-factory) .muted{color:var(--fx-mut)}
+body.kfx main.wrap>.view:not(#view-factory) .drop{border-radius:10px;border-style:dashed}
+@media (min-width:1280px){ body.kfx #view-tel .mapgrid{grid-template-columns:minmax(0,1.2fr) minmax(0,1fr)} }
+
+/* ---------- impaginazione Factory delle schermate del team (Salvo, 09/12 08:17: «prendi in toto team e nella versione Factory trasformalo in Factory»)
+   Solo disposizione e stile per il computer: niente cambia nelle funzioni, nei dati o negli id. ---------- */
+body.kfx main.wrap>.view:not(#view-factory) :is(.ktut,.rdvid.v4guida,.rqbtn,.costi-voglia,#kfpBan){display:none!important}
+body.kfx main.wrap>.view:not(#view-factory) :is(.kdt,.rspage,.tw,.kd-wrap,.studia){max-width:none!important;width:100%!important;margin-left:0!important;margin-right:0!important}
+body.kfx main.wrap>.view:not(#view-factory)>.trackbar{display:flex;align-items:flex-end;gap:16px 24px;flex-wrap:wrap;margin:0 0 16px}
+body.kfx main.wrap>.view:not(#view-factory)>.trackbar>div:first-child{display:flex;align-items:flex-end;gap:16px;flex:1 1 520px;max-width:none}
+body.kfx main.wrap>.view:not(#view-factory)>.trackbar>div:first-child h2,body.kfx main.wrap>.view:not(#view-factory)>:is(.phead,.rdtesta) :is(h1,h2):first-child,body.kfx main.wrap>.view:not(#view-factory) .kd-titolo h1{font-family:var(--display,"Big Shoulders Display",sans-serif)!important;font-weight:900!important;text-transform:uppercase;letter-spacing:-.005em;line-height:.86!important;font-size:2.1rem!important;margin:0!important;white-space:nowrap}
+body.kfx main.wrap>.view:not(#view-factory)>.trackbar .lead,body.kfx main.wrap>.view:not(#view-factory)>.phead p{margin:0;color:var(--fx-mut);font-size:.92rem;max-width:640px}
+body.kfx main.wrap>.view:not(#view-factory)>.trackbar>div:last-child:not(:first-child){margin-left:auto}
+body.kfx main.wrap>.view:not(#view-factory) .phead{display:flex;align-items:flex-end;gap:16px;flex-wrap:wrap;margin-bottom:16px}
+/* schede e liste in stile Factory */
+body.kfx main.wrap>.view:not(#view-factory) .kd-seg{display:flex;gap:2px;background:none!important;border:0;border-bottom:1px solid var(--fx-line);border-radius:0!important;padding:0!important;margin:0 0 16px;width:100%}
+body.kfx main.wrap>.view:not(#view-factory) .kd-seg>button{flex:0 0 auto!important;background:none!important;border:0!important;border-bottom:2px solid transparent!important;border-radius:0!important;box-shadow:none!important;padding:10px 12px!important;font:600 .88rem var(--body,sans-serif)!important;color:var(--fx-mut)!important;height:auto!important}
+body.kfx main.wrap>.view:not(#view-factory) .kd-seg>button:is([aria-selected="true"],[aria-pressed="true"],.on,.attivo,.sel){color:var(--fx-ink)!important;border-bottom-color:var(--fx-red)!important}
+body.kfx main.wrap>.view:not(#view-factory) .kd-gruppo{display:grid;grid-template-columns:repeat(auto-fill,minmax(360px,1fr));gap:12px;background:none!important;border:0!important;padding:0!important}
+body.kfx main.wrap>.view:not(#view-factory) .kd-gruppo>li{border:1px solid var(--fx-line)!important;border-radius:10px!important;background:var(--fx-bg)!important;margin:0!important}
+body.kfx main.wrap>.view:not(#view-factory) .kd-vuoto{border:1px dashed var(--fx-line);border-radius:10px;background:none}
+body.kfx main.wrap>.view:not(#view-factory) .v4salti{border-bottom:1px solid var(--fx-line);gap:2px}
+body.kfx main.wrap>.view:not(#view-factory) .v4salti>.v4salto:not(.perdi):not(.guadagni):not(.peggio){background:none!important;border:0!important;border-bottom:2px solid transparent!important;border-radius:0!important;font:600 .88rem var(--body,sans-serif);color:var(--fx-mut)}
+body.kfx main.wrap>.view:not(#view-factory) .v4salti>.v4salto:not(.perdi):not(.guadagni):not(.peggio):hover{color:var(--fx-ink);border-bottom-color:var(--fx-red)!important}
+
+@media (min-width:1280px){
+  /* Telemetria › Confronta giri: mappa e consiglio affiancati, poi mappa dei distacchi accanto ai grafici, tabelle a tutta larghezza */
+  body.kfx #view-tel #results{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:16px;align-items:start}
+  body.kfx #view-tel #results>*{grid-column:1/-1;margin:0!important;min-width:0}
+  body.kfx #view-tel #results>.hero{order:1}
+  body.kfx #view-tel #results>#v4Parti{order:2}
+  body.kfx #view-tel #results>#mgBox{order:3;grid-column:1/9;grid-row:span 2}
+  body.kfx #view-tel #results>.duo{display:contents}
+  body.kfx #view-tel #results>.duo>.panel.tip{order:4;grid-column:9/13;margin:0!important;max-height:560px;overflow:auto}
+  body.kfx #view-tel #results>.duo>.panel:not(.tip){order:5;grid-column:9/13;margin:0!important}
+  body.kfx #view-tel #results>.duo>.panel:not(.tip) #mapWrap{max-height:300px}
+  body.kfx #view-tel #results>.charts{order:6}
+  body.kfx #view-tel #results>.panel{order:7}
+  body.kfx #view-tel .tsteps-grid{grid-template-columns:repeat(4,minmax(0,1fr))!important}
+  body.kfx #view-tel .libgrid{grid-template-columns:1fr 1fr}
+  /* Telemetria › La pista: tabella e dettaglio della curva affiancati */
+  body.kfx #view-analisi #anCmp{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:16px;align-items:start}
+  body.kfx #view-analisi #anCmp>*{margin:0!important}
+  /* Team › Personale: i riquadri del team affiancati */
+  body.kfx #view-team .tw{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;align-items:start}
+  body.kfx #view-team .tw>*{margin:0!important}
+  /* Manutenzione e Setup: riquadri affiancati */
+  body.kfx #view-manut>.panel.fcast{float:none}
+  body.kfx #view-manut{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:16px;align-items:start}
+  body.kfx #view-manut>*{grid-column:1/-1;margin:0!important;min-width:0}
+  body.kfx #view-manut>.panel.fcast{grid-column:span 7}
+  body.kfx #view-manut>.panel.mquick{grid-column:span 5}
+  body.kfx #view-gom{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:16px;align-items:start}
+  body.kfx #view-gom>*{grid-column:1/-1;margin:0!important;min-width:0}
+  body.kfx #view-gom>#gtipsPanel{grid-column:span 8}
+  body.kfx #view-gom>:is(#gsPanel,#pitPanel,.gesperti){grid-column:span 4}
+  body.kfx #view-setup{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:16px;align-items:start}
+  body.kfx #view-setup>*{grid-column:1/-1;margin:0!important;min-width:0}
+  body.kfx #view-setup>.acc{grid-column:span 7}
+  body.kfx #view-setup>.sqa{grid-column:span 5}
+}
+
+/* ---------- KLP-FACTORY-01c · gruppo analisi in grafica Factory (Salvo, 09/12: «io voglio tutte le grafiche factory»)
+   Confronta giri, Dove perdo, Traiettorie, La pista, Lezioni: stesse funzioni e stessi id dell'app, cambia solo l'aspetto dentro Factory. ---------- */
+body.kfx :is(#view-tel,#view-analisi,#view-linee,#view-dove,#view-studia){--fxa-stick:calc(var(--fx-top) + 46px)}
+/* intestazione della schermata: titolo, spiegazione breve, comandi a destra, filo sotto */
+body.kfx :is(#view-tel,#view-linee)>:is(.trackbar,.phead){padding-bottom:16px;border-bottom:1px solid var(--fx-line);margin-bottom:20px!important}
+body.kfx #view-analisi>.rdtesta{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:end;gap:6px 24px;padding-bottom:16px;border-bottom:1px solid var(--fx-line);margin:0 0 20px}
+body.kfx #view-analisi>.rdtesta>p{margin:0;color:var(--fx-mut);font-size:.92rem;align-self:end}
+body.kfx #view-analisi>.rdtesta>.rdpick{grid-column:1/-1}
+body.kfx #view-analisi>.rdtesta .anpick{display:grid;grid-template-columns:auto minmax(0,320px) minmax(0,360px);gap:8px;align-items:center;justify-content:start}
+body.kfx :is(#view-tel,#view-analisi) .cpwrap input{min-height:34px}
+/* titoli di blocco come le schede Factory */
+body.kfx :is(#view-analisi,#view-tel,#view-dove) h2.rdesp,body.kfx #view-linee .psec{font:700 .74rem var(--body,sans-serif)!important;letter-spacing:.1em;text-transform:uppercase;color:var(--fx-mut);margin:24px 0 10px!important;padding:0;border:0}
+body.kfx #view-linee .psec::after{display:none}
+/* scelta dei giri: due posti compatti come in Confronto, comandi in riga */
+body.kfx :is(#view-tel,#view-analisi) .libpick{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px 16px;align-items:end;margin-top:0!important}
+body.kfx :is(#view-tel,#view-analisi) .libpick>h3{grid-column:1/-1;margin:0;font:700 .74rem var(--body,sans-serif)!important;letter-spacing:.1em;text-transform:uppercase;color:var(--fx-mut)}
+body.kfx :is(#view-tel,#view-analisi) .libpick>.libgrid{grid-template-columns:1fr 1fr;gap:12px;margin:0}
+body.kfx :is(#view-tel,#view-analisi) .libpick>.libgrid>label>span{font:600 .76rem var(--body,sans-serif);color:var(--fx-mut);display:flex;align-items:center;gap:6px;margin-bottom:4px}
+body.kfx :is(#view-tel,#view-analisi) .libpick .gs-btn{min-height:0;height:50px;padding:0 12px 0 14px;border:1px solid var(--fx-line)!important;border-left:3px solid var(--gc,var(--fx-line))!important;border-radius:8px!important;background:var(--fx-bg)!important;box-shadow:none!important}
+body.kfx :is(#view-tel,#view-analisi) .libpick .gs-btn .gs-t{display:flex!important;flex-direction:row!important;align-items:baseline!important;gap:10px!important;min-width:0}
+body.kfx :is(#view-tel,#view-analisi) .libpick .gs-btn .gs-t b{font-family:var(--display,"Big Shoulders Display",sans-serif);font-weight:800;font-size:1.2rem;font-variant-numeric:tabular-nums}
+body.kfx :is(#view-tel,#view-analisi) .libpick .gs-btn .gs-t span{font-size:.84rem;color:var(--fx-mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+body.kfx :is(#view-tel,#view-analisi) .libpick>.teobar{display:flex;align-items:center;gap:8px;margin:0;grid-column:2;grid-row:2;align-self:end}
+body.kfx :is(#view-tel,#view-analisi) .libpick>.teobar>.muted{display:none}
+body.kfx :is(#view-tel,#view-analisi) .libpick>:is(.libmsg,.confpdfmsg,.teodet){grid-column:1/-1;margin:0}
+body.kfx :is(#view-tel,#view-analisi,#view-dove) .libmsg{border-left:3px solid var(--fx-line);padding:6px 10px;background:var(--fx-card);border-radius:0 6px 6px 0;font-size:.84rem;color:var(--fx-mut)}
+/* pulsanti: un solo colore d'azione (rosso), il resto neutro; «Pro» come etichetta sottile */
+body.kfx :is(#view-tel,#view-analisi,#view-dove,#view-studia,#view-linee) .btn:not(.ghost){background:var(--fx-red);border:1px solid var(--fx-red);color:#fff}
+body.kfx :is(#view-tel,#view-analisi) .btn.btn-pdf{background:#FFC400!important;border:1px solid #FFC400!important;color:#0E1012!important}
+body.kfx :is(#view-tel,#view-analisi,#view-dove) .btn .lk{background:none!important;border:1px solid currentColor;color:inherit!important;opacity:.7;border-radius:4px;font:700 .6rem var(--body,sans-serif);letter-spacing:.08em;padding:1px 4px;margin-left:6px}
+/* file a mano: riga sottile, i due posti solo quando si apre */
+body.kfx #view-tel #telManual{border:0;background:none;margin:12px 0 0}
+body.kfx #view-tel #telManual>summary{display:inline-flex;align-items:center;gap:6px;font:600 .84rem var(--body,sans-serif);color:var(--fx-mut);padding:6px 0;background:none;border:0;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+body.kfx #view-tel #telManual .slots{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:8px}
+body.kfx #view-tel #telManual .slot h2{font:700 .74rem var(--body,sans-serif)!important;letter-spacing:.1em;text-transform:uppercase;color:var(--fx-mut)}
+body.kfx #view-tel #telManual .drop{padding:12px;font-size:.84rem;background:var(--fx-card)}
+/* il distacco e i tempi: striscia di numeri come la Dashboard */
+body.kfx #view-tel #results{margin-top:20px}
+body.kfx #view-tel #results>.hero{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,3fr);gap:0;border:1px solid var(--fx-line);border-radius:10px;overflow:hidden;padding:0;align-items:stretch;background:var(--fx-bg)}
+body.kfx #view-tel #results>.hero>#heroDelta{display:flex;flex-direction:column;justify-content:center;padding:14px 18px;border-right:1px solid var(--fx-line);font-family:var(--display,"Big Shoulders Display",sans-serif);font-weight:900;font-size:3rem;line-height:1;letter-spacing:-.01em}
+body.kfx #view-tel #results>.hero>#heroDelta::before{content:"Distacco";display:block;font:600 .72rem var(--body,sans-serif);letter-spacing:.08em;text-transform:uppercase;color:var(--fx-mut);margin-bottom:8px}
+body.kfx #view-tel #results>.hero #heroTimes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;height:100%}
+body.kfx #view-tel #results>.hero #heroTimes>div{display:flex;flex-direction:column;justify-content:center;gap:4px;padding:14px 16px;border-right:1px solid var(--fx-line);border-top:0!important;min-width:0}
+body.kfx #view-tel #results>.hero #heroTimes>div:last-child{border-right:0}
+body.kfx #view-tel #results>.hero #heroTimes>div>.muted:first-child{font:600 .72rem var(--body,sans-serif);letter-spacing:.08em;text-transform:uppercase}
+body.kfx #view-tel #results>.hero #heroTimes>div.y>.muted:first-child::before,body.kfx #view-tel #results>.hero #heroTimes>div.r>.muted:first-child::before{content:"";display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:7px;background:var(--you);vertical-align:0}
+body.kfx #view-tel #results>.hero #heroTimes>div.r>.muted:first-child::before{background:var(--ref)}
+body.kfx #view-tel #results>.hero #heroTimes b{font-family:var(--display,"Big Shoulders Display",sans-serif);font-weight:800;font-size:1.9rem;line-height:1;font-variant-numeric:tabular-nums}
+body.kfx #view-tel #results>.hero #heroTimes>div>.muted:last-child{font-size:.8rem}
+body.kfx #view-tel #results>.hero #heroWarn{grid-column:1/-1;margin:0;padding:8px 16px;border-top:1px solid var(--fx-line)}
+/* salti fra le parti: barra fissa sotto le schede di sezione */
+body.kfx #view-tel #v4Parti{position:sticky;top:var(--fxa-stick);z-index:30;background:var(--fx-bg);margin:0!important;padding:0}
+/* la mappa non passa sopra la barra di Factory */
+body.kfx #mgBox .mgmap{isolation:isolate}
+body.kfx #view-tel .readout,body.kfx #view-tel .charts.conmappa #readout{top:calc(var(--fxa-stick) + 40px)}
+body.kfx #view-tel .charts.conmappa #miniMap{top:calc(var(--fxa-stick) + 96px)}
+/* grafici e tabelle come le schede Factory */
+body.kfx :is(#view-tel,#view-analisi,#view-dove) .charttitle h3,body.kfx :is(#view-tel,#view-analisi,#view-dove) .panel>h2:first-child{font-family:var(--display,"Big Shoulders Display",sans-serif)!important;font-weight:800!important;text-transform:uppercase;font-size:1.15rem!important;letter-spacing:.01em}
+body.kfx :is(#view-tel,#view-analisi,#view-dove) .charttitle .muted,body.kfx :is(#view-tel,#view-analisi,#view-dove) .charttitle>span{font:600 .72rem var(--body,sans-serif)!important;letter-spacing:.06em;color:var(--fx-mut)}
+body.kfx :is(#view-tel,#view-analisi,#view-dove) .seg{border:1px solid var(--fx-line);border-radius:7px;overflow:hidden;background:var(--fx-bg)}
+body.kfx :is(#view-tel,#view-analisi,#view-dove) .seg>button{border-radius:0!important;font:600 .84rem var(--body,sans-serif)!important;height:32px;padding:0 12px!important;background:none!important;color:var(--fx-mut)!important;border:0!important}
+body.kfx :is(#view-tel,#view-analisi,#view-dove) .seg>button:is(.on,[aria-pressed="true"],[aria-selected="true"]){background:var(--fx-dark)!important;color:var(--fx-onDark)!important}
+body.kfx :is(#view-tel,#view-analisi,#view-dove) table td{border-bottom:1px solid var(--fx-line)}
+/* il consiglio: parola in rosso solo per il titolo, voci in grigio */
+body.kfx :is(#view-tel,#view-analisi) .tip .focus{font-family:var(--display,"Big Shoulders Display",sans-serif);font-weight:900;text-transform:uppercase;letter-spacing:-.005em;line-height:.95}
+body.kfx :is(#view-tel,#view-analisi) .tip :is(dt,.k,th[scope=row]){color:var(--fx-mut)!important}
+/* la pista: numeri del confronto in striscia, tabella e dettaglio metà e metà */
+body.kfx #view-analisi #anCmp .cmphead{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;border:1px solid var(--fx-line);border-radius:8px;overflow:hidden;margin-bottom:12px;height:auto}
+body.kfx #view-analisi #anCmp .cmphead>div{padding:10px 14px;border-right:1px solid var(--fx-line)}
+body.kfx #view-analisi #anCmp .cmphead>div:last-child{border-right:0}
+body.kfx #view-analisi #anCmp .cmphead :is(b,strong,.v){font-family:var(--display,"Big Shoulders Display",sans-serif);font-weight:800;font-size:1.5rem}
+body.kfx #view-analisi .cmpdet .cmpgrid{grid-template-columns:minmax(0,1fr)!important}
+/* traiettorie: le quattro curve su tutta la riga */
+body.kfx #view-linee #lines{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+body.kfx #view-linee #lines>.line-card{width:auto!important;max-width:none!important;margin:0!important}
+body.kfx #view-linee .line-card h3{font-family:var(--display,"Big Shoulders Display",sans-serif);font-weight:800;text-transform:uppercase;font-size:1.15rem}
+body.kfx #view-linee .keys>span{border:1px solid var(--fx-line);background:var(--fx-bg);border-radius:7px}
+body.kfx #view-linee .slope{gap:12px}
+body.kfx #view-linee .slope>div{background:var(--fx-bg)!important;border:1px solid var(--fx-line);border-radius:10px}
+@media (min-width:1280px){
+  body.kfx #view-tel #results>#mgBox{grid-row:3/span 2}
+  body.kfx #view-tel #results>.duo>.panel.tip{grid-row:3;max-height:390px}
+  body.kfx #view-tel #results>.duo>.panel:not(.tip){grid-row:4}
+  body.kfx #view-tel #results>.duo>.panel:not(.tip) #mapWrap{max-height:230px}
+  body.kfx #view-tel #results>.duo>.panel:not(.tip) #mapWrap :is(svg,canvas,#map){max-height:230px!important;height:230px!important}
+  body.kfx #view-analisi #anCmp{grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important}
+  body.kfx #view-analisi .cmpdet .cmpgrid{grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important}
+}
+@media (max-width:1279px){ body.kfx #view-linee #lines{grid-template-columns:repeat(2,minmax(0,1fr))} }
+@media (max-width:767px){
+  body.kfx #view-linee #lines,body.kfx :is(#view-tel,#view-analisi) .libpick,body.kfx :is(#view-tel,#view-analisi) .libpick>.libgrid,body.kfx #view-tel #telManual .slots{grid-template-columns:minmax(0,1fr)}
+  body.kfx :is(#view-tel,#view-analisi) .libpick>.teobar{grid-column:1;grid-row:auto;flex-wrap:wrap}
+  body.kfx #view-tel #results>.hero{grid-template-columns:minmax(0,1fr)}body.kfx #view-tel #results>.hero>#heroDelta{border-right:0;border-bottom:1px solid var(--fx-line)}
+  body.kfx #view-analisi>.rdtesta,body.kfx #view-analisi>.rdtesta .anpick{grid-template-columns:minmax(0,1fr)}
+}
+/* Telemetria › Traiettorie della pista: le curve della lezione dell'Academy tutte insieme sul computer */
+body.kfx .kfx-trj .sd-nav,body.kfx .kfx-trj .sd-num{display:none!important}
+body.kfx .kfx-trj .sd-cards{display:grid!important;grid-template-columns:repeat(auto-fill,minmax(380px,1fr));gap:16px}
+body.kfx .kfx-trj .sd-card{display:block!important;border:1px solid var(--fx-line);border-radius:10px;padding:14px;background:var(--fx-bg);margin:0}
+body.kfx .kfx-trj .sd-ct b{font-family:var(--display,"Big Shoulders Display",sans-serif);font-weight:800;text-transform:uppercase;font-size:1.15rem}
+body.kfx .kfx-trj .sd-zw{width:100%;border:0;padding:0;background:none;border-radius:8px;overflow:hidden;cursor:zoom-in}
+body.kfx .kfx-trj .sd-zw svg{width:100%;height:auto;display:block;border-radius:8px;background:#1B1E21}
+body.kfx .kfx-trj .sd-seg{border-left:3px solid var(--fx-red);padding:6px 10px;background:var(--fx-card);border-radius:0 6px 6px 0;font-size:.86rem}
+/* Confronto fino a 4: i piloti sotto i tempi e il tasto Esporta come nel privato (giallo); la pista sotto le traiettorie */
+.kfx-confpil{display:flex;flex-wrap:wrap;gap:10px;align-items:stretch;margin-top:4px}
+.kfx-pilc{flex:1 1 180px;display:flex;flex-direction:column;gap:2px;padding:10px 12px;border:1px solid var(--fx-line);border-left:4px solid var(--c);border-radius:8px;min-width:0}
+.kfx-pilc span{font:600 .68rem var(--body,sans-serif);letter-spacing:.08em;text-transform:uppercase;color:var(--fx-mut)}
+.kfx-pilc b{font-weight:600;font-size:.95rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.kfx-pilc em{font-style:normal;font-family:var(--display,"Big Shoulders Display",sans-serif);font-weight:800;font-size:1.1rem;font-variant-numeric:tabular-nums}
+.kfx-btn.kfx-pdf{align-self:center;height:44px;padding:0 18px;background:#FFC400;border-color:#FFC400;color:#0E1012}
+.kfx-btn.kfx-pdf:hover:not(:disabled){background:#F2B900;border-color:#F2B900}
+.kfx-map .kfx-asf{fill:var(--fx-card);stroke:none}
+.kfx-map .kfx-bordo{fill:none;stroke:var(--fx-mut);stroke-opacity:.5;stroke-width:1;vector-effect:non-scaling-stroke}
+.kfx-map .kfx-nastro{fill:none;stroke:var(--fx-card);stroke-width:8;stroke-linejoin:round;stroke-linecap:round}
+.kfx-map .kfx-nastro-b{fill:none;stroke:var(--fx-mut);stroke-opacity:.45;stroke-width:9;stroke-linejoin:round;stroke-linecap:round}
+/* Sessioni › Carica sessioni: tutti i file insieme, ognuno al suo pilota */
+.kfx-drop{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;min-height:150px;border:2px dashed var(--fx-line);border-radius:12px;background:var(--fx-card);cursor:pointer;text-align:center;padding:18px}
+.kfx-drop:hover{border-color:var(--fx-red)}
+.kfx-drop b{font-family:var(--display,"Big Shoulders Display",sans-serif);font-weight:800;text-transform:uppercase;font-size:1.3rem}
+.kfx-drop span{color:var(--fx-mut);font-size:.9rem}
+.kfc-t td{vertical-align:top}.kfc-t td small{display:block;color:var(--fx-mut);font-size:.78rem;margin-top:2px}
+.kfc-t select{min-height:34px;max-width:220px}
+.kfc-t .kfc-err{color:var(--fx-red)}.kfc-t .kfc-v{color:#1E8E4A;font-weight:600}
+.kfc-t tr.kfc-ok td{background:color-mix(in srgb,#1E8E4A 6%,transparent)}
+/* Carburazione › carburatori a membrana (tarature di partenza) */
+.kfcm{margin-top:20px;border:1px solid var(--fx-line);border-radius:12px;padding:16px 18px;background:var(--fx-bg)}
+.kfcm h2{font-family:var(--display,"Big Shoulders Display",sans-serif);font-weight:900;text-transform:uppercase;font-size:1.4rem;margin:0 0 4px}
+.kfcm .griglia{display:grid!important;grid-template-columns:repeat(2,minmax(0,280px))!important;gap:10px;margin:10px 0}
+.kfcm label span{display:block;font:600 .74rem var(--body,sans-serif);color:var(--fx-mut);margin-bottom:4px}
+.kfcm select{width:100%;min-height:36px}
+.kfcm-card{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));border:1px solid var(--fx-line);border-radius:10px;overflow:hidden;margin:8px 0}
+.kfcm-card>div{padding:10px 14px;border-right:1px solid var(--fx-line)}.kfcm-card>div:last-child{border-right:0}
+.kfcm-card span{display:block;font:600 .7rem var(--body,sans-serif);letter-spacing:.08em;text-transform:uppercase;color:var(--fx-mut)}
+.kfcm-card b{font-family:var(--display,"Big Shoulders Display",sans-serif);font-weight:800;font-size:1.7rem;font-variant-numeric:tabular-nums}
+.kfcm-card small{display:block;color:var(--fx-mut);font-size:.78rem}
+.kfcm-tutto{margin-top:10px}.kfcm-tutto summary{cursor:pointer;font-weight:600;color:var(--fx-mut);text-decoration:underline;text-underline-offset:3px}
+.kfcm-tutto table{font-size:.86rem}
+/* FACTORY fase 2 (13/12/2026): stato dei set di gomme. Verde e giallo della palette dei tempi (KD-04.1), rosso del marchio per «da cambiare» */
+.kfx-st{display:inline-flex;align-items:center;font:700 .68rem var(--body,sans-serif);letter-spacing:.08em;text-transform:uppercase;border:1px solid var(--fx-line);border-radius:4px;padding:2px 6px;color:var(--fx-mut);white-space:nowrap}
+.kfx-st-ok{color:var(--kd-meglio,#2FB45A);border-color:currentColor}
+.kfx-st-at{color:var(--kd-giallo,#E5C800);border-color:currentColor}
+.kfx-st-ko{color:#fff;background:#E1251B;border-color:#E1251B}
+/* FACTORY-CONF-02: Confronto unico, giri 3 e 4 dentro il Confronta giri dell'app (solo in Factory) */
+body:not(.kfx) #kfxPiu, body:not(.kfx) #kfpConf{display:none!important}
+.kfx-piu{margin-top:12px;padding-top:12px;border-top:1px solid var(--fx-line,var(--line))}
+.kfx-piut{margin:0 0 8px;font-weight:700;font-size:.86rem}.kfx-piut small{display:block;font-weight:400;color:var(--fx-mut,var(--muted));font-size:.78rem;margin-top:2px}
+.kfx-piug{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:8px}
+.kfx-piu .kfx-slot{grid-template-columns:auto auto 1fr}.kfx-piun{font-weight:700;font-size:.8rem;white-space:nowrap}
+.kfx-piuris{margin-top:18px}
+
+/* FACTORY-SETUP-GRAFICA (Salvo, 16/12/2026 14:07: «sistema graficamente», foto di Ingegneria › Assetti › Setup del kart):
+   in Factory il setup e «Come va il kart?» erano due schede scure su una pagina chiara. Ora seguono i colori di Factory
+   (chiaro o scuro col tema), con il rosso del marchio solo dove c'è un'azione o una scelta. Solo stile. */
+body.kfx .acc,body.kfx .sqa{--a-bg:var(--fx-bg);--a-panel:var(--fx-card);--a-line:var(--fx-line);--a-ink:var(--fx-ink);--a-mut:var(--fx-mut);background:var(--fx-bg);color:var(--fx-ink);border:1px solid var(--fx-line);border-radius:12px;box-shadow:none}
+body.kfx .acc .accpre select,body.kfx .acc .accb,body.kfx .acc .accst button,body.kfx .acc .accst output,body.kfx .acc .accrow input,
+body.kfx .sqa .ch button,body.kfx .sqa select,body.kfx .sqa .cur,body.kfx .sqa .nota,body.kfx .sqa li.cn::before{background:var(--fx-card);color:var(--fx-ink);border-color:var(--fx-line)}
+body.kfx .acc .accb.pri,body.kfx .sqa .ch button[aria-pressed="true"],body.kfx .sqa li.cn:first-child::before{background:var(--rosso,#E1251B);border-color:var(--rosso,#E1251B);color:#fff}
+body.kfx .acc .accb.del{color:var(--rosso,#E1251B)}
+body.kfx .acc .accfoot{background:var(--fx-bg)}
+body.kfx .acc .acctabs button:not([aria-selected="true"]){color:var(--fx-mut)}
+body.kfx .acckart .wh{fill:var(--fx-card);stroke:var(--fx-mut)}body.kfx .acckart .sd{fill:var(--fx-card);stroke:var(--fx-mut)}body.kfx .acckart .fr{stroke:var(--fx-mut)}
+body.kfx .acckart .wh.on,body.kfx .acckart .sd.on{fill:rgba(225,37,27,.15)}
+body.kfx .sqa .eff.os{color:#B3261E}body.kfx .sqa .eff.us{color:#1E7A45}
+body.kfx #view-setup{padding-top:16px}
+/* FACTORY-SETUP-GRAFICA-2: con un setup caricato le regolazioni ai lati del kart erano strette (nomi spezzati, frecce tagliate):
+   in Factory il setup prende tutta la larghezza e «Come va il kart?» va sotto; il disegno del kart nei colori di Factory */
+body.kfx #view-setup>.acc,body.kfx #view-setup>.sqa{grid-column:1/-1}
+body.kfx .acckart .kf{fill:var(--fx-card);stroke:var(--fx-mut)}body.kfx .acckart .kl,body.kfx .acckart .kt:not(.on){stroke:var(--fx-mut)}
+body.kfx .accrow{border-top-color:var(--fx-line)}
+/* FACTORY-SETUP-GRAFICA-3 (Salvo, 16/12/2026 14:28: «graficamente non è in linea con factory»): in Factory il setup usa i componenti
+   di Factory: titolo di pagina come le altre sezioni, schede .kfx-c (bordo sottile, raggio 10), pulsanti .kfx-btn, schede delle zone
+   come .kfx-tabs (riga rossa sotto, non riempite), niente bollino «SETUP» né cordolo. Solo stile: funzioni e dati come prima. */
+body.kfx #view-setup::before{content:"Setup del kart";grid-column:1/-1;font-family:var(--display,"Big Shoulders Display",sans-serif);font-weight:900;text-transform:uppercase;letter-spacing:-.005em;line-height:.86;font-size:2.1rem;color:var(--fx-ink);margin:0 0 2px}
+body.kfx .acc{border-radius:10px;padding:16px}body.kfx .sqa{border-radius:10px}
+body.kfx .acc .acclogo,body.kfx .sqa .kbs{display:none}
+body.kfx .acc .accttl small,body.kfx .acc .accpre label,body.kfx .acc .accpan h4,body.kfx .sqa .q>b{font:600 .76rem var(--body,"Barlow",sans-serif);letter-spacing:.02em;text-transform:none;color:var(--fx-mut)}
+body.kfx .acc .accttl b{font-family:var(--display,"Big Shoulders Display",sans-serif);font-weight:800;font-size:1.5rem;letter-spacing:0;text-transform:uppercase;color:var(--fx-ink)}
+body.kfx .acc .accb{height:34px;padding:0 14px;border-radius:7px;background:var(--fx-bg);border:1px solid var(--fx-line);color:var(--fx-ink);font:600 .88rem var(--body,"Barlow",sans-serif);letter-spacing:0;text-transform:none}
+body.kfx .acc .accb:hover{background:var(--fx-card)}
+body.kfx .acc .accb.pri{background:var(--fx-red);border-color:var(--fx-red);color:#fff}
+body.kfx .acc .accb.del{color:var(--fx-red)}
+body.kfx .acc .accpre select,body.kfx .sqa select{height:34px;border-radius:7px;background:var(--fx-bg);border:1px solid var(--fx-line);font:500 .9rem var(--body,"Barlow",sans-serif)}
+body.kfx .acc .acctabs{margin:14px -16px 0;padding:0 16px;gap:2px;border-bottom:1px solid var(--fx-line)}
+body.kfx .acc .acctabs button{padding:10px 12px;font:600 .88rem var(--body,"Barlow",sans-serif);letter-spacing:0;text-transform:none;color:var(--fx-mut);background:none;border-radius:0;border-bottom:2px solid transparent}
+body.kfx .acc .acctabs button[aria-selected="true"]{color:var(--fx-ink);background:none;border-bottom-color:var(--fx-red)}
+body.kfx .acc .accpan{background:var(--fx-bg);border:1px solid var(--fx-line);border-radius:10px;padding:12px 14px}
+body.kfx .acc .accpan h4{text-align:left;margin-bottom:6px}
+body.kfx .acc .accst button{width:30px;height:30px;border-radius:7px;background:var(--fx-bg);color:var(--fx-ink)}
+body.kfx .acc .accst output,body.kfx .acc .accrow input{border-radius:7px;background:var(--fx-card)}
+body.kfx .acc .accst output.ch,body.kfx .acc .accrow input.ch{border-color:var(--fx-red)}
+body.kfx .acc .accfoot{margin:12px -16px 0;padding:12px 16px 0}
+body.kfx .acc .accnota{border-left-color:var(--fx-red);color:var(--fx-mut)}
+body.kfx .sqa .hd{padding:16px 16px 4px}
+body.kfx .sqa .hd h3{font-family:var(--display,"Big Shoulders Display",sans-serif);font-style:normal;font-weight:900;font-size:1.5rem;letter-spacing:-.005em;color:var(--fx-ink)}
+body.kfx .sqa .ch button{border-radius:7px;background:var(--fx-bg);font:600 .86rem var(--body,"Barlow",sans-serif)}
+body.kfx .sqa .ch button:hover{background:var(--fx-card)}
+body.kfx .sqa .ch button[aria-pressed="true"]{background:var(--fx-red);border-color:var(--fx-red);color:#fff}
+body.kfx .sqa .ch button[aria-pressed="true"] small{color:rgba(255,255,255,.85)}
+body.kfx .sqa .cur{border-radius:7px}

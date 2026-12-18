@@ -1,0 +1,53 @@
+/* KartLab Pro · UI-AVVIO-01 (Salvo, 05/12/2026) · Home senza salti e larghezza dello schermo.
+   La schermata di caricamento ha il suo stile dentro js/avvio.js (deve comparire prima di ogni foglio di stile). */
+
+/* ---------- «Oggi in pista»: nasce chiuso, una riga «0 su 21 · Apri», si apre al tocco (punto 11) ---------- */
+#hCheck #hCheckT{display:block;margin:0}
+#hCheck .hckapri{all:unset;box-sizing:border-box;display:flex;width:100%;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;
+  min-height:44px;cursor:pointer;font:inherit;color:inherit;-webkit-tap-highlight-color:transparent}
+#hCheck .hckapri:focus-visible{outline:2px solid currentColor;outline-offset:4px;border-radius:6px}
+#hCheck .hckt{min-width:0;overflow-wrap:anywhere}
+#hCheck .hckn{font-family:var(--body,Barlow,sans-serif);font-size:.88rem;font-weight:500;white-space:nowrap}
+#hCheck .hckn u{text-decoration:none;font-weight:700;color:var(--kerb,#E31B23)}
+#hCheck:not(.aperto) .hckgrid{display:none}
+@media (max-width:480px){ #hCheck .hcks{display:none} }
+
+/* ---------- «Il consiglio»: ricerca a tutta larghezza, pista sotto con i puntini, testo che va a capo (punto 12) ---------- */
+#view-home .hgrid>*,#view-home .hgrid{min-width:0}
+#hPlan{min-width:0;max-width:100%;box-sizing:border-box}
+/* il riquadro mostra sempre la scelta della pista (prima compariva e spariva insieme al campo di ricerca) */
+#view-home #hPlan .htrack{display:flex!important;flex-direction:column!important;flex-wrap:nowrap!important;align-items:stretch!important;gap:8px;max-width:100%}
+#view-home #hPlan .htrack>.muted{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+#view-home #hPlan .htrack>.cpsel{flex:0 0 auto!important;width:100%!important;min-width:0!important;max-width:100%!important;margin:0}
+#view-home #hPlan .htrack .cpwrap input{width:100%;max-width:100%;box-sizing:border-box}
+#view-home #hPlan .htrack>select{flex:0 0 auto!important;width:100%!important;min-width:0!important;max-width:100%!important;box-sizing:border-box;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#hPlan .hplan,#hPlan .hplan li{min-width:0;max-width:100%;box-sizing:border-box}
+#hPlan .hplan b,#hPlan .hplan span,#hPlan h3>span{overflow-wrap:anywhere;min-width:0}
+
+/* ---------- in tutta l'app: niente più largo dello schermo ---------- */
+/* testata sui telefoni stretti (360 px): meno margine e niente spazio fra le icone; logo (19 px, proporzioni del file) e icone da 44 px restano */
+@media (max-width:375px){
+  html.v4 .appbar-in{padding-left:10px;padding-right:10px;gap:0!important}
+  html.v4 .appbar .pianobtn{padding:0 4px}
+  html.v4 .appbar .sync #syncBtn:has(.accav){margin-right:0}
+}
+/* 340 px utili o meno (telefono stretto con il testo ingrandito): la lingua si cambia da Tu › «Lingua · Language»,
+   il tema resta con un'icona più stretta; il logo non cambia misura */
+@media (max-width:340px){
+  html.v4 .appbar #langBtn{display:none}
+  html.v4 .appbar .themebtn{width:36px}
+}
+/* rete di sicurezza: anche se un elemento nuovo sbordasse, la pagina non scorre di lato (clip non rompe gli elementi «sticky») */
+html,body{max-width:100%;overflow-x:clip}
+/* riquadri nelle griglie: si stringono con lo schermo invece di allargare la pagina (Costi, Confronta › Analizza il turno) */
+.stintgrid>*,.mgrid>*,#view-costi details.cprezzi>.cpin>*{min-width:0}
+/* schermi molto stretti o testo del telefono ingrandito (300 px utili) */
+#view-costi .pgrp{min-width:0;max-width:100%;box-sizing:border-box}
+#view-costi .prow .pin input{width:72px}
+#view-linee .line-card,#view-linee .lcimg{min-width:0;max-width:100%}
+#view-linee .lcimg svg{max-width:100%;height:auto}
+#cStint{max-width:100%}
+/* griglie con colonne minime da 300-320 px: sotto quella larghezza la colonna è lo schermo */
+@media (max-width:400px){
+  .lines,#view-linee .lines,.comps,.tsteps-grid,.trjgrid,#view-costi .cprezzi .logform{grid-template-columns:minmax(0,1fr)!important}
+}

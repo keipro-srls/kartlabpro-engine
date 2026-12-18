@@ -1,0 +1,58 @@
+/* RENTAL-APP-01 (5/12/2026) · pagina di rental.kartlabpro.com. Identità del sito 2.0 (css/sito-v4.css): Big Shoulders Display 900/800,
+   Barlow, nero, bianco, rosso, cordolo, logo ufficiale. Nessun font o colore nuovo. */
+body{background:#0E1012;color:#F5F5F2}
+.cordolo{height:10px;background:repeating-linear-gradient(90deg,var(--rosso) 0 28px,var(--bianco) 28px 56px)}
+.rs-testa{border-bottom:1px solid var(--linea)}
+.rs-testa .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 24px;min-height:64px}
+.rs-testa img{height:20px;width:auto;display:block}
+.rs-testa nav{display:flex;flex-wrap:wrap;gap:4px 20px}
+.rs-testa nav a{display:inline-flex;align-items:center;min-height:44px;color:var(--bianco);font:600 .98rem var(--testo);text-decoration:none}
+.rs-eroe{padding:clamp(40px,7vw,88px) 0 clamp(32px,5vw,56px)}
+.rs-eroe-g{display:flex;flex-wrap:wrap;gap:48px;align-items:center}
+.rs-eroe-g>div{flex:999 1 480px;min-width:0}
+.rs-eroe h1{font:900 clamp(3.4rem,9vw,7rem)/.86 var(--disp);text-transform:uppercase;letter-spacing:-.005em;margin:12px 0 20px}
+.rs-eroe h1 em,.rs-passi h2 em,.rs-c h3 em,.rs-firma em{font-style:normal;color:var(--rosso)}
+.rs-sub{font-size:clamp(1.08rem,2.2vw,1.25rem);line-height:1.55;color:#C9CFD2;max-width:32em;margin:0 0 24px}
+.rs-azioni{display:flex;flex-wrap:wrap;gap:12px}
+.rs-tel{flex:1 1 280px;display:flex;flex-direction:column;align-items:center;gap:10px;margin:0}
+.rs-tel-s{width:280px;box-sizing:border-box;border:8px solid #262B2F;border-radius:36px;padding:26px 20px;display:flex;flex-direction:column;gap:10px;background:#0E1012}
+.rs-k{margin:0;font:700 .7rem var(--testo);letter-spacing:.12em;text-transform:uppercase;color:#97A3AA}
+.rs-rec{align-self:flex-start;background:var(--rosso);font:700 .65rem var(--testo);letter-spacing:.12em;text-transform:uppercase;padding:4px 7px;border-radius:5px}
+.rs-t{margin:0;font:900 3.5rem/1 var(--disp)}
+.rs-m{margin:0;font-size:.85rem;color:#C9CFD2}
+.rs-cl{list-style:none;margin:6px 0 0;padding:8px 0 0;border-top:1px solid #2A2F33;display:flex;flex-direction:column;gap:6px}
+.rs-cl li{display:flex;justify-content:space-between;font-size:.9rem}
+.rs-cl li.io{color:var(--rosso);font-weight:700}
+.rs-cl b{font:800 1.1rem var(--disp)}
+.rs-cond{margin-top:8px;text-align:center;background:var(--rosso);border-radius:10px;padding:12px;font:700 .9rem var(--testo)}
+.rs-tel figcaption{font-size:.8rem;color:#97A3AA}
+.rs-passi{background:#F5F5F2;color:#0E1012;padding:clamp(48px,7vw,80px) 0}
+.rs-passi h2{font:900 clamp(2.6rem,6vw,4.4rem)/.86 var(--disp);text-transform:uppercase;margin:0 0 36px}
+.rs-tre{list-style:none;margin:0;padding:0;display:grid;gap:22px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+.rs-tre li{border-top:4px solid var(--rosso);padding-top:18px}
+.rs-tre b{display:block;font:900 3.6rem/1 var(--disp);color:var(--rosso)}
+.rs-tre h3{margin:10px 0 6px;font:700 1.3rem var(--testo)}
+.rs-tre p{margin:0;font-size:1rem;line-height:1.5;color:#3B4650}
+.rs-carte{padding:clamp(48px,7vw,80px) 0}
+.rs-carte-g{display:flex;flex-wrap:wrap;gap:18px}
+.rs-c{flex:1 1 300px;background:#14171A;border:1px solid var(--linea);border-radius:20px;padding:30px}
+.rs-c h3{margin:0 0 12px;font:900 2.2rem/.95 var(--disp);text-transform:uppercase}
+.rs-c p{margin:0 0 12px;font-size:1.02rem;line-height:1.5;color:#C9CFD2}
+.rs-c a{color:var(--bianco);font-weight:700}
+.rs-fine .wrap{display:flex;flex-wrap:wrap;gap:24px;align-items:center;justify-content:space-between;padding-bottom:40px}
+.rs-firma{margin:0;font:900 clamp(2.4rem,5vw,4rem)/.9 var(--disp);text-transform:uppercase}
+.rs-nota{font-size:.88rem;line-height:1.5;color:#97A3AA;padding-bottom:40px}
+/* RENTAL-LANCIO (05/12/2026): listino */
+#prezzi .rs-h2{margin:0 0 24px;font:900 clamp(2.4rem,6vw,4rem)/.9 var(--disp);text-transform:uppercase;letter-spacing:-.005em}
+#prezzi .rs-h2 em{font-style:normal;color:var(--rosso)}
+#prezzi .rs-nota{margin:18px 0 0;padding:0}
+/* RENTAL-LANCIO (05/12/2026): funzioni, demo, installazione, sicurezza, domande, piede con la società */
+.rs-sei{grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr))}
+.rs-lista{margin:0;padding-left:1.2em;display:grid;gap:10px;max-width:46em;line-height:1.55;color:#C9CFD2}
+.rs-faq{display:grid;gap:8px;max-width:52em}
+.rs-faq details{border:1px solid rgba(255,255,255,.14);border-radius:14px;padding:4px 18px}
+.rs-faq summary{cursor:pointer;min-height:48px;display:flex;align-items:center;font:700 1.05rem var(--testo,inherit)}
+.rs-faq p{margin:0 0 14px;color:#C9CFD2;line-height:1.55}
+.rs-legale{margin:12px 0 0;font-size:.8rem;color:#97A3AA;line-height:1.5}
+#demo .rs-sub,#installa .rs-nota{max-width:46em}
+.rs-per{margin:8px 0 0;font-size:.88rem;color:#97A3AA}

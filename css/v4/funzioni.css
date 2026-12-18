@@ -1,0 +1,125 @@
+/* KartLab Pro · sito V4 · Funzioni (e base di Come funziona) */
+
+/* ===== Funzioni V1 · solo variabili e componenti di V3.8, Prezzi V2 e Team V1.1 ===== */
+.ap-capo{margin-bottom:clamp(36px,4vw,56px)}
+.ap-capo .invito{margin-top:24px}
+
+/* indice delle funzioni: sei ancore, niente schede né filtri */
+.indice ol{margin:0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border-top:1px solid var(--linea)}
+@media (min-width:900px){.indice ol{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (min-width:1200px){.indice ol{grid-template-columns:repeat(6,minmax(0,1fr))}}
+.indice li{border-bottom:1px solid var(--linea)}
+.indice a{display:grid;gap:4px;align-content:start;min-height:44px;height:100%;padding:16px 14px 16px 0;text-decoration:none;color:var(--bianco)}
+.indice li:nth-child(2n) a{padding-left:14px;border-left:1px solid var(--linea)}
+@media (min-width:900px){.indice li:nth-child(2n) a{padding-left:0;border-left:0}.indice li:not(:nth-child(3n+1)) a{padding-left:14px;border-left:1px solid var(--linea)}}
+@media (min-width:1200px){.indice li:not(:nth-child(3n+1)) a{padding-left:0;border-left:0}.indice li+li a{padding-left:14px;border-left:1px solid var(--linea)}}
+.indice .num{font:800 1.2rem/1 var(--disp);color:var(--rosso)}
+.indice b{font-weight:600;font-size:1rem;line-height:1.25}
+.indice small{font-size:.84rem;color:var(--grigio);line-height:1.35}
+.indice a:hover b{text-decoration:underline;text-decoration-color:var(--rosso);text-underline-offset:4px}
+.fz-gruppo{scroll-margin-top:68px}
+
+/* testa del fz-gruppo: numero grande + titolo */
+.g-capo{display:grid;gap:12px 28px;margin-bottom:clamp(32px,4vw,52px)}
+@media (min-width:900px){.g-capo{grid-template-columns:auto 1fr;align-items:start}}
+.g-num{font:900 clamp(3.4rem,7vw,5.6rem)/.85 var(--disp);color:var(--rosso)}
+.g-capo .titolo{margin-top:0}
+.g-capo .intro{margin-top:16px;max-width:44em}
+
+/* corpo: elenco delle fz-voci + una schermata segnaposto */
+.g-corpo{display:grid;gap:36px}
+@media (min-width:980px){.con-fig{grid-template-columns:1.25fr .75fr;gap:56px;align-items:start}.con-fig.inverti{grid-template-columns:.75fr 1.25fr}.con-fig.inverti .schermo{order:-1}}
+.con-fig .schermo{justify-self:center;width:min(100%,340px)}
+.con-fig .schermo figcaption{text-align:center}
+.fz-voci{margin:0;padding:0;list-style:none;border-top:1px solid var(--linea)}
+.fz-voci li{display:grid;gap:6px;padding:18px 0;border-bottom:1px solid var(--linea)}
+.v-testa{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:6px 14px}
+.fz-voci h3,.fz-voci h4{margin:0;font:600 1.12rem/1.3 var(--testo);color:var(--bianco)}
+.fz-voci p{color:var(--grigio);font-size:.95rem;max-width:40em}
+.liv{display:inline-flex;align-items:center;min-height:24px;padding:0 8px;border:1px solid var(--linea-forte);border-radius:6px;font:600 .74rem/1 var(--testo);letter-spacing:.06em;text-transform:uppercase;color:var(--bianco);white-space:nowrap}
+.liv.pro{border-color:var(--rosso)}
+.liv.neutro{color:var(--grigio);text-transform:none;letter-spacing:0;font-weight:500;font-size:.8rem}
+
+/* da dove vengono i numeri */
+.origine{margin-top:clamp(36px,4vw,56px);padding-top:24px;border-top:1px solid var(--linea-forte)}
+.origine h3{font:600 1.2rem/1.2 var(--testo);margin-bottom:16px}
+.origine dl{margin:0;display:grid;gap:14px}
+@media (min-width:820px){.origine dl{grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}}
+.origine dl div{display:grid;gap:6px;padding:16px 18px;border:1px solid var(--linea);border-radius:14px}
+.origine dt{font:800 1.15rem/1 var(--disp);letter-spacing:.04em;text-transform:uppercase}
+.origine div:last-child dt{color:var(--rosso)}
+.origine dd{margin:0;color:var(--grigio);font-size:.93rem}
+
+/* manutenzione e magazzino: tre blocchi alla pari */
+@media (min-width:900px){.mag.tre{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.mag.tre .mag-nome{font-size:clamp(1.6rem,2.6vw,2rem)}
+.mag.tre .mag-msg{font-size:1.08rem}
+
+/* team: una fascia sola, con il rimando */
+.team-punti{margin:0;padding:0;list-style:none;display:grid;gap:0;border-top:1px solid var(--linea)}
+.team-punti li{display:grid;gap:4px;padding:16px 0;border-bottom:1px solid var(--linea)}
+@media (min-width:760px){.team-punti{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:32px}}
+@media (min-width:1100px){.team-punti{grid-template-columns:repeat(5,minmax(0,1fr));column-gap:0;border-bottom:1px solid var(--linea)}.team-punti li{padding:18px 18px 18px 0;border-bottom:0}.team-punti li+li{padding-left:18px;border-left:1px solid var(--linea)}}
+.team-punti b{font-weight:600}
+.team-punti span{color:var(--grigio);font-size:.93rem}
+.team-fascia .invito{margin-top:24px}
+
+/* stagione, piste e aiuto: tre fz-col compatte */
+.fz-col{display:grid;gap:32px}
+@media (min-width:980px){.fz-col{grid-template-columns:repeat(3,minmax(0,1fr));gap:40px}}
+.fz-ct{font:800 1.3rem/1 var(--disp);letter-spacing:.04em;text-transform:uppercase;margin-bottom:12px}
+.fz-voci.compatte li{padding:14px 0}
+.fz-voci.compatte h4{font-size:1.02rem}
+.fz-voci.compatte p{font-size:.92rem}
+.fz-cl{display:flex;flex-wrap:wrap;gap:4px 20px;margin-top:14px}
+.fz-cl a{display:inline-flex;align-items:center;min-height:44px}
+.finale .azioni{display:flex;flex-wrap:wrap;gap:12px}
+/* correzioni dopo la prima prova: etichette a 12,5 px, allineate al centro, senza invadere il testo sotto */
+.v-testa{align-items:center}
+.liv{font-size:.78rem;min-height:26px;flex:none}
+.liv.neutro{font-size:.82rem;white-space:normal}
+
+/* ===== V1.1 · rifinitura: apertura più compatta su computer, ritmo più stretto sul telefono ===== */
+.sez.apertura{padding-bottom:clamp(28px,3.4vw,48px)}
+.ap-capo{margin-bottom:clamp(24px,2.6vw,36px)}
+.ap-capo .invito{margin-top:20px}
+.ap-nota{margin-top:12px}
+.indice a{padding-top:14px;padding-bottom:14px}
+/* la prima sezione dopo l'indice parte prima */
+#analisi{padding-top:clamp(56px,6vw,96px)}
+@media (max-width:759px){
+  .fz-gruppo{padding:56px 0}
+  #analisi{padding-top:48px}
+  .sez.apertura{padding-top:32px;padding-bottom:28px}
+  .ap-capo .intro{margin-top:14px}
+  .g-capo{grid-template-columns:auto 1fr;gap:4px 14px;margin-bottom:24px;align-items:start}
+  .g-num{font-size:2.6rem;line-height:.9}
+  .g-capo h2.titolo{font-size:1.6rem;line-height:1.12}
+  .g-capo .intro{grid-column:1/-1;margin-top:10px}
+  .g-capo>div{display:contents}
+  .g-corpo{gap:24px}
+  .fz-voci li{padding:14px 0;gap:4px}
+  .con-fig .schermo{width:min(64%,240px)}
+  .con-fig .schermo figcaption{font-size:.82rem}
+  .origine{margin-top:28px;padding-top:18px}
+  .origine h3{margin-bottom:12px}
+  .origine dl{gap:10px}
+  .origine dl div{padding:14px 16px;gap:4px}
+  .mag{gap:12px}
+  .mag-b{padding:20px 18px;gap:10px}
+  .mag-testa{padding-bottom:12px}
+  .mag-lista{gap:8px;padding-top:12px}
+  .team-punti li{padding:12px 0}
+  .team-fascia .invito{margin-top:18px}
+  .fz-col{gap:20px}
+  .fz-ct{margin-bottom:6px}
+  .voci.compatte li,.fz-voci.compatte li{padding:12px 0}
+  .finale{padding:64px 0}
+  .finale h2 span{margin-top:12px}
+}
+/* tablet: stesso ritmo, schermate segnaposto più piccole */
+@media (min-width:760px) and (max-width:979px){
+  .fz-gruppo{padding:72px 0}
+  .con-fig .schermo{width:min(46%,280px)}
+  .g-capo{margin-bottom:32px}
+}

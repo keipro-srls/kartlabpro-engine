@@ -1,0 +1,1 @@
+try{var _ti=new URLSearchParams(location.search).get("team");_ti&&/^[A-Za-z0-9]{6,12}$/.test(_ti)&&localStorage.setItem("kart-team-invito",_ti.toUpperCase())}catch(t){}
