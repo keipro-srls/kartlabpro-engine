@@ -2423,3 +2423,22 @@ html.ridisegno #view-pista .cktile[class*="caldo"],html.ridisegno #view-pista .c
 #pfPilota .kpp-cond,#pfPilota .kpp-reg{margin-top:14px}
 #pfPilota .kpp-reg>summary{cursor:pointer;min-height:44px;display:flex;align-items:center}
 .kpp-ko{color:var(--rosso,#E1251B);font-weight:600}.kpp-at{font-weight:700;text-decoration:underline}.kpp-ok{color:inherit}
+/* TENTH-01 · punteggio del pilota in Tu › Profilo (anteprima) */
+#pfTenth h3{margin:0 0 6px}
+#pfTenth .ktn-ante{display:inline-block;margin:4px 0 10px;padding:3px 10px;border-radius:999px;border:1px solid var(--rosso,#E1251B);color:var(--rosso,#E1251B);font-size:.8rem;font-weight:700}
+#pfTenth .ktn-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(200px,100%),1fr));gap:10px;margin:6px 0}
+#pfTenth .ktn-c{display:grid;gap:2px;border:1px solid var(--line);border-left:4px solid var(--rosso,#E1251B);border-radius:12px;padding:12px 14px;background:var(--surface)}
+#pfTenth .ktn-cat{font-weight:700;font-size:.85rem;letter-spacing:.04em}
+#pfTenth .ktn-n{font-family:var(--display);font-weight:900;font-size:2.6rem;line-height:.9}
+#pfTenth .ktn-m{font-family:var(--display);font-weight:800;font-size:1.1rem}
+#pfTenth .ktn-g{font-size:.85rem}
+#pfTenth .ktn-sts{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}
+#pfTenth .ktn-st{font-size:.75rem;font-weight:700;padding:2px 8px;border-radius:999px;border:1px solid var(--line)}
+#pfTenth .ktn-fermo{border-color:var(--rosso,#E1251B)}
+#pfTenth .ktn-h{margin:14px 0 6px}
+#pfTenth .ktn-l{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+#pfTenth .ktn-l li{display:grid;grid-template-columns:auto 1fr;gap:10px;padding:8px 10px;border-radius:10px;border:1px solid var(--line);font-size:.9rem}
+#pfTenth .ktn-l .ktn-d{font-weight:700;white-space:nowrap}
+#pfTenth .ktn-su{border-left:4px solid var(--kd-meglio,#2FB45A) !important}
+#pfTenth .ktn-giu{border-left:4px solid var(--rosso,#E1251B) !important}
+#pfTenth .ktn-nota{font-size:.8rem;margin:8px 0 0}
