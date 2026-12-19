@@ -2442,3 +2442,7 @@ html.ridisegno #view-pista .cktile[class*="caldo"],html.ridisegno #view-pista .c
 #pfTenth .ktn-su{border-left:4px solid var(--kd-meglio,#2FB45A) !important}
 #pfTenth .ktn-giu{border-left:4px solid var(--rosso,#E1251B) !important}
 #pfTenth .ktn-nota{font-size:.8rem;margin:8px 0 0}
+/* TENTH-01 · 2.43.0: bollino accanto al nome in Home */
+.hcarta h2 .ktn-home{display:inline-flex;align-items:baseline;gap:5px;margin-left:10px;vertical-align:middle;padding:3px 10px 4px;border:2px solid var(--rosso,#E1251B);border-radius:999px;background:rgba(14,16,18,.55);color:var(--bianco,#F5F5F2);font:800 normal .42em/1 var(--display);letter-spacing:0;text-shadow:none;cursor:pointer;white-space:nowrap}
+.hcarta h2 .ktn-home small{font:700 .5em/1 var(--body);letter-spacing:.08em;color:var(--rosso,#E1251B)}
+.hcarta h2 .ktn-home i{font:700 normal .5em/1 var(--body);opacity:.7}
