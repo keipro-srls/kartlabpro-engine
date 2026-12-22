@@ -167,6 +167,37 @@ body.eng{font:400 16px/1.45 "Barlow",system-ui,sans-serif;background:var(--fondo
 .eng-cod{font:800 1.1rem/1 "BigS",sans-serif;letter-spacing:.08em}
 .eng-cert-l{margin:14px 0 0;padding-left:18px}.eng-cert-l li{margin:4px 0}
 
+/* ENGINE-07 (22/12/2026): archivi, allegati, migliore configurazione, rodaggio */
+.eng-griglia.larga{grid-template-columns:repeat(auto-fill,minmax(min(330px,100%),1fr));align-items:start}
+.eng-arch{margin:0}
+.eng-arch header{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}
+.eng-arch header p{margin:5px 0 0;font-size:.9rem}
+.eng-nome{margin:6px 0 -2px;font-weight:700}
+.eng-migliore{display:flex;margin:12px 0;font-size:.92rem;min-height:32px;cursor:pointer}
+.eng-filtri .eng-check{display:flex;font-size:.9rem;min-height:42px;cursor:pointer}
+.eng-check input,.eng-filtri .eng-check input{flex:none;width:22px;min-height:22px;height:22px;padding:0;margin:0}
+.eng-guarda li.rodare a{border-left-color:var(--nero);background:#F0F0EC}
+.eng-rodare{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;justify-content:space-between;border-left:5px solid var(--nero)}
+.eng-rodare p{margin:0}
+.eng-carica{position:relative;overflow:hidden}
+.eng .eng-carica input{position:absolute;inset:0;width:100%;height:100%;min-height:0;opacity:0;cursor:pointer;font-size:0}
+.eng-carica:focus-within{outline:3px solid var(--rosso);outline-offset:2px}
+.eng-file{list-style:none;margin:0 0 14px;padding:0;display:grid;gap:10px}
+.eng-file li{display:flex;flex-wrap:wrap;gap:8px;align-items:center;border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+.eng-file span{flex:1 1 160px;min-width:0;overflow-wrap:anywhere;font-weight:600}
+.eng-file img{flex:1 0 100%;width:100%;max-height:420px;object-fit:contain;background:#fff;border-radius:6px}
+.eng-salto{grid-column:span 3}
+.eng-dlg fieldset>.eng-campi{margin-top:10px}
+.eng-dlg h2{font-size:1.1rem}
+.eng-dlg .eng-dl{margin:0}
+.eng-cambi{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.eng-cambi li{display:flex;justify-content:space-between;gap:12px;padding:10px 12px;border:1px solid var(--line);border-radius:10px}
+.eng-cambi b{font:800 1.2rem/1.1 "BigS",sans-serif}
+#engTelT{white-space:pre-line;overflow-wrap:anywhere}
+.eng-dlg #engDlgC{align-content:start;grid-template-columns:minmax(0,1fr)}
+.eng-dlg fieldset{min-width:0}
+@media (max-width:640px){.eng-salto{grid-column:span 1}.eng-dlg footer .eng-btn{padding:0 12px;font-size:.88rem}}
+
 /* finestra dei moduli */
 .eng-dlg{border:0;border-radius:16px;padding:0;width:min(760px,calc(100vw - 24px));max-height:calc(100vh - 40px);background:var(--carta);color:var(--testo);box-shadow:0 20px 60px rgba(0,0,0,.35)}
 .eng-dlg::backdrop{background:rgba(14,16,18,.55)}
