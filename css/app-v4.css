@@ -136,6 +136,8 @@ html.v4 #stepsBox .tstep .tsh[role=button]:focus-visible{outline:2px solid var(-
 html.v4 #v4Curve{display:none!important}
 /* OT-05: a confronto fatto la scelta dei giri diventa la barra #v4Scelta; «Cambia» la riapre */
 html.v4 #view-tel.v4compatta .libpick,html.v4 #view-tel.v4compatta #telManual{display:none!important}
+/* 2.55.1: a confronto fatto va via anche «Carica il giro di riferimento e il tuo…», già fatto: con 7 schede in Analisi (3 righe) il distacco finiva sotto la barra in basso */
+html.v4 #view-tel.v4compatta>.trackbar .lead{display:none!important}
 html.v4 .v4scelta-fuori{margin:12px 0 0}html.v4 .v4scelta-fuori .teobar{margin-top:12px}
 html.v4 .v4scelta{margin:12px 0 0;padding:12px 14px;border:1px solid var(--line-forte);border-radius:12px;background:var(--surface)}
 html.v4 .v4sc-giri{display:grid;grid-template-columns:1fr 1fr;gap:12px}
