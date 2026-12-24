@@ -500,3 +500,7 @@ body.kfx main.wrap>.view#view-team .kpe :is(select,input:not([type=checkbox]):no
   .kpe-foglio{padding:20px 16px}#view-team .kpe .kpe-r{gap:12px}#view-team .kpe .kpe-r .kpe-b{padding:0 16px}
   #view-team .kpe :is(.kpe-foglio form[data-f],form[data-f="modk"]){grid-template-columns:minmax(0,1fr)}
 }
+/* TOUR-02: in Confronto il pulsante col giro di un pilota del team era in testo chiaro su fondo bianco, illeggibile */
+body.kfx .libgrid .gs-btn.gs-altro,body.kfx .libgrid .gs-btn.gs-altro b{color:var(--fx-ink)!important}
+body.kfx .libgrid .gs-btn.gs-altro .gs-t span{color:var(--fx-mut)!important}
+body.kfx .libgrid .gs-btn.gs-altro .gs-chi{color:#fff!important}

@@ -40,3 +40,10 @@ html.ktg-aperto :is(#campBtn,.kinvp,.newstoast,.rsn-toast),html.ktg-aperto:not(.
 @media (max-width:899px) and (max-height:700px){#kTour .ktg-ritratto{height:26dvh}#kTour .ktg-p{font-size:.95rem;line-height:1.35}#kTour .ktg-foto{width:42px;height:42px}#kTour h2{font-size:1.5rem}#kTour .ktg-az{padding:10px 14px 12px}#kTour .ktg-az button{min-height:46px}}
 @media (prefers-reduced-motion:reduce){#kTour.ktg-aspetta .ktg-foto{animation:none}}
 @media (min-width:1024px){#kTour.ktg-grande .ktg-scheda{left:calc(50% + 110px)!important;width:min(860px,calc(100vw - 268px))}}   /* il menu a sinistra resta libero */
+/* KartLab Factory: niente barra in basso; il menu a sinistra resta acceso */
+html.ktg-aperto body.kfx #view-tel #v4Parti{position:static!important}   /* non deve coprire il punto di cui parla Dino */
+html.ktg-aperto #kfxSide{z-index:10060!important;pointer-events:none}
+@media (max-width:1023px){body.kfx #kTour{--ktg-barra:env(safe-area-inset-bottom,0px)}}
+/* KartLab Engine: niente barra in basso; il menu resta acceso */
+body.eng #kTour{--ktg-barra:env(safe-area-inset-bottom,0px)}
+@media (min-width:900px){html.ktg-aperto body.eng .eng-menu{z-index:10060;pointer-events:none}}
