@@ -2446,3 +2446,55 @@ html.ridisegno #view-pista .cktile[class*="caldo"],html.ridisegno #view-pista .c
 .hcarta h2 .ktn-home{display:inline-flex;align-items:baseline;gap:5px;margin-left:10px;vertical-align:middle;padding:3px 10px 4px;border:2px solid var(--rosso,#E1251B);border-radius:999px;background:rgba(14,16,18,.55);color:var(--bianco,#F5F5F2);font:800 normal .42em/1 var(--display);letter-spacing:0;text-shadow:none;cursor:pointer;white-space:nowrap}
 .hcarta h2 .ktn-home small{font:700 .5em/1 var(--body);letter-spacing:.08em;color:var(--rosso,#E1251B)}
 .hcarta h2 .ktn-home i{font:700 normal .5em/1 var(--body);opacity:.7}
+/* NOTE-TURNO-01 · «Note e assetto» del turno (js/app/13b-note-turno.js), in Turni fatti e in Factory › Sessioni */
+.knt{--n-fondo:var(--kd-blocco,var(--card));--n-campo:var(--kd-bg,var(--bg));--n-testo:var(--kd-testo,var(--ink));--n-sec:var(--kd-secondario,var(--muted));--n-riga:color-mix(in srgb,var(--n-testo) 16%,transparent);display:grid;gap:18px;padding:18px;border-radius:var(--kd-r,14px);background:var(--n-fondo);color:var(--n-testo);min-width:0}
+.knt label{display:flex;flex-direction:column;gap:6px;margin:0;min-width:0;font:600 .9rem/1.25 var(--body,"Barlow",sans-serif);color:var(--n-testo)}
+.knt :is(input,textarea){box-sizing:border-box;width:100%;min-width:0;min-height:48px;margin:0;padding:10px 12px;border:1px solid transparent;border-radius:10px;background:var(--n-campo);color:var(--n-testo);font:400 16px/1.4 var(--body,"Barlow",sans-serif)}
+.knt textarea{display:block;min-height:92px;resize:vertical}
+.knt ::placeholder{color:var(--n-sec);opacity:.75}
+.knt :is(input,textarea):focus-visible{outline:2px solid var(--n-testo);outline-offset:1px}
+.knt [aria-invalid="true"]{border-color:var(--rosso,#E1251B)}
+.knt-gr{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(230px,100%),1fr));gap:18px 20px}
+.knt fieldset{min-width:0;margin:0;padding:0;border:0}
+.knt legend{width:100%;padding:0;margin:0 0 8px;font:700 .95rem/1.25 var(--body,"Barlow",sans-serif);color:var(--n-testo)}
+.knt legend output{float:right;font-weight:400;color:var(--n-sec);font-variant-numeric:tabular-nums}
+.knt fieldset>div{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.knt fieldset label{font-weight:400;color:var(--n-sec)}
+.knt .knt-3>div>label:last-child{grid-column:1/-1}
+.knt-az{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px}
+.knt .knt-salva{min-height:48px;padding:0 28px;border:0;border-radius:var(--kd-r-btn,10px);background:var(--rosso,#E1251B);color:#fff;font:600 16px var(--body,"Barlow",sans-serif);cursor:pointer}
+.knt .knt-salva:disabled{opacity:.5;cursor:default}
+.knt .knt-salva:focus-visible{outline:2px solid var(--n-testo);outline-offset:2px}
+.knt-msg{flex:1 1 180px;font:400 .92rem/1.35 var(--body,"Barlow",sans-serif);color:var(--n-sec)}
+.knt-msg.err{color:var(--n-testo);font-weight:600}
+/* icona «ci sono note» negli elenchi, tabella nel turno aperto (Salvo, 24/12/2026) */
+.knt-ic{display:inline-flex;vertical-align:-4px;margin-left:8px;color:inherit}.knt-ic svg{display:block}html.v4 .kdt .kd-tx .knt-ic{display:inline-flex;margin:0 0 0 8px;color:var(--kd-testo)}
+.knt-tab,.knt.vedi :is(.knt-note,.knt-gr,.knt-salva),.knt:not(.pieno) .knt-annulla,.knt.vedi .knt-annulla,.knt:not(.vedi) .knt-modifica{display:none}.knt.vedi .knt-tab{display:block}
+.knt .knt-tab table{width:100%;min-width:0;margin:0;border-collapse:collapse;table-layout:fixed;background:none;color:var(--n-testo);font:400 1rem/1.4 var(--body,"Barlow",sans-serif);font-variant-numeric:tabular-nums}
+.knt .knt-tab :is(th,td){width:auto;padding:11px 10px 11px 0;border:0;border-bottom:1px solid var(--n-riga);background:none;text-align:left;vertical-align:top;color:var(--n-testo);font-size:1rem;font-weight:600;letter-spacing:0;text-transform:none;white-space:normal;overflow-wrap:anywhere;position:static}
+.knt .knt-tab tr:last-child>*{border-bottom:0}.knt .knt-tab tr:first-child>*{padding-top:0}
+.knt .knt-tab th{font-weight:400;color:var(--n-sec)}.knt .knt-tab .knt-assi>*{font-size:.88rem}.knt .knt-tab .knt-tx{font-weight:400;white-space:pre-line}
+.knt .knt-tab small{margin-left:10px;font-size:.92rem;font-weight:400;color:var(--n-sec)}
+.knt .knt-sec{min-height:48px;padding:0 22px;border:1px solid var(--n-riga);border-radius:var(--kd-r-btn,10px);background:var(--n-campo);color:var(--n-testo);font:600 16px var(--body,"Barlow",sans-serif);cursor:pointer}
+.knt .knt-sec:focus-visible{outline:2px solid var(--n-testo);outline-offset:2px}
+body.kfx #view-factory .knt{--n-fondo:transparent;--n-campo:var(--fx-bg);--n-testo:var(--fx-ink);--n-sec:var(--fx-mut);padding:0;gap:14px}
+body.kfx #view-factory .knt :is(input,textarea){height:auto;border:1px solid var(--fx-line);border-radius:7px}
+body.kfx #view-factory .knt input{min-height:44px}
+body.kfx #view-factory .knt .knt-tab :is(th,td){padding:10px 10px 10px 0;border-bottom:1px solid var(--fx-line);background:none;text-align:left;font:600 .95rem/1.4 var(--body,"Barlow",sans-serif);letter-spacing:0;text-transform:none;white-space:normal}
+body.kfx #view-factory .knt .knt-tab th{font-weight:400;color:var(--fx-mut)}
+body.kfx #view-factory .knt .knt-tab .knt-tx{font-weight:400;white-space:pre-line}
+body.kfx #view-factory .knt .knt-tab tr:last-child>*{border-bottom:0}
+body.kfx #view-factory .knt .knt-sec{min-height:44px;border-radius:7px}
+body.kfx #view-factory .knt .knt-salva{min-height:44px;border-radius:7px;background:var(--fx-red)}
+.kfx-nt{max-width:320px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+/* Segna il turno (In pista): la schermata unica a fine turno, stesso modulo di «Note e assetto» */
+.ipw>.rap,.ipw>.ckbtns,.ipw>.ckturni{width:100%;max-width:720px;margin-inline:auto}
+.rap h3{margin:0;font:800 clamp(1.7rem,6.5vw,2.2rem)/1.05 var(--display)}
+.rap p{margin:6px 0 0;color:var(--n-sec);font-size:.95rem;line-height:1.4}
+.rap fieldset input{min-height:58px;font-size:1.35rem;font-weight:600;font-variant-numeric:tabular-nums}
+.rap .knt-msg{margin:0}.rap .knt-msg:empty{display:none}.rap .knt-msg.err{color:var(--n-testo)}
+@media(min-width:700px){.rap{grid-template-columns:repeat(3,minmax(0,1fr))}.rap>:not(fieldset){grid-column:1/-1}}
+.rapista input,.rapista select{box-sizing:border-box}.rapista>summary{display:inline-flex;align-items:center;min-height:44px;cursor:pointer;color:var(--muted);text-decoration:underline;font-size:.92rem;list-style:none}.rapista>summary::-webkit-details-marker{display:none}
+
+@media(max-width:699px){html.ridisegno #view-pista .ipw.solo .cktop h2{font-size:1.5rem;line-height:1.1}.rap{gap:14px}.rap fieldset input{min-height:52px}}
+.rap ::placeholder{font-weight:400;font-size:1rem}
