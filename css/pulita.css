@@ -1,0 +1,132 @@
+/* KartLab Pro e Rental · GRAFICA-PULITA-01 (Salvo, 24/12/2026: «si avvicina a KeiPaddock», come Factory ed Engine).
+   Vale SOLO con html.v4.pulita (js/app/00e-pulita.js): senza la classe l'app resta identica.
+   Regole: fondo bianco, riquadri a filo sottile come Factory, mai un riquadro dentro un riquadro, il tempo è la notizia,
+   una sola azione rossa per schermata, niente cordoli, tagli rossi, verdi pieni e ombre. Caratteri, colori e logo ufficiali non cambiano.
+   I colori vengono dalle variabili di kd.css, quindi vale nei due temi. Nessuna funzione, nessun calcolo. */
+
+/* ---------- 1. ossatura ---------- */
+html.v4.pulita{--pu-filo:var(--line);--pu-r:14px;--pu-carta:var(--bg)}
+html.v4.pulita[data-theme="dark"]{--pu-carta:var(--surface)}
+@media (prefers-color-scheme:dark){html.v4.pulita:not([data-theme]){--pu-carta:var(--surface)}}
+html.v4.pulita .appbar{border-bottom:1px solid var(--pu-filo)}
+html.v4.pulita main :is(.panel,.vkc,.kdt-hero,.kd-hero,.kd-stat,.kd-gruppo,.kd-vuoto,.kd-tab){background:var(--pu-carta);border:1px solid var(--pu-filo);border-radius:var(--pu-r);box-shadow:none}
+html.v4.pulita main .kd-tile{background:none;width:28px;color:var(--muted)}
+html.v4.pulita main .kd-gruppo>li+li>:is(.kd-riga,.kd-nav)::before,html.v4.pulita main .kd-gruppo>:is(.kd-riga,.kd-nav)+:is(.kd-riga,.kd-nav)::before{left:0}
+
+/* schede in alto: una riga che scorre, sottolineata, come Factory (prima: riquadro grigio su due righe) */
+html.v4.pulita #rdSez .rdsg{display:flex;flex-wrap:nowrap;gap:0;padding:0;margin:0 calc(var(--kd-m)*-1);padding-inline:calc(var(--kd-m) - 12px);background:none;border-radius:0;border-bottom:1px solid var(--pu-filo);overflow-x:auto;scrollbar-width:none}
+html.v4.pulita #rdSez .rdsg::-webkit-scrollbar{display:none}
+html.v4.pulita #rdSez .rdsg button{flex:none;width:auto;min-height:48px;padding:0 12px;border-radius:0;background:none;box-shadow:none;color:var(--muted);font-weight:600;white-space:nowrap;border-bottom:2px solid transparent}
+html.v4.pulita #rdSez .rdsg button:is([aria-pressed="true"],[aria-selected="true"],[aria-current="page"],.on){color:var(--ink);border-bottom-color:var(--kerb)}
+@media (min-width:900px){html.v4.pulita #rdSez .rdsg{margin:0;padding:0}html.v4.pulita #rdSez .rdsg button{padding:0 18px}}
+
+/* ---------- 2. Home ---------- */
+html.v4.pulita #view-home{gap:0}
+/* il pilota: nome e numeri su nero pieno, come il Paddock di KeiPaddock */
+html.v4.pulita #view-home .hcarta{background:var(--asphalt);border:1px solid var(--asphalt);border-radius:var(--pu-r);padding:22px 20px;color:var(--onasph)}
+html.v4.pulita[data-theme="dark"] #view-home .hcarta{background:var(--surface);border-color:var(--pu-filo)}
+html.v4.pulita #view-home .hcarta::before,html.v4.pulita #view-home .hcarta::after{display:none}
+html.v4.pulita #view-home .hcarta .hck{font:500 .9rem/1.3 var(--body);letter-spacing:0;text-transform:none;color:var(--onasph-muted);max-width:none;padding-right:84px}
+html.v4.pulita #view-home .hcarta h2{text-shadow:none;margin:4px 0 4px}
+html.v4.pulita #view-home .hcarta .hckart{color:var(--onasph-muted)}
+html.v4.pulita #view-home .hcarta .hcnum:not(.vuoto){background:none;box-shadow:none;transform:none;color:var(--onasph);width:auto;height:auto;right:20px;top:20px;display:block;text-align:right}
+html.v4.pulita #view-home .hcarta .hcnum:not(.vuoto) small{position:static;display:block;text-align:right;font:500 .8rem/1.2 var(--body);letter-spacing:0;color:var(--onasph-muted);margin-top:4px}
+html.v4.pulita #view-home .hcarta .hcnum.vuoto{background:none;border:1px solid rgba(255,255,255,.35);transform:none}
+html.v4.pulita #view-home .hcarta .hcstat{gap:32px;margin-top:20px}
+html.v4.pulita #view-home .hcarta .hcstat span{font:400 .88rem/1.3 var(--body);letter-spacing:0;text-transform:none;color:var(--onasph-muted)}
+/* il tempo: grande, senza riquadro */
+html.v4.pulita #view-home #teoWrap{margin:28px 0 0!important}
+html.v4.pulita #view-home #teoWrap .teotop .rdgiro{background:none;border:0;border-radius:0;padding:14px 0 0}
+html.v4.pulita #view-home #teoWrap .teotop .rdgiro h3{font:600 1rem/1.3 var(--body);color:var(--ink)}
+html.v4.pulita #view-home #teoWrap .teotop .rdgiro .rdmanca{font-size:clamp(4.6rem,22vw,7rem);line-height:.92;margin:8px 0 8px}
+html.v4.pulita #view-home #teoWrap .teobar{margin-top:14px}
+html.v4.pulita #view-home #teoWrap .linkbtn{padding-left:0}
+/* le due azioni: una rossa, l'altra a filo */
+html.v4.pulita #view-home .rdazioni{margin:24px 0 0!important;gap:10px}
+html.v4.pulita #view-home .rdazioni :is(.hbig.pri,.ipcta){min-height:64px;padding:12px 18px;border-radius:var(--pu-r);box-shadow:none}
+html.v4.pulita #view-home .rdazioni .ipcta{background:none!important;color:var(--ink)!important;border:1px solid var(--line-forte,var(--ink));padding-left:62px!important}
+html.v4.pulita.app-rental #view-home .rdazioni .ipcta{background:var(--kerb)!important;border-color:var(--kerb);color:#fff!important}
+html.v4.pulita #view-home .rdazioni b{font:600 1.08rem/1.25 var(--body)!important}
+html.v4.pulita #view-home .rdazioni .rdic svg{width:26px;height:26px;stroke-width:1.8}
+html.v4.pulita #view-home .rdazioni .ipcta>span{color:inherit;opacity:.75}
+html.v4.pulita #view-home .rdazioni .lk{top:50%;transform:translateY(-50%)}
+html.v4.pulita #view-home .rdazioni .hbig.pri:has(.lk)>span:not(.lk){padding-right:44px}
+/* prossima uscita: niente foto né cordolo, titolo e collegamento */
+html.v4.pulita #view-home .khero{background:var(--pu-carta)!important;color:var(--ink);border:1px solid var(--pu-filo);border-radius:var(--pu-r);padding:18px!important;margin:28px 0 0!important;gap:4px;align-items:flex-start;text-align:left;min-height:0}
+html.v4.pulita #view-home .khero::before,html.v4.pulita #view-home .khero::after{display:none}
+html.v4.pulita #view-home .khero .kk{font:400 .92rem/1.3 var(--body);letter-spacing:0;text-transform:none;color:var(--muted)}
+html.v4.pulita #view-home .khero h3{font:800 1.5rem/1.1 var(--display);font-style:normal;margin:0;color:var(--ink);text-align:left;text-shadow:none}
+html.v4.pulita #view-home .khero .klink{color:var(--ink);padding-left:0!important;align-self:flex-start;text-align:left}
+/* scorciatoie: icone nere */
+html.v4.pulita #view-home .hrow3{gap:10px;margin:10px 0 0!important}
+html.v4.pulita #view-home .hrow3 .qt{background:var(--pu-carta)!important;border:1px solid var(--pu-filo);border-radius:var(--pu-r);box-shadow:none;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;min-height:82px;padding:12px 6px;color:var(--ink);font-weight:600}
+html.v4.pulita #view-home .hrow3 .qt :is(i,svg){color:var(--ink)}
+html.v4.pulita #view-home .hrow3 .qt svg{width:26px;height:26px;stroke-width:1.8}
+html.v4.pulita #view-home .hgrid{margin:10px 0 0!important}
+/* elenchi: righe con un filo, non riquadri nei riquadri */
+html.v4.pulita #view-home .hrecent{margin:28px 0 0!important;background:none;border:0;border-radius:0;padding:0}
+html.v4.pulita #view-home .hrlist{gap:0;margin-top:10px;border-top:1px solid var(--pu-filo)}
+html.v4.pulita #view-home .hritem{background:none;border:0;border-bottom:1px solid var(--pu-filo);border-radius:0;padding:16px 0}
+html.v4.pulita #view-home .hritem .hrb b{color:var(--ink);font-size:1.75rem}
+html.v4.pulita #view-home .hritem .hrb small{display:none}
+html.v4.pulita #view-home .hfc{background:none;border-radius:0;border:0;border-top:1px solid var(--pu-filo);padding:12px 0}
+html.v4.pulita #view-home>.ktut,html.v4.pulita #view-home>.vcinv{margin-top:28px!important;background:none;border:1px solid var(--pu-filo)}
+html.v4.pulita #view-home>.vcinv{margin-left:10px!important}
+html.v4.pulita #view-home .ktut .pl{background:none;color:var(--ink)}
+html.v4.pulita #view-home .vcinv>span:first-child{background:none}
+/* primo passo di chi non ha giri: stesso nero pieno, senza cordolo */
+html.v4.pulita #view-home .hprima{background:var(--asphalt);background-image:none;border:0;border-radius:var(--pu-r);box-shadow:none}
+html.v4.pulita #view-home .hprima::before,html.v4.pulita #view-home .hprima::after{display:none}
+/* mentre arrivano i dati (js/avvio.js) i riquadri della Home restano grigi */
+html.v4.pulita.kav-attesa #view-home>*:not([hidden]){background:#24282B!important;border-color:transparent!important;color:transparent!important}
+@media (min-width:900px){
+  html.v4.pulita.ridisegno #view-home .rdazioni{flex-direction:row}
+  html.v4.pulita #view-home .rdazioni>*{flex:1 1 0}
+}
+
+/* ---------- 3. Kart: setup, «Come va il kart?», carta del kart ---------- */
+html.v4.pulita main :is(.acc,.sqa){--a-bg:var(--pu-carta);--a-panel:var(--pu-carta);--a-line:var(--line);--a-ink:var(--ink);--a-mut:var(--muted);--a-red:var(--kerb);--a-os:var(--loss);--a-us:var(--gain);background:var(--pu-carta);background-image:none;color:var(--ink);border:1px solid var(--pu-filo);border-radius:var(--pu-r);box-shadow:none}
+html.v4.pulita main .sqa .kbs,html.v4.pulita main .acclogo{display:none}
+html.v4.pulita main .sqa .hd h3{font-style:normal;text-transform:none;font-size:1.6rem}
+html.v4.pulita main :is(.accttl small,.accpre label,.accpan h4,.sqa .q>b){letter-spacing:0;text-transform:none;font:600 .92rem/1.3 var(--body);color:var(--muted)}
+html.v4.pulita main .accttl b{font:800 1.7rem/1.1 var(--display);letter-spacing:0;text-transform:none}
+html.v4.pulita main :is(.accpre select,.accrow input,.accst output,.sqa select){background:var(--pu-carta);color:var(--ink);border-color:var(--line-forte,var(--line));border-radius:8px}
+html.v4.pulita main :is(.accb,.sqa .ch button){background:var(--pu-carta);color:var(--ink);border-color:var(--line);border-radius:10px;font-weight:600;letter-spacing:0;text-transform:none;min-height:40px}
+html.v4.pulita main .accb.del{color:var(--loss)}
+html.v4.pulita main #spBirel.accb{background:var(--pu-carta);color:var(--ink)!important;border-color:var(--ink)}
+html.v4.pulita main #spSave.accb.pri{background:var(--kerb);border-color:var(--kerb);color:#fff!important}
+html.v4.pulita main .sqa .ch button{border-radius:99px}
+html.v4.pulita main .sqa .ch button[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+html.v4.pulita main .sqa .ch button[aria-pressed="true"] small{color:inherit}
+html.v4.pulita main .acctabs button{color:var(--muted);font:600 .98rem/1.2 var(--body);letter-spacing:0;text-transform:none;border-bottom:2px solid transparent;border-radius:0;background:none}
+html.v4.pulita main .acctabs button[aria-selected="true"]{color:var(--ink);background:none;border-bottom-color:var(--kerb);border-radius:0}
+html.v4.pulita main .accfoot{background:none}
+html.v4.pulita main .accst button{background:var(--pu-carta);color:var(--ink);border-radius:8px}
+html.v4.pulita main .accrow{border-top-color:var(--line)}
+html.v4.pulita main .acckart :is(.wh,.sd){fill:var(--soft);stroke:var(--muted)}
+html.v4.pulita main .acckart :is(.wh,.sd).on{fill:var(--rosso-tenue);stroke:var(--kerb)}
+html.v4.pulita main #spDirty{color:var(--loss)}
+html.v4.pulita main .sqa :is(.cur,.nota){background:var(--soft)}
+html.v4.pulita main .sqa li.cn::before{background:var(--soft)}
+html.v4.pulita main .sqa .eff.os{color:var(--loss)}html.v4.pulita main .sqa .eff.us{color:var(--gain)}
+html.v4.pulita main .sqa .tp:is(.chiavi,.casa,.ricambio){color:var(--muted)}
+html.v4.pulita main .vkid{background:var(--asphalt);background-image:none;border-radius:var(--pu-r)}
+html.v4.pulita main .vkid::before,html.v4.pulita main .vkid::after{display:none}
+html.v4.pulita main .vkid small{letter-spacing:0;text-transform:none;font:500 .9rem/1.3 var(--body)}
+html.v4.pulita main .vkc h4{justify-content:flex-start;text-align:left}
+html.v4.pulita main .vkc h4 .linkbtn{margin-left:auto}
+/* numeri delle gomme: colonne divise da un filo */
+html.v4.pulita main .gtn>div{background:none;border-top:1px solid var(--pu-filo);border-radius:0;padding:14px 0}
+
+/* ---------- 4. riquadro del piano: nero pieno, senza cordolo ---------- */
+html.v4.pulita .lucchetto{box-shadow:none;border-radius:var(--pu-r)}
+html.v4.pulita .lucchetto::before,html.v4.pulita .lucchetto::after{display:none}
+
+/* ---------- 5. Confronta: il giallo dell'esportazione diventa un pulsante a filo ---------- */
+html.v4.pulita #view-tel .btn.btn-pdf{background:var(--pu-carta);border:1px solid var(--line-forte,var(--ink));color:var(--ink)}
+/* curva per curva: righe con un filo; le etichette stanno nella loro colonna («Decelerazione» finiva sopra il testo) */
+html.v4.pulita main .tstep{background:none;border:0;border-top:1px solid var(--pu-filo);border-radius:0}
+html.v4.pulita main .tsteps b{letter-spacing:0;text-transform:none;font-size:.8rem}
+
+/* FONT-APP-01: anche i campi senza un font loro usano quello del testo */
+:where(html.v4.pulita) :where(input,select,textarea,button){font-family:var(--body)}

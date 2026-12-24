@@ -53,6 +53,7 @@ body.eng{font:400 16px/1.45 "Barlow",system-ui,sans-serif;background:var(--fondo
 .eng-btn:hover{background:#EDEDE8}
 .eng-btn.rosso{background:var(--rosso);border-color:var(--rosso);color:#fff}
 .eng-btn.rosso:hover{background:#C61E15}
+#engDlg .eng-btn.piccolo{white-space:normal;max-width:100%}
 .eng-btn.chiaro{border-color:var(--line);color:var(--muted)}
 .eng-btn.piccolo{min-height:36px;padding:0 12px;font-size:.86rem}
 .eng-btn:disabled{opacity:.5;cursor:default}
