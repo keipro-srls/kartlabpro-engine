@@ -75,7 +75,7 @@ html.v4.pulita #view-home>.vcinv{margin-left:10px!important}
 html.v4.pulita #view-home .ktut .pl{background:none;color:var(--ink)}
 html.v4.pulita #view-home .vcinv>span:first-child{background:none}
 /* primo passo di chi non ha giri: stesso nero pieno, senza cordolo */
-html.v4.pulita #view-home .hprima{background:var(--asphalt);background-image:none;border:0;border-radius:var(--pu-r);box-shadow:none}
+html.v4.pulita #view-home .hprima{background:var(--asphalt);background-image:none;border:0;border-radius:var(--pu-r);box-shadow:none;margin-bottom:14px!important}
 html.v4.pulita #view-home .hprima::before,html.v4.pulita #view-home .hprima::after{display:none}
 /* mentre arrivano i dati (js/avvio.js) i riquadri della Home restano grigi */
 html.v4.pulita.kav-attesa #view-home>*:not([hidden]){background:#24282B!important;border-color:transparent!important;color:transparent!important}
