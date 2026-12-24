@@ -1,0 +1,42 @@
+/* KartLab · TOUR-01: il tour dell'assistente dentro le pagine vere (js/tour-guida.js). La scheda è sempre scura, come il pop-up di KeiPaddock. */
+#kTour{--n:#0E1012;--b:#F5F5F2;--r:#E1251B;--g:#B9C0C4;--l:#343B41;position:fixed;inset:0;z-index:10050;pointer-events:none;font:400 1rem/1.42 Barlow,sans-serif;color:var(--b)}
+#kTour *{box-sizing:border-box}#kTour [hidden]{display:none!important}
+#kTour .ktg-velo{position:absolute;inset:0;background:rgba(8,10,12,.66);pointer-events:auto;touch-action:pan-y}
+#kTour .ktg-anello{position:absolute;border:3px solid var(--r);border-radius:14px;box-shadow:0 0 0 2px var(--b);pointer-events:auto;touch-action:pan-y}
+#kTour .ktg-anello.tocca{pointer-events:none}
+#kTour .ktg-scheda{position:absolute;margin:0;pointer-events:auto;left:8px;right:8px;bottom:calc(var(--ktg-barra,0px) + 8px);display:flex;flex-direction:column;max-height:calc(100dvh - var(--ktg-barra,0px) - 16px);background:var(--n);border:1px solid var(--l);border-top:4px solid var(--r);border-radius:16px;overflow:hidden;box-shadow:0 12px 40px rgba(0,0,0,.45)}
+#kTour .ktg-ritratto{display:none;width:100%;flex:0 100 auto;min-height:0;height:min(40dvh,360px);object-fit:cover;object-position:50% 12%;border-bottom:3px solid var(--r)}
+#kTour.ktg-grande .ktg-ritratto{display:block}#kTour.ktg-grande .ktg-foto{display:none}
+#kTour .ktg-su{flex:none;display:flex;align-items:center;gap:10px;padding:2px 14px 0 16px;min-height:44px}
+#kTour .ktg-tacche{flex:1;display:flex;gap:3px}#kTour .ktg-tacche i{flex:1;height:4px;border-radius:2px;background:var(--l)}#kTour .ktg-tacche i.on{background:var(--r)}
+#kTour .ktg-n{font-size:.85rem;color:var(--g);white-space:nowrap;font-variant-numeric:tabular-nums}
+#kTour button{font:700 1rem/1.1 Barlow,sans-serif;cursor:pointer;letter-spacing:0;text-transform:none}
+#kTour button:focus-visible{outline:3px solid var(--b);outline-offset:2px}#kTour h2:focus{outline:0}
+#kTour .ktg-salta{min-height:44px;padding:0 4px;border:0;background:none;color:var(--b);text-decoration:underline;text-underline-offset:3px;font-weight:600}
+#kTour .ktg-corpo{flex:0 1 auto;min-height:0;overflow-y:auto;display:flex;gap:12px;padding:2px 16px 0}
+#kTour .ktg-foto{flex:none;width:52px;height:52px;border-radius:50%;object-fit:cover}
+#kTour .ktg-detto{flex:1;min-width:0}
+#kTour h2{margin:0 0 6px;font:900 1.7rem/.92 "Big Shoulders Display","BigS",sans-serif;letter-spacing:-.005em;text-transform:uppercase;color:var(--b);text-wrap:balance}
+#kTour .ktg-p{margin:0;max-width:62ch;color:var(--b);text-wrap:pretty}
+#kTour .ktg-firma{margin:12px 0 0;font:900 1.15rem/1 "Big Shoulders Display","BigS",sans-serif;letter-spacing:-.005em;color:#FF5A50}
+#kTour .ktg-az{flex:none;display:flex;gap:10px;padding:14px 16px 16px}
+#kTour .ktg-az button{min-height:50px;border-radius:12px;padding:6px 16px}
+#kTour .ktg-av{flex:1;border:0;background:var(--r);color:var(--b)}
+#kTour .ktg-ind,#kTour .ktg-alt{border:1px solid #6B747A;background:none;color:var(--b)}#kTour .ktg-alt{flex:1}
+#kTour.ktg-aspetta .ktg-foto{animation:ktgAtt 1s ease-in-out infinite alternate}@keyframes ktgAtt{to{opacity:.55}}
+/* la barra delle sezioni resta accesa: si vede in che parte dell'app siamo; i pulsanti che galleggiano stanno sotto il velo */
+html.ktg-aperto #rdBar,html.ktg-aperto .appnav{z-index:10060!important;pointer-events:none}
+html.ktg-aperto body{padding-bottom:calc(var(--ktg-coda,0px) + 90px)!important}
+html.ktg-aperto :is(#campBtn,.kinvp,.newstoast,.rsn-toast),html.ktg-aperto:not(.ktg-aiuto) #chatBtn{visibility:hidden}
+@media (max-width:899px){html.ktg-aiuto #chatBtn{bottom:calc(var(--ktg-coda,0px) + 62px + env(safe-area-inset-bottom,0px) + 30px)!important}}
+@media (max-width:1023px){#kTour{--ktg-barra:calc(62px + env(safe-area-inset-bottom,0px))}}
+@media (min-width:900px){
+  #kTour .ktg-scheda{left:24px;right:auto;bottom:auto;top:24px;width:400px}
+  #kTour.ktg-grande .ktg-scheda{width:min(860px,calc(100vw - 48px));height:min(500px,calc(100dvh - 48px));left:50%!important;top:50%!important;transform:translate(-50%,-50%);display:grid;grid-template:auto 1fr auto/minmax(0,5fr) minmax(0,6fr)}
+  #kTour.ktg-grande .ktg-ritratto{grid-row:1/-1;height:100%;border-bottom:0;border-right:3px solid var(--r)}
+  #kTour.ktg-grande .ktg-su,#kTour.ktg-grande .ktg-corpo,#kTour.ktg-grande .ktg-az{padding-inline:26px}
+  #kTour.ktg-grande .ktg-corpo{align-items:center}#kTour.ktg-grande h2{font-size:2.8rem;margin-bottom:12px}#kTour.ktg-grande .ktg-p{font-size:1.1rem;line-height:1.5}
+}
+@media (max-width:899px) and (max-height:700px){#kTour .ktg-ritratto{height:26dvh}#kTour .ktg-p{font-size:.95rem;line-height:1.35}#kTour .ktg-foto{width:42px;height:42px}#kTour h2{font-size:1.5rem}#kTour .ktg-az{padding:10px 14px 12px}#kTour .ktg-az button{min-height:46px}}
+@media (prefers-reduced-motion:reduce){#kTour.ktg-aspetta .ktg-foto{animation:none}}
+@media (min-width:1024px){#kTour.ktg-grande .ktg-scheda{left:calc(50% + 110px)!important;width:min(860px,calc(100vw - 268px))}}   /* il menu a sinistra resta libero */
