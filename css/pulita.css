@@ -126,7 +126,11 @@ html.v4.pulita .lucchetto::before,html.v4.pulita .lucchetto::after{display:none}
 html.v4.pulita #view-tel .btn.btn-pdf{background:var(--pu-carta);border:1px solid var(--line-forte,var(--ink));color:var(--ink)}
 /* curva per curva: righe con un filo; le etichette stanno nella loro colonna («Decelerazione» finiva sopra il testo) */
 html.v4.pulita main .tstep{background:none;border:0;border-top:1px solid var(--pu-filo);border-radius:0}
+html.v4.pulita main .tsteps li{grid-template-columns:96px 1fr}   /* «Decelerazione» in Inter toccava il testo accanto */
 html.v4.pulita main .tsteps b{letter-spacing:0;text-transform:none;font-size:.8rem}
 
 /* FONT-APP-01: anche i campi senza un font loro usano quello del testo */
 :where(html.v4.pulita) :where(input,select,textarea,button){font-family:var(--body)}
+/* La pista › Il tracciato: la scheda è chiara col tema chiaro, quindi titolo e legenda nei colori del testo (prima bianchi su bianco) */
+html.v4.pulita .anmap h3{color:var(--ink)}
+html.v4.pulita .anmap .legend,html.v4.pulita .anmap .muted{color:var(--muted)}

@@ -37,6 +37,12 @@
   html.v4 .appbar #langBtn{display:none}
   html.v4 .appbar .themebtn{width:36px}
 }
+/* chi ha più prodotti ha anche il selettore «Pro ▾» (js/prodotti.js): sul telefono la testata non ci stava e l'account usciva dallo schermo.
+   Il piano lo dice già il selettore, la lingua si cambia da Tu › «Lingua · Language». */
+@media (max-width:640px){
+  html.v4 .appbar-in:has(#kProdotti) #pianoBtn,html.v4 .appbar-in:has(#kProdotti) #langBtn{display:none}
+  html.v4 .appbar-in:has(#kProdotti){padding-left:10px;padding-right:10px;gap:0!important}
+}
 /* rete di sicurezza: anche se un elemento nuovo sbordasse, la pagina non scorre di lato (clip non rompe gli elementi «sticky») */
 html,body{max-width:100%;overflow-x:clip}
 /* riquadri nelle griglie: si stringono con lo schermo invece di allargare la pagina (Costi, Confronta › Analizza il turno) */
