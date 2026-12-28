@@ -386,7 +386,7 @@ body:not(.kfx) #kfxPiu, body:not(.kfx) #kfpConf{display:none!important}
 .kfx-piu{margin-top:12px;padding-top:12px;border-top:1px solid var(--fx-line,var(--line))}
 .kfx-piut{margin:0 0 8px;font-weight:700;font-size:.86rem}.kfx-piut small{display:block;font-weight:400;color:var(--fx-mut,var(--muted));font-size:.78rem;margin-top:2px}
 .kfx-piug{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:8px}
-.kfx-piu .kfx-slot{grid-template-columns:auto auto 1fr}.kfx-piun{font-weight:700;font-size:.8rem;white-space:nowrap}
+.kfx-piu .kfx-slot{grid-template-columns:auto minmax(0,1fr);align-items:stretch}.kfx-piu .kfx-slot .kfx-sw{height:auto}.kfx-piuc{display:grid;gap:8px;min-width:0}.kfx-piuc label{display:grid;grid-template-columns:52px minmax(0,1fr);gap:8px;align-items:center;margin:0}.kfx-piuc select:disabled{opacity:.55}.kfx-piun{font-weight:700;font-size:.8rem;white-space:nowrap}
 .kfx-piuris{margin-top:18px}
 
 /* FACTORY-SETUP-GRAFICA (Salvo, 16/12/2026 14:07: «sistema graficamente», foto di Ingegneria › Assetti › Setup del kart):
