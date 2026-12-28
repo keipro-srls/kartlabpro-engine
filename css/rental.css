@@ -163,11 +163,6 @@ html[data-tema="chiaro"] .dg-sess b,html[data-tema="chiaro"] .dg-sess small{colo
 .r-piano ul{margin:0;padding:0 0 0 18px;display:grid;gap:4px;color:#D5DADD;line-height:1.4;font-size:.98rem}
 .r-piano li::marker{color:var(--rosso)}
 .r-piano .btn{width:100%;min-height:52px;justify-content:center;margin-top:auto}
-.r-fondatore{display:grid;gap:10px;padding:14px 16px;border:1px dashed var(--linea-forte);border-radius:var(--r);max-width:560px}
-#rental .r-fondatore p{margin:0;font-size:.98rem}
-.r-fondatore b{color:var(--rosso);letter-spacing:.06em}
-.r-fondatore label{display:grid;gap:6px;font:600 .92rem var(--testo)}
-.r-fondatore input{min-height:48px;padding:0 14px;border-radius:var(--r);border:1px solid var(--linea-forte);background:var(--nero);color:var(--bianco);font:600 1.05rem var(--testo);text-transform:uppercase;max-width:260px}
 .r-play{display:inline-block;line-height:0;border-radius:10px}
 .r-play img{display:block;height:62px;width:auto}
 .r-play:focus-visible{outline:3px solid var(--rosso);outline-offset:2px}
