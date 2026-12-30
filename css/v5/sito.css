@@ -92,7 +92,7 @@
 .piano5 .pl{align-self:flex-start;margin-top:auto}
 .f-bianco .piani5{background:var(--v5-chiaro)}.f-bianco .piano5{background:#fff}.f-bianco .piano5.cons{background:#fff}
 .f-bianco .piano5 p{color:var(--v5-s1)}.f-bianco .piano5 .euro small{color:var(--v5-s2)}
-.gruppo5{margin:64px 0 20px}.gruppo5:first-child{margin-top:0}
+.v5 .gruppo5{margin:64px 0 20px}.v5 #rental .gruppo5{margin-top:0}
 /* tabella Riga per riga */
 .tab5{overflow-x:auto;margin-top:56px}
 .tab5 table{width:100%;min-width:640px;border-collapse:collapse;font-size:16px;line-height:24px}
@@ -211,6 +211,7 @@
 /* KLP-PLAY-SITO-01 (12/12/2026): app su Google Play. Badge ufficiali di Google come sono (con il loro margine), mai ridisegnati.
    Il badge inglese si vede solo con il sito in inglese; nelle app Android (html.kl-play, js/play.js) niente striscia né badge. */
 .gp5-badge{display:flex;flex-wrap:wrap;gap:12px 28px;align-items:flex-end}
+.gp5-quattro{display:grid;grid-template-columns:repeat(2,max-content)}
 .gp5-app{display:flex;flex-direction:column;gap:6px}
 .gp5-nome{font-family:var(--disp);font-weight:800;font-size:15px;letter-spacing:.12em;text-transform:uppercase;line-height:1}
 .gp5-b{display:block;line-height:0;border-radius:10px}
