@@ -49,7 +49,7 @@ body{font-family:"Barlow",system-ui,-apple-system,"Segoe UI",sans-serif}
 /* titoli come nella home: maiuscolo dritto, stesso carattere, su tutte le pagine */
 main h1,main h2,section h1,section h2,header:not(.kl-top) h1,.phero h1,.bh h1{font-style:normal!important;font-family:"Barlow Condensed","Arial Narrow",sans-serif;letter-spacing:-.005em}
 @media(max-width:480px){.kl-top .kl-logo img{height:19px;max-width:46vw}.kl-az{gap:8px}.kl-az .kl-btn{padding:0 14px;font-size:.74rem;min-height:40px}}
-@media(max-width:400px){.kl-top .kl-logo img{height:16px}.kl-top .kl-w{gap:10px}.kl-az .kl-btn{padding:0 12px}}
+@media(max-width:400px){.kl-top .kl-logo img{height:16px}.kl-top .kl-w{gap:8px}.kl-az{gap:6px}.kl-az .kl-btn{padding:0 11px}}
 
 /* pagine interne come il magazine: hero a scheda con foto, blocchi arrotondati */
 .kl-hero{background:var(--kl-nero);padding-block:22px 6px}
